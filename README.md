@@ -8,6 +8,10 @@ An interactive on trust in news brands in the UK, Spain, France, Germany and Ita
 
 `?country=spain&view=education` — countries: `uk`, `spain`, `france`, `germany`, `italy`; views: `politics`, `education`, `age`, `use`. Optional, for the main chart: `year=2022`, `sort=gap|change|trust`, `layout=ranked|type`, `brand=BBC News` (opens that brand's trends). Example: `?country=uk&view=age&year=2022&sort=change&brand=BBC%20News`. The address bar updates as you change the page, and "Copy link to this view" copies it. Add `#pb`, `#print` or `#digital` to jump to a section.
 
+## Data and tables
+
+"Download all the data (CSV)" gives every brand, market, year and group in long format (percent trust, neither, don't trust, unweighted n, weighted base). Each chart also has "View data as a table" with the current selection and its own CSV download.
+
 ## Files
 
 - `index.html` — the built, self-contained page (this is what GitHub Pages serves).
