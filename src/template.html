@@ -86,7 +86,9 @@ svg text{font-family:"IBM Plex Sans",Arial,sans-serif;fill:var(--ink)}
 @media(max-width:760px){.sections{grid-template-columns:1fr}}
 section.card{scroll-margin-top:0}
 .ls{display:none}
+.seg.mk{display:none}.msel{display:block;font-size:13px;height:32px;min-width:120px;padding:4px 28px 4px 10px;background-position:right 10px center}
 @media(max-width:700px){
+.msel{min-width:0;padding:4px 24px 4px 8px;background-position:right 8px center}#chartcard .controls{display:flex;flex-wrap:wrap;gap:8px 12px}#chartcard .crow{display:contents}.grp.nolab .lab{display:none}
 .lf,.cn{display:none}.ls{display:inline}
 .controls .crow,.card>.row{gap:8px 12px;margin:0 0 8px}
 .controls .grp,.card>.row .grp{flex-direction:row;align-items:center;gap:6px}
@@ -167,10 +169,10 @@ aside.dside .mini{margin:0 0 6px}aside.dside .mini .mt{font:600 11.5px "IBM Plex
   <div class="crow">
    <div class="grp"><div class="lab"><span class="lf">Sort brands by</span><span class="ls">Sort</span></div><div class="seg" id="ctl-sort"></div></div>
    <div class="grp"><div class="lab"><label for="year">Year</label></div><select id="year" aria-label="Year"></select></div>
-   <div class="grp full"><div class="lab">Layout</div><div class="seg" id="ctl-group"></div></div>
+   <div class="grp nolab"><div class="lab">Layout</div><div class="seg" id="ctl-group"></div></div>
   </div>
   <div class="crow">
-   <div class="grp full"><div class="lab">Market</div><div class="seg" id="mc-c"></div></div>
+   <div class="grp nolab"><div class="lab">Market</div><div class="seg" id="mc-c"></div></div>
    <div class="grp full"><div class="lab"><span class="lf">Compare people by</span><span class="ls">By</span></div><div class="seg" id="mc-l"></div></div>
   </div>
  </div>
@@ -236,6 +238,10 @@ const two=(f,s)=>`<span class="lf">${f}</span><span class="ls">${s}</span>`;
 const SHL={politics:'Politics',edu:'Education',age:'Age',users:'Use'};
 const lensLbl=d=>two(LENS[d].short||LENS[d].name,SHL[d]);
 const ctryLbl=d=>d==='All'?'All<span class="cn"> markets</span>':flag(d,14)+'<span class="cn">'+d+'</span>';
+function mkSel(sel,items,cur,label,pick){const seg=d3.select(sel).classed('mk',true),g=d3.select(seg.node().parentNode);
+ let s=g.select('select.msel');if(s.empty())s=g.append('select').attr('class','msel gsel');
+ s.attr('aria-label',label).on('change',function(){pick(this.value)});
+ s.selectAll('option').data(items).join('option').attr('value',d=>d[0]).text(d=>d[1]);s.property('value',cur)}
 const fmtN=n=>d3.format(',')(Math.round(n));
 const moe=(p,n)=>1.96*Math.sqrt(p*(1-p)/Math.max(n,1));
 
@@ -245,6 +251,7 @@ function buildControls(){
  if(d3.select('#sel-lens').empty())d3.select('#ctl-lens').append('select').attr('class','gsel').attr('id','sel-lens').attr('aria-label','View: changes every chart on the page').on('change',function(){setGlobal(state.c,this.value,true)}).selectAll('option').data(Object.keys(LENS)).join('option').attr('value',d=>d).property('selected',d=>d===state.lens).text(d=>LENS[d].name);
  d3.select('#sel-country').property('value',state.c);d3.select('#sel-lens').property('value',state.lens);
  d3.select('#mc-c').selectAll('button').data(COUNTRIES).join('button').attr('class',d=>d===state.c?'on':'').attr('aria-label',d=>d).html(ctryLbl).on('click',(e,d)=>setGlobal(d,state.lens,false));
+ mkSel('#mc-c',COUNTRIES.map(c=>[c,c]),state.c,'Market',v=>setGlobal(v,state.lens,false));
  d3.select('#mc-l').selectAll('button').data(Object.keys(LENS)).join('button').attr('class',d=>d===state.lens?'on':'').html(lensLbl).on('click',(e,d)=>setGlobal(state.c,d,true));
  d3.select('#coming').text(LENS[state.lens].years?`${LENS[state.lens].name}: ${LENS[state.lens].years.join(', ')} only for now.`:'');
  d3.select('#ctl-group').selectAll('button').data([[false,'One ranked list','Ranked'],[true,'Grouped by outlet type','By type']]).join('button').attr('class',d=>d[0]===state.group?'on':'').html(d=>two(d[1],d[2])).on('click',(e,d)=>{state.group=d[0];update(true)});
@@ -466,7 +473,7 @@ const govAt=(c,y)=>GOV[c].find(g=>g.f<=+y&&+y<=g.t);
 const PBCOL=['#54778d','#b1165e','#009a84','#fe6901','#54778d','#2872c7'];
 const pbs={lens:state.lens,c:state.c};
 function pbControls(){d3.select('#ctl-pbm').selectAll('button').data(Object.keys(LENS)).join('button').attr('class',d=>d===pbs.lens?'on':'').html(lensLbl).on('click',(e,d)=>setGlobal(state.c,d,true))}
-function pbCtry(){d3.select('#ctl-pbc').selectAll('button').data([...COUNTRIES,'All']).join('button').attr('class',d=>d===pbs.c?'on':'').attr('aria-label',d=>d==='All'?'All markets':d).html(ctryLbl).on('click',(e,d)=>{if(d==='All'){pbs.c='All';pbCtry();renderPB()}else setGlobal(d,pbs.lens,false)})}
+function pbCtry(){d3.select('#ctl-pbc').selectAll('button').data([...COUNTRIES,'All']).join('button').attr('class',d=>d===pbs.c?'on':'').attr('aria-label',d=>d==='All'?'All markets':d).html(ctryLbl).on('click',(e,d)=>{if(d==='All'){pbs.c='All';pbCtry();renderPB()}else setGlobal(d,pbs.lens,false)});mkSel('#ctl-pbc',[...COUNTRIES.map(c=>[c,c]),['All','All markets']],pbs.c,'Market',v=>{if(v==='All'){pbs.c='All';pbCtry();renderPB()}else setGlobal(v,pbs.lens,false)})}
 pbControls();pbCtry();
 function renderPB(){
  const L=LENS[pbs.lens],grid=d3.select('#pbgrid');grid.html('');
@@ -556,6 +563,7 @@ function setupHeat(cfg){
  const brandsFor=c=>ROWS.filter(r=>r.c===c&&r.t===cfg.type&&!(cfg.exclude&&cfg.exclude.test(r.b))&&Y.filter(y=>r.y[y]&&r.y[y].T).length>=cfg.minYears);
  function controls(){
   d3.select(`#${id}-c`).selectAll('button').data([...COUNTRIES,'All']).join('button').attr('class',d=>d===hs.c?'on':'').attr('disabled',d=>d!=='All'&&!brandsFor(d).length?true:null).attr('title',d=>d!=='All'&&!brandsFor(d).length?'No outlets of this type with at least three years of data':null).attr('aria-label',d=>d==='All'?'All markets':d).html(ctryLbl).on('click',(e,d)=>{if(d==='All'){hs.c='All';hs.sel=null;controls();render()}else setGlobal(d,hs.lens,false)});
+  mkSel(`#${id}-c`,[...COUNTRIES.map(c=>[c,c]),['All','All markets']],hs.c,'Market',v=>{if(v==='All'){hs.c='All';hs.sel=null;controls();render()}else setGlobal(v,hs.lens,false)});
   d3.select(`#${id}-l`).selectAll('button').data(Object.keys(LENS)).join('button').attr('class',d=>d===hs.lens?'on':'').html(lensLbl).on('click',(e,d)=>setGlobal(state.c,d,true));
  }
  const colour=L=>{const f=d3.scaleLinear().domain([-40,0,40]).range([L.ca,'#f1f2f6',L.cb]).interpolate(d3.interpolateRgb).clamp(true);return f};
