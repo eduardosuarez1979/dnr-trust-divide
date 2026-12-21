@@ -284,7 +284,7 @@ function update(rebuild){
  if(rebuild)buildControls();
  yr.property('value',state.y);
  const L=LENS[state.lens],rs=currentRows();
- d3.select('#title').text(`${state.c}: ${L.q}`);
+ d3.select('#title').html(flag(state.c,24)+state.c+': '+L.q);
  d3.select('#dek').text(`Share who trust each brand, 0–10 trust scale (6–10 = trust), among people who have heard of it. ${state.y}.`);
  renderLegend(L);
  const W=Math.max(320,document.getElementById('chart').clientWidth),narrow=W<640,panel=!narrow&&wide(),left=narrow?118:panel?176:210,right=narrow?64:panel?112:262,top=narrow?38:54,rh=30,H=top+Math.max(rs.total||0,rh)+14;
