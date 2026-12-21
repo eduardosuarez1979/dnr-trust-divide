@@ -222,7 +222,7 @@ body{overflow-x:hidden}#briefing{background:#002147;color:#fff;border-radius:0;b
  <p class="foot">Source: Reuters Institute Digital News Report 2019–2026, country data tables and respondent-level survey files. Base: people who have heard of each brand.</p>
 </section>
 <section class="card" id="briefing">
- <h2 id="bf-h">What stands out</h2>
+ <h2 id="bf-h">Trust in news brands · what stands out</h2>
  <p class="dek">A quick read of the biggest changes and divides in the data for one market. Only differences larger than the sampling margin are counted.</p>
  <div class="row"><div class="grp nolab"><div class="lab">Market</div><div class="seg" id="bf-c"></div></div></div>
  <ul id="bf-list" class="bf"></ul>
@@ -553,7 +553,7 @@ function briefFacts(c){const rows=ROWS.filter(r=>r.c===c&&r.t!=='AGY'&&!/regiona
  const pol=lensGap('politics');out.polTop=pol.cur.sort((x,y)=>Math.abs(y.g)-Math.abs(x.g))[0];out.polChg=pol.chg.sort((x,y)=>Math.abs(y.d)-Math.abs(x.d))[0];
  const ed=lensGap('edu').cur.sort((x,y)=>Math.abs(y.g)-Math.abs(x.g))[0],ag=lensGap('age').cur.sort((x,y)=>Math.abs(y.g)-Math.abs(x.g))[0];
  out.demo=ed&&(!ag||Math.abs(ed.g)>=Math.abs(ag.g))?ed:ag;return out}
-function renderBrief(){const c=state.c;d3.select('#bf-h').html(flag(c,24)+c+': what stands out');
+function renderBrief(){const c=state.c;d3.select('#bf-h').html(flag(c,24)+c+': Trust in news brands · what stands out');
  mkSel('#bf-c',COUNTRIES.map(x=>[x,x]),c,'Market',v=>setGlobal(v,state.lens,false));
  const f=briefFacts(c),items=[],pp=n=>{n=Math.round(Math.abs(n));return n+(n===1?' percentage point':' percentage points')};
  const link=(b,l)=>` <button type="button" class="bfl" data-b="${b.replace(/"/g,'&quot;')}" data-l="${l||''}">View in chart ›</button>`;
@@ -747,8 +747,8 @@ function panel(s){const det=d3.select(`#${id}-d`);det.html('');
  d3.select(`#${id}-p`).on('click',function(){const b=document.getElementById(`${id}-i`);const o=b.style.display==='block';b.style.display=o?'none':'block';this.setAttribute('aria-expanded',!o);this.textContent=(o?'+':'–')+' Methodology and notes';info()});
  HEATS.push(render);HSET.push((c,l,keep)=>{hs.c=(keep&&hs.c==='All')?'All':c;hs.lens=l;hs.sel=null;controls();render();if(document.getElementById(`${id}-i`).style.display==='block')info()});controls();render();
 }
-setupHeat({id:'print',type:'PRINT',minYears:3,exclude:/regional|local/i,title:'Do readers of legacy print outlets divide over the same titles?',dek:'Newspapers and magazines together: how far apart the two groups are on trust in each title, 2019–2026. One row per outlet, one column per year.'});
-setupHeat({id:'digital',type:'DIG',c:'Germany',minYears:3,exclude:/regional|local/i,title:'Do digital-born outlets divide their audiences differently?',dek:'Outlets that started online. Far fewer have been in the survey long enough to compare, so each market shows only the few that have at least three years of data.',note:'Digital-born outlets are only included from the year the survey first asked about them, so some rows start later, and some markets have only one or two outlets (the UK only HuffPost). Treat the comparison across markets with care.'});
+setupHeat({id:'print',type:'PRINT',minYears:3,exclude:/regional|local/i,title:'Trust in legacy print media',dek:'Newspapers and magazines together: how far apart the two groups are on trust in each title, 2019–2026. One row per outlet, one column per year.'});
+setupHeat({id:'digital',type:'DIG',c:'Germany',minYears:3,exclude:/regional|local/i,title:'Trust in digital-born outlets',dek:'Outlets that started online. Far fewer have been in the survey long enough to compare, so each market shows only the few that have at least three years of data.',note:'Digital-born outlets are only included from the year the survey first asked about them, so some rows start later, and some markets have only one or two outlets (the UK only HuffPost). Treat the comparison across markets with care.'});
 
 /* sticky header per chart card (desktop) */
 function setupSticky(card){
