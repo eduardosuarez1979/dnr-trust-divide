@@ -87,7 +87,7 @@ svg text{font-family:"IBM Plex Sans",Arial,sans-serif;fill:var(--ink)}
 section.card{scroll-margin-top:0}
 .ls{display:none}
 @media(max-width:700px){
-.lf,.nm{display:none}.ls{display:inline}
+.lf,.cn{display:none}.ls{display:inline}
 .controls .crow,.card>.row{gap:8px 12px;margin:0 0 8px}
 .controls .grp,.card>.row .grp{flex-direction:row;align-items:center;gap:6px}
 .controls .grp.full,.card>.row .grp.full{flex:1 0 100%}
@@ -237,7 +237,7 @@ function flag(c,s){s=s||14;const id='fc'+(++_fid),r=s/2;let body='';
 const two=(f,s)=>`<span class="lf">${f}</span><span class="ls">${s}</span>`;
 const SHL={politics:'Politics',edu:'Education',age:'Age',users:'Use'};
 const lensLbl=d=>two(LENS[d].short||LENS[d].name,SHL[d]);
-const ctryLbl=d=>d==='All'?'All<span class="nm"> markets</span>':flag(d,14)+'<span class="nm">'+d+'</span>';
+const ctryLbl=d=>d==='All'?'All<span class="cn"> markets</span>':flag(d,14)+'<span class="cn">'+d+'</span>';
 const fmtN=n=>d3.format(',')(Math.round(n));
 const moe=(p,n)=>1.96*Math.sqrt(p*(1-p)/Math.max(n,1));
 
