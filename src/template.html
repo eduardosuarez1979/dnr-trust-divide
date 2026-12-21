@@ -93,7 +93,7 @@ svg text{font-family:"IBM Plex Sans",Arial,sans-serif;fill:var(--ink)}
 @media(max-width:700px){.gbar{gap:8px 12px}.gbar .grp{flex:1 1 140px}.gbar .grp:last-child{flex:1 0 100%;flex-direction:row}.gbar .grp:last-child .lab{display:none}.cl{height:auto;border:0;background:none;padding:2px 0;text-decoration:underline;text-underline-offset:3px;font-size:12.5px;color:var(--mut)}.gsel{width:100%;min-width:0;font-size:14px}.glead{width:100%;font:700 17px "PT Serif",Georgia,serif;color:var(--ink)}}
 .gtag{align-self:flex-end;font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;color:#fff;background:var(--ink);padding:5px 9px;border-radius:2px}
 
-.intro{margin:0 0 20px}.intro .legend{margin:0 0 10px;font-size:12.5px;gap:6px 16px}.intro .legend span,.gx{white-space:nowrap}.gx{color:var(--mut)}
+.intro{margin:0 0 20px}#chartcard .legend{margin:12px 0 2px;font-size:12.5px;gap:6px 16px}#chartcard .legend span,.gx{white-space:nowrap}.gx{color:var(--mut)}
 .sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 14px}
 .sc{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
 .sc:hover,.sc:focus-visible{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
@@ -186,7 +186,6 @@ body{overflow-x:hidden}#briefing{background:#002147;color:#fff;border-radius:0;b
  <div class="grp"><div class="lab">&nbsp;</div><button id="copylink" class="cl" type="button">Copy link to this view</button></div>
 </div>
 <div class="intro">
- <div class="legend" id="legend"></div>
  <nav class="sections" aria-label="Jump to a section">
   <a href="#pb" class="sc"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><path d="M19 10 L13 3 M31 10 L37 3" stroke="#222429" stroke-width="1.8" stroke-linecap="round" fill="none"/><rect x="3" y="10" width="44" height="27" rx="3.5" fill="#54778d"/><rect x="8" y="15" width="34" height="13" rx="1.5" fill="#fff"/><rect x="8" y="31" width="22" height="3" rx="1.5" fill="#b1165e"/><path d="M52 17 Q57 23.5 52 30 M57 12 Q64 23.5 57 35" stroke="#b1165e" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span><b>Public broadcasters</b><em>One chart per public broadcaster</em></span></a>
   <a href="#print" class="sc"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><rect x="38" y="8" width="20" height="30" rx="1.5" fill="#e9ebf1" stroke="#222429" stroke-width="1.5"/><path d="M43 16h10M43 21h10M43 26h10M43 31h7" stroke="#9aa1ad" stroke-width="2" stroke-linecap="round"/><rect x="5" y="2" width="38" height="36" rx="1.5" fill="#fff" stroke="#222429" stroke-width="1.5"/><rect x="9" y="6" width="30" height="6" fill="#b1165e"/><rect x="9" y="15" width="14" height="11" fill="#54778d"/><path d="M27 16.5h12M27 21h12M27 25.5h8M9 30h30M9 34h22" stroke="#9aa1ad" stroke-width="2" stroke-linecap="round"/></svg><span><b>Legacy print</b><em>Newspapers and magazines, year by year</em></span></a>
@@ -211,6 +210,7 @@ body{overflow-x:hidden}#briefing{background:#002147;color:#fff;border-radius:0;b
    <div class="grp full"><div class="lab"><span class="lf">Compare people by</span><span class="ls">By</span></div><div class="seg" id="mc-l"></div></div>
   </div>
  </div>
+ <div class="legend" id="legend"></div>
  <div class="split"><div id="chart"></div><aside id="detail" aria-label="Brand detail"></aside></div>
  <div class="more"><button id="plus" aria-expanded="false" aria-controls="info">+ Methodology and notes</button><button class="tblbtn" id="tbl-main" aria-expanded="false" aria-controls="tbox-main">+ View data as a table</button></div>
  <div id="info" role="region" aria-label="Methodology and notes"></div>
