@@ -165,12 +165,12 @@ body:has(.sheet){padding-bottom:48vh}}
 .bf li::before{content:"";position:absolute;left:2px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--accent)}.bf b{font-weight:700}
 .bfl{border:0;background:none;color:var(--accent);font:600 12.5px "IBM Plex Sans",Arial,sans-serif;cursor:pointer;padding:0 0 0 6px;white-space:nowrap}.bfl:hover{text-decoration:underline}
 #briefing .controls,#briefing .row{border:0}
-#briefing{background:#002147;color:#fff;border-radius:4px;padding:30px 28px 22px;margin-top:28px;margin-bottom:28px}
-#briefing .dek,#briefing .foot{max-width:none}#briefing h2{color:#fff}#briefing .dek,#briefing .foot{color:rgba(255,255,255,.78)}#briefing .lab{color:rgba(255,255,255,.78)}
+body{overflow-x:hidden}#briefing{background:#002147;color:#fff;border-radius:0;box-sizing:border-box;width:100vw;margin:28px calc(50% - 50vw);padding:36px max(20px,calc(50vw - 580px)) 30px}#briefing>*{max-width:1000px}
+#briefing h2{color:#fff}#briefing .dek,#briefing .foot{color:rgba(255,255,255,.78)}#briefing .lab{color:rgba(255,255,255,.78)}
 #briefing .bf li{border-top-color:rgba(255,255,255,.22);color:#fff}#briefing .bf li::before{background:#ff9cc4}
 #briefing .bfl{color:#ffb3d3}#briefing .bfl:hover{color:#fff}
 #briefing select.msel{background-color:#fff;color:#222429;border-color:#fff}
-@media(max-width:700px){#briefing{padding:22px 16px 16px;border-radius:0;margin-left:-16px;margin-right:-16px}}
+@media(max-width:700px){#briefing{padding:24px 20px 18px}}
 </style>
 </head>
 <body>
