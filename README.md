@@ -6,7 +6,7 @@ An interactive on trust in news brands in the UK, Spain, France, Germany and Ita
 
 ## Deep links
 
-`?country=spain&view=education` — countries: `uk`, `spain`, `france`, `germany`, `italy`; views: `politics`, `education`, `age`, `use`. Add `#pb`, `#print` or `#digital` to jump to a section.
+`?country=spain&view=education` — countries: `uk`, `spain`, `france`, `germany`, `italy`; views: `politics`, `education`, `age`, `use`. Optional, for the main chart: `year=2022`, `sort=gap|change|trust`, `layout=ranked|type`, `brand=BBC News` (opens that brand's trends). Example: `?country=uk&view=age&year=2022&sort=change&brand=BBC%20News`. The address bar updates as you change the page, and "Copy link to this view" copies it. Add `#pb`, `#print` or `#digital` to jump to a section.
 
 ## Files
 
@@ -18,4 +18,8 @@ An interactive on trust in news brands in the UK, Spain, France, Germany and Ita
 
 Source: Reuters Institute Digital News Report 2019–2026. Trust is the share answering 6–10 on a 0–10 scale among people who have heard of the brand. Group results come from the survey's respondent-level files, which are not included here; only aggregated results are. Group totals match the published country tables. Government periods are compiled from public records and not independently verified.
 
-Fonts load from Google Fonts. This is a work in progress.
+## Licence
+
+CC BY 4.0 for the content of this repository; see `LICENSE`. D3 is ISC-licensed.
+
+Fonts load from Google Fonts. This is an experimental page produced by Eduardo Suárez with Claude Sonnet 5.5 using Reuters Institute Digital News Report data; it is not an official Reuters Institute publication. Work in progress.

@@ -1,0 +1,15 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+The content of this repository (the page design, text, charts code and the aggregated
+results in src/data.json) is licensed under CC BY 4.0.
+
+You are free to share (copy and redistribute) and adapt (remix, transform and build upon)
+this material for any purpose, including commercially, as long as you give appropriate credit
+to the Reuters Institute Digital News Report, link to the licence and indicate if changes were made.
+
+Summary: https://creativecommons.org/licenses/by/4.0/
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Exceptions: src/d3.v7.min.js is D3, distributed under the ISC licence (see https://github.com/d3/d3/blob/main/LICENSE).
+The Reuters Institute and Digital News Report names and any logos are not covered by this licence.
+Fonts are loaded from Google Fonts under their own open licences.

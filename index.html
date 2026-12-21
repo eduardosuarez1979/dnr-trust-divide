@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore how views have evolved through the Digital News Report survey data, and how much people are divided by use, age, education and politics.">
+<meta name="license" content="https://creativecommons.org/licenses/by/4.0/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Reuters Institute Digital News Report">
 <meta property="og:title" content="Who trusts each top news brand in five European countries">
@@ -80,6 +81,7 @@ svg text{font-family:"IBM Plex Sans",Arial,sans-serif;fill:var(--ink)}
 .read{font:400 14px/1.5 "PT Serif",Georgia,serif;margin:0 0 8px;max-width:900px}
 #detail{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 #detail h3{font:700 16px "PT Serif",Georgia,serif;margin:0 0 2px}
+.lic{max-width:1200px;margin:0 auto;padding:8px 20px 40px}.lic p{font-size:12px;line-height:1.5;color:var(--mut);margin:0 0 6px}.lic p:first-child{border-top:1px solid var(--line);padding-top:14px}.lic a{color:inherit;text-decoration:underline}
 .foot{font-size:12px;color:var(--mut);margin-top:10px}
 .coming{font-size:11.5px;color:var(--mut);margin-top:2px}
 #pb{margin-top:28px}
@@ -211,6 +213,7 @@ body:has(.sheet){padding-bottom:48vh}}
  <p class="foot">Source: Reuters Institute Digital News Report 2019–2026. Government periods compiled from public records by the authors and not independently verified.</p>
 </section>
 </main>
+<footer class="lic"><p><strong>Disclaimer:</strong> this is an experimental page produced by Eduardo Suárez with Claude Sonnet 5.5, using data from the Reuters Institute's Digital News Report. It is not an official Reuters Institute publication.</p><p>This interactive is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">Creative Commons Attribution 4.0 (CC BY 4.0)</a>: you may share and adapt it with credit to the Reuters Institute Digital News Report.</p></footer>
 <div id="tip"></div>
 
 <script>// https://d3js.org v7.9.0 Copyright 2010-2023 Mike Bostock
@@ -446,6 +449,7 @@ function mobPick(anchor,key,opts,cur,pick){let w=d3.select('#mp-'+key);if(w.empt
  const s=w.select('select');s.selectAll('option').data([['','Choose a brand…'],...opts]).join('option').attr('value',d=>d[0]).text(d=>d[1]);s.property('value',cur||'')}
 function keepVisible(el){requestAnimationFrame(()=>{const b=el.getBoundingClientRect(),lim=innerHeight*.52;if(b.bottom>lim||b.top<0)window.scrollBy({top:b.top-innerHeight*.15,behavior:'smooth'})})}
 function renderDetail(hov){
+ if(!hov&&typeof VSLUG!=='undefined')syncURL();
  const box=d3.select('#detail');box.html('');box.classed('sheet',!wide()&&!!state.sel);
  {const seen=new Set(),opts=[];d3.selectAll('#chart g.rowg').each(d=>{if(!seen.has(d.r.b)){seen.add(d.r.b);opts.push([d.r.b,d.r.b])}});
   mobPick(document.getElementById('detail'),'main',opts,state.sel,v=>{state.sel=v||null;const rg=d3.selectAll('#chart g.rowg').classed('sel',z=>z.r.b===state.sel);renderDetail();if(state.sel&&!wide()){const n=rg.filter(z=>z.r.b===state.sel).node();if(n)keepVisible(n)}})}
@@ -481,11 +485,15 @@ function renderDetail(hov){
 
 addEventListener('resize',()=>{update(false);renderPB();HEATS.forEach(f=>f())});
 /* deep links: ?country=spain&view=age */
-const VSLUG={politics:'politics',edu:'education',age:'age',users:'use'};
+const VSLUG={politics:'politics',edu:'education',age:'age',users:'use'},SSLUG={gap:'gap',chg:'change',trust:'trust'};
 (function(){const q=new URLSearchParams(location.search),c=(q.get('country')||'').toLowerCase(),v=(q.get('view')||'').toLowerCase();
  const cc=COUNTRIES.find(x=>x.toLowerCase()===c),vv=Object.keys(VSLUG).find(k=>VSLUG[k]===v||k===v);
- if(cc)state.c=cc;if(vv)state.lens=vv;const ys=lensYears();if(!ys.includes(state.y))state.y=ys[ys.length-1]})();
-function deepURL(){const u=new URL(location.href);u.search='';u.searchParams.set('country',state.c.toLowerCase());u.searchParams.set('view',VSLUG[state.lens]);return u}
+ if(cc)state.c=cc;if(vv)state.lens=vv;
+ const yy=Y.find(t=>String(t)===q.get('year')),so=Object.keys(SSLUG).find(k=>SSLUG[k]===(q.get('sort')||'').toLowerCase()),ly=(q.get('layout')||'').toLowerCase(),br=(q.get('brand')||'').toLowerCase();
+ if(yy)state.y=yy;if(so)state.sort=so;if(ly==='ranked')state.group=false;if(ly==='type')state.group=true;
+ if(br){const rr=ROWS.find(r=>r.c===state.c&&r.b.toLowerCase()===br);if(rr)state.sel=rr.b}
+ const ys=lensYears();if(!ys.includes(state.y))state.y=ys[ys.length-1]})();
+function deepURL(){const u=new URL(location.href);u.search='';u.searchParams.set('country',state.c.toLowerCase());u.searchParams.set('view',VSLUG[state.lens]);if(String(state.y)!==String(Y[Y.length-1]))u.searchParams.set('year',state.y);if(state.sort!=='gap')u.searchParams.set('sort',SSLUG[state.sort]);if(!state.group)u.searchParams.set('layout','ranked');if(state.sel)u.searchParams.set('brand',state.sel);return u}
 function syncURL(){try{history.replaceState(null,'',deepURL().search+location.hash)}catch(e){}document.title=`${state.c} · ${LENS[state.lens].name} – Who trusts each top news brand`}
 update(true);
 
