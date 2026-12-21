@@ -76,7 +76,7 @@ svg text{font-family:"IBM Plex Sans",Arial,sans-serif;fill:var(--ink)}
 .gbar .grp{align-self:flex-start}.cl{height:40px;font-size:13px}.gbar .coming:empty{display:none}.gbar .lab{line-height:14px;height:14px}.gsel{height:40px}
 @media(max-width:700px){.gbar{gap:8px 12px}.gbar .grp{flex:1 1 140px}.gbar .grp:last-child{flex:1 0 100%;flex-direction:row}.gbar .grp:last-child .lab{display:none}.cl{height:auto;border:0;background:none;padding:2px 0;text-decoration:underline;text-underline-offset:3px;font-size:12.5px;color:var(--mut)}.gsel{width:100%;min-width:0;font-size:14px}.glead{width:100%;font:700 17px "PT Serif",Georgia,serif;color:var(--ink)}}
 .gtag{align-self:flex-end;font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;color:#fff;background:var(--ink);padding:5px 9px;border-radius:2px}
-@media(min-width:1000px){.gbar{position:sticky;top:0;z-index:20}}
+
 .intro{margin:0 0 20px}.intro .legend{margin:0 0 10px;font-size:12.5px;gap:6px 16px}.intro .legend span,.gx{white-space:nowrap}.gx{color:var(--mut)}
 .sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 14px}
 .sc{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
@@ -84,7 +84,30 @@ svg text{font-family:"IBM Plex Sans",Arial,sans-serif;fill:var(--ink)}
 .sc svg{flex:none;border-radius:2px}
 .sc b{display:block;font:700 15px "PT Serif",Georgia,serif}.sc em{display:block;font:400 12.5px/1.35 "IBM Plex Sans",Arial,sans-serif;font-style:normal;color:var(--mut);margin-top:2px}
 @media(max-width:760px){.sections{grid-template-columns:1fr}}
-section.card{scroll-margin-top:90px}
+section.card{scroll-margin-top:0}
+.ls{display:none}
+@media(max-width:700px){
+.lf,.nm{display:none}.ls{display:inline}
+.controls .crow,.card>.row{gap:8px 12px;margin:0 0 8px}
+.controls .grp,.card>.row .grp{flex-direction:row;align-items:center;gap:6px}
+.controls .grp.full,.card>.row .grp.full{flex:1 0 100%}
+.controls .lab,.card>.row .lab{font-size:10px;white-space:nowrap}
+.controls .seg,.card>.row .seg{flex-wrap:nowrap;gap:5px}
+.controls button,.card>.row button{padding:5px 8px;font-size:12.5px;white-space:nowrap}
+#mc-c button,#ctl-pbc button,[id$='-c'] button{padding:5px 7px}
+.fl{margin-right:0}
+#chartcard .controls{padding:8px 0 2px;margin:6px 0 8px}
+select#year{padding:4px 2px}
+}
+/* sticky chart header on desktop */
+.stick{background:#fff}
+@media(min-width:1000px){
+.stick{position:sticky;top:0;z-index:15}
+.stick.stuck{border-bottom:1px solid var(--line);box-shadow:0 6px 10px -8px rgba(0,0,0,.25)}
+.stick.stuck .dek{display:none}.stick.stuck h2{font-size:18px;margin:6px 0 2px}
+.stick.stuck .lab{display:none}.stick.stuck .controls,.stick.stuck .row{margin:2px 0 6px;padding:2px 0 0;border:0}.stick.stuck .crow{margin:0 0 4px}
+#detail,aside.dside{top:calc(var(--sh,0px) + 10px);max-height:calc(100vh - var(--sh,0px) - 20px)}
+}
 .csec{margin-top:18px}.ch{font:700 18px "PT Serif",Georgia,serif;margin:0 0 2px;border-top:2px solid var(--ink);padding-top:6px}.prow{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:8px}.panel h4{font:600 13px "IBM Plex Sans";margin:0 0 2px}
 .panel .gov{font-size:11.5px;color:var(--mut);margin:2px 0 0;line-height:1.4}
 .pt{cursor:pointer}
@@ -142,13 +165,13 @@ aside.dside .mini{margin:0 0 6px}aside.dside .mini .mt{font:600 11.5px "IBM Plex
  <p class="dek" id="dek"></p>
  <div class="controls">
   <div class="crow">
-   <div class="grp"><div class="lab">Sort brands by</div><div class="seg" id="ctl-sort"></div></div>
+   <div class="grp"><div class="lab"><span class="lf">Sort brands by</span><span class="ls">Sort</span></div><div class="seg" id="ctl-sort"></div></div>
    <div class="grp"><div class="lab"><label for="year">Year</label></div><select id="year" aria-label="Year"></select></div>
-   <div class="grp"><div class="lab">Layout</div><div class="seg" id="ctl-group"></div></div>
+   <div class="grp full"><div class="lab">Layout</div><div class="seg" id="ctl-group"></div></div>
   </div>
   <div class="crow">
-   <div class="grp"><div class="lab">Market</div><div class="seg" id="mc-c"></div></div>
-   <div class="grp"><div class="lab">Compare people by</div><div class="seg" id="mc-l"></div></div>
+   <div class="grp full"><div class="lab">Market</div><div class="seg" id="mc-c"></div></div>
+   <div class="grp full"><div class="lab"><span class="lf">Compare people by</span><span class="ls">By</span></div><div class="seg" id="mc-l"></div></div>
   </div>
  </div>
  <div class="split"><div id="chart"></div><aside id="detail" aria-label="Brand detail"></aside></div>
@@ -159,7 +182,7 @@ aside.dside .mini{margin:0 0 6px}aside.dside .mini .mt{font:600 11.5px "IBM Plex
 <section class="card" id="pb">
  <h2>How has trust in public broadcasters moved, and who was in government?</h2>
  <p class="dek">One chart per public broadcaster: share who trust it, 2019–2026, for the two groups selected, with the government in office at the time of the January–February survey shaded behind the lines.</p>
- <div class="row"><div class="grp"><div class="lab">Market</div><div class="seg" id="ctl-pbc"></div></div><div class="grp"><div class="lab">Compare people by</div><div class="seg" id="ctl-pbm"></div></div></div>
+ <div class="row"><div class="grp full"><div class="lab">Market</div><div class="seg" id="ctl-pbc"></div></div><div class="grp full"><div class="lab"><span class="lf">Compare people by</span><span class="ls">By</span></div><div class="seg" id="ctl-pbm"></div></div></div>
  <div class="legend" id="pblegend"></div>
  <div id="pbgrid"></div>
  <div class="more"><button id="plus2" aria-expanded="false" aria-controls="info2">+ Methodology and notes</button></div>
@@ -211,6 +234,10 @@ function flag(c,s){s=s||14;const id='fc'+(++_fid),r=s/2;let body='';
  body=body.replace(/ height="%2"/,'');
  return `<svg class="fl" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="${r}" cy="${r}" r="${r}"/></clipPath></defs><g clip-path="url(#${id})">${body}</g><circle cx="${r}" cy="${r}" r="${r-.4}" fill="none" stroke="rgba(0,0,0,.18)" stroke-width=".8"/></svg>`}
 
+const two=(f,s)=>`<span class="lf">${f}</span><span class="ls">${s}</span>`;
+const SHL={politics:'Politics',edu:'Education',age:'Age',users:'Use'};
+const lensLbl=d=>two(LENS[d].short||LENS[d].name,SHL[d]);
+const ctryLbl=d=>d==='All'?'All<span class="nm"> markets</span>':flag(d,14)+'<span class="nm">'+d+'</span>';
 const fmtN=n=>d3.format(',')(Math.round(n));
 const moe=(p,n)=>1.96*Math.sqrt(p*(1-p)/Math.max(n,1));
 
@@ -219,11 +246,11 @@ function buildControls(){
  if(d3.select('#sel-country').empty())d3.select('#ctl-country').append('select').attr('class','gsel').attr('id','sel-country').attr('aria-label','Country: changes every chart on the page').on('change',function(){setGlobal(this.value,state.lens,false)}).selectAll('option').data(COUNTRIES).join('option').attr('value',d=>d).property('selected',d=>d===state.c).text(d=>d);
  if(d3.select('#sel-lens').empty())d3.select('#ctl-lens').append('select').attr('class','gsel').attr('id','sel-lens').attr('aria-label','View: changes every chart on the page').on('change',function(){setGlobal(state.c,this.value,true)}).selectAll('option').data(Object.keys(LENS)).join('option').attr('value',d=>d).property('selected',d=>d===state.lens).text(d=>LENS[d].name);
  d3.select('#sel-country').property('value',state.c);d3.select('#sel-lens').property('value',state.lens);
- d3.select('#mc-c').selectAll('button').data(COUNTRIES).join('button').attr('class',d=>d===state.c?'on':'').html(d=>flag(d,14)+d).on('click',(e,d)=>setGlobal(d,state.lens,false));
- d3.select('#mc-l').selectAll('button').data(Object.keys(LENS)).join('button').attr('class',d=>d===state.lens?'on':'').text(d=>LENS[d].short||LENS[d].name).on('click',(e,d)=>setGlobal(state.c,d,true));
+ d3.select('#mc-c').selectAll('button').data(COUNTRIES).join('button').attr('class',d=>d===state.c?'on':'').attr('aria-label',d=>d).html(ctryLbl).on('click',(e,d)=>setGlobal(d,state.lens,false));
+ d3.select('#mc-l').selectAll('button').data(Object.keys(LENS)).join('button').attr('class',d=>d===state.lens?'on':'').html(lensLbl).on('click',(e,d)=>setGlobal(state.c,d,true));
  d3.select('#coming').text(LENS[state.lens].years?`${LENS[state.lens].name}: ${LENS[state.lens].years.join(', ')} only for now.`:'');
- d3.select('#ctl-group').selectAll('button').data([[false,'One ranked list'],[true,'Grouped by outlet type']]).join('button').attr('class',d=>d[0]===state.group?'on':'').text(d=>d[1]).on('click',(e,d)=>{state.group=d[0];update(true)});
- d3.select('#ctl-sort').selectAll('button').data([['gap','Gap'],['chg','Gap change since 2019'],['trust','Trust']]).join('button').attr('class',d=>d[0]===state.sort?'on':'').text(d=>d[1]).on('click',(e,d)=>{state.sort=d[0];update(true)});
+ d3.select('#ctl-group').selectAll('button').data([[false,'One ranked list','Ranked'],[true,'Grouped by outlet type','By type']]).join('button').attr('class',d=>d[0]===state.group?'on':'').html(d=>two(d[1],d[2])).on('click',(e,d)=>{state.group=d[0];update(true)});
+ d3.select('#ctl-sort').selectAll('button').data([['gap','Gap','Gap'],['chg','Gap change since 2019','Change'],['trust','Trust','Trust']]).join('button').attr('class',d=>d[0]===state.sort?'on':'').html(d=>two(d[1],d[2])).on('click',(e,d)=>{state.sort=d[0];update(true)});
 
 }
 function syncYear(){}
@@ -440,8 +467,8 @@ const GOV={
 const govAt=(c,y)=>GOV[c].find(g=>g.f<=+y&&+y<=g.t);
 const PBCOL=['#54778d','#b1165e','#009a84','#fe6901','#54778d','#2872c7'];
 const pbs={lens:state.lens,c:state.c};
-function pbControls(){d3.select('#ctl-pbm').selectAll('button').data(Object.keys(LENS)).join('button').attr('class',d=>d===pbs.lens?'on':'').text(d=>LENS[d].short||LENS[d].name).on('click',(e,d)=>setGlobal(state.c,d,true))}
-function pbCtry(){d3.select('#ctl-pbc').selectAll('button').data([...COUNTRIES,'All']).join('button').attr('class',d=>d===pbs.c?'on':'').html(d=>d==='All'?'All markets':flag(d,14)+d).on('click',(e,d)=>{if(d==='All'){pbs.c='All';pbCtry();renderPB()}else setGlobal(d,pbs.lens,false)})}
+function pbControls(){d3.select('#ctl-pbm').selectAll('button').data(Object.keys(LENS)).join('button').attr('class',d=>d===pbs.lens?'on':'').html(lensLbl).on('click',(e,d)=>setGlobal(state.c,d,true))}
+function pbCtry(){d3.select('#ctl-pbc').selectAll('button').data([...COUNTRIES,'All']).join('button').attr('class',d=>d===pbs.c?'on':'').attr('aria-label',d=>d==='All'?'All markets':d).html(ctryLbl).on('click',(e,d)=>{if(d==='All'){pbs.c='All';pbCtry();renderPB()}else setGlobal(d,pbs.lens,false)})}
 pbControls();pbCtry();
 function renderPB(){
  const L=LENS[pbs.lens],grid=d3.select('#pbgrid');grid.html('');
@@ -524,14 +551,14 @@ function setupHeat(cfg){
  const id=cfg.id,hs={c:state.c,lens:state.lens,sel:null};
  const card=d3.select('main').append('section').attr('class','card hc').attr('id',id);
  card.html(`<h2>${cfg.title}</h2><p class="dek">${cfg.dek}</p>
- <div class="controls"><div class="crow"><div class="grp"><div class="lab">Market</div><div class="seg" id="${id}-c"></div></div><div class="grp"><div class="lab">Compare people by</div><div class="seg" id="${id}-l"></div></div></div></div>
+ <div class="controls"><div class="crow"><div class="grp full"><div class="lab">Market</div><div class="seg" id="${id}-c"></div></div><div class="grp full"><div class="lab"><span class="lf">Compare people by</span><span class="ls">By</span></div><div class="seg" id="${id}-l"></div></div></div></div>
  <div class="legend" id="${id}-lg"></div><div class="split"><div id="${id}-g"></div><aside id="${id}-d" class="hd dside" aria-label="Outlet detail"></aside></div>
  <div class="more"><button id="${id}-p" aria-expanded="false" aria-controls="${id}-i">+ Methodology and notes</button></div><div id="${id}-i" class="hinfo" role="region" aria-label="Methodology and notes" style="display:none"></div>
  <p class="foot">Source: Reuters Institute Digital News Report 2019–2026, country data tables and respondent-level survey files. Base: people who have heard of each brand.</p>`);
  const brandsFor=c=>ROWS.filter(r=>r.c===c&&r.t===cfg.type&&!(cfg.exclude&&cfg.exclude.test(r.b))&&Y.filter(y=>r.y[y]&&r.y[y].T).length>=cfg.minYears);
  function controls(){
-  d3.select(`#${id}-c`).selectAll('button').data([...COUNTRIES,'All']).join('button').attr('class',d=>d===hs.c?'on':'').attr('disabled',d=>d!=='All'&&!brandsFor(d).length?true:null).attr('title',d=>d!=='All'&&!brandsFor(d).length?'No outlets of this type with at least three years of data':null).html(d=>d==='All'?'All markets':flag(d,14)+d).on('click',(e,d)=>{if(d==='All'){hs.c='All';hs.sel=null;controls();render()}else setGlobal(d,hs.lens,false)});
-  d3.select(`#${id}-l`).selectAll('button').data(Object.keys(LENS)).join('button').attr('class',d=>d===hs.lens?'on':'').text(d=>LENS[d].short||LENS[d].name).on('click',(e,d)=>setGlobal(state.c,d,true));
+  d3.select(`#${id}-c`).selectAll('button').data([...COUNTRIES,'All']).join('button').attr('class',d=>d===hs.c?'on':'').attr('disabled',d=>d!=='All'&&!brandsFor(d).length?true:null).attr('title',d=>d!=='All'&&!brandsFor(d).length?'No outlets of this type with at least three years of data':null).attr('aria-label',d=>d==='All'?'All markets':d).html(ctryLbl).on('click',(e,d)=>{if(d==='All'){hs.c='All';hs.sel=null;controls();render()}else setGlobal(d,hs.lens,false)});
+  d3.select(`#${id}-l`).selectAll('button').data(Object.keys(LENS)).join('button').attr('class',d=>d===hs.lens?'on':'').html(lensLbl).on('click',(e,d)=>setGlobal(state.c,d,true));
  }
  const colour=L=>{const f=d3.scaleLinear().domain([-40,0,40]).range([L.ca,'#f1f2f6',L.cb]).interpolate(d3.interpolateRgb).clamp(true);return f};
 function panel(s){const det=d3.select(`#${id}-d`);det.html('');
@@ -585,6 +612,26 @@ function panel(s){const det=d3.select(`#${id}-d`);det.html('');
 }
 setupHeat({id:'print',type:'PRINT',minYears:3,exclude:/regional|local/i,title:'Do readers of legacy print outlets divide over the same titles?',dek:'Newspapers and magazines together: how far apart the two groups are on trust in each title, 2019–2026. One row per outlet, one column per year.'});
 setupHeat({id:'digital',type:'DIG',c:'Germany',minYears:3,exclude:/regional|local/i,title:'Do digital-born outlets divide their audiences differently?',dek:'Outlets that started online. Far fewer have been in the survey long enough to compare, so each market shows only the few that have at least three years of data.',note:'Digital-born outlets are only included from the year the survey first asked about them, so some rows start later, and some markets have only one or two outlets (the UK only HuffPost). Treat the comparison across markets with care.'});
+
+/* sticky header per chart card (desktop) */
+function setupSticky(card){
+ if(card.querySelector('.stick'))return;
+ const h2=card.querySelector('h2'),dek=card.querySelector('p.dek'),ctl=card.querySelector('.controls')||card.querySelector(':scope > .row');
+ if(!h2||!ctl)return;
+ const sent=document.createElement('div');sent.style.cssText='height:1px;margin-bottom:-1px;pointer-events:none';
+ const w=document.createElement('div');w.className='stick';
+ card.insertBefore(sent,h2);card.insertBefore(w,h2);[h2,dek,ctl].forEach(e=>e&&w.appendChild(e));
+ const desk=matchMedia('(min-width:1000px)');
+ function apply(stuck){
+  if(!desk.matches){w.classList.remove('stuck');w.style.marginBottom='';card.style.removeProperty('--sh');return}
+  if(stuck&&!w.classList.contains('stuck')){const h0=w.offsetHeight;w.classList.add('stuck');const h1=w.offsetHeight;w.style.marginBottom=(h0-h1)+'px'}
+  else if(!stuck&&w.classList.contains('stuck')){w.classList.remove('stuck');w.style.marginBottom=''}
+  card.style.setProperty('--sh',(w.classList.contains('stuck')?w.offsetHeight:0)+'px');
+ }
+ new IntersectionObserver(es=>{const e=es[0];apply(!e.isIntersecting&&e.boundingClientRect.top<0)}).observe(sent);
+ desk.addEventListener('change',()=>apply(false));
+}
+document.querySelectorAll('section.card').forEach(setupSticky);
 </script>
 </body>
 </html>
