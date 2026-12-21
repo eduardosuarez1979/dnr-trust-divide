@@ -1,0 +1,5 @@
+*.sav
+*.pkl
+venv/
+.DS_Store
+token*

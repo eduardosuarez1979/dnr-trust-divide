@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who trusts each top news brand in five European countries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=PT+Serif:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#222429;--mut:#5d6067;--line:#dbdfe6;--accent:#b1165e;--navy:#222429}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",Arial,sans-serif;font-weight:300;font-size:14px}
+header{background:#002147;color:#fff;padding:30px 20px 38px}
+@media(min-width:900px){header{background:linear-gradient(90deg,rgba(0,33,71,.96) 0%,rgba(0,33,71,.9) 38%,rgba(0,33,71,.45) 68%,rgba(0,33,71,.1) 100%),url(/*HERO*/) center right/cover no-repeat,#002147;padding:46px 20px 52px}header h1,header p{text-shadow:0 1px 14px rgba(0,33,71,.55)}}
+header .in,main{max-width:1200px;margin:0 auto}
+h1{font:700 44px/1.1 "Playfair Display",Georgia,serif;margin:0 0 16px;max-width:15em}
+header p{font:400 18px/1.45 "PT Serif",Georgia,serif;margin:0;max-width:760px;color:#e6ebf3}
+main{padding:20px 20px 60px}
+.tag{display:inline-block;background:#fff3cd;border:1px solid #ecd58a;color:#5a4a00;font-size:12px;padding:3px 8px;border-radius:3px;margin:0 0 14px}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;margin:0 0 14px}
+.grp{display:flex;flex-direction:column;gap:5px}
+.lab{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:500}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button{font:400 13px "IBM Plex Sans",Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:3px;padding:6px 11px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+button[disabled]{opacity:.45;cursor:not-allowed}
+button.chip{border-radius:14px;display:flex;align-items:center;gap:6px}
+button.chip i{width:10px;height:10px;display:inline-block}
+button.chip.off{opacity:.45}
+.yearbox{display:flex;align-items:center;gap:10px}
+#year{font:500 12.5px "IBM Plex Sans",Arial,sans-serif;padding:5px 28px 5px 10px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink);height:30px}
+#year:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.yearbox output{font:600 22px "PT Serif",Georgia,serif;min-width:54px;color:var(--accent)}
+input[type=range]{width:240px;accent-color:var(--accent)}
+#play{width:34px;padding:6px 0;text-align:center}
+.card{background:#fff;border:0;border-radius:0;padding:16px 0 10px;position:relative}.card+.card{border-top:1px solid var(--line);margin-top:34px;padding-top:30px}
+.card h2{font:700 20px/1.25 "PT Serif",Georgia,serif;margin:0 40px 4px 0;color:var(--ink)}
+.card .dek{font:400 14px/1.45 "PT Serif",Georgia,serif;color:var(--mut);margin:0 0 10px;max-width:820px}
+#plus,#plus2{position:static;width:auto;height:auto;padding:7px 14px;border-radius:3px;font-size:13px;font-weight:500;border-color:var(--accent);color:var(--accent);background:#fff}
+#plus[aria-expanded=true],#plus2[aria-expanded=true]{background:var(--accent);color:#fff}
+.more{margin:14px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+#info{display:none;background:#faf9fb;border:1px solid var(--line);border-left:3px solid var(--accent);padding:12px 16px;margin:6px 0 12px;font-size:13px;line-height:1.5;font-weight:400}
+#info.open{display:block}
+#info h3{font:600 12px "IBM Plex Sans";text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:10px 0 3px}
+#info h3:first-child{margin-top:0}
+#info p,#info ul{margin:0 0 4px}#info ul{padding-left:18px}
+#info table{border-collapse:collapse;font-size:12px;margin-top:4px}#info td,#info th{border-bottom:1px solid var(--line);padding:3px 10px 3px 0;text-align:left;font-weight:400}
+#info th{font-weight:600}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:2px 0 8px;align-items:center}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend svg{overflow:visible}
+svg text{font-family:"IBM Plex Sans",Arial,sans-serif;fill:var(--ink)}
+.axis text{fill:var(--mut);font-size:11px}
+.gridl{stroke:var(--line)}
+.rowg{cursor:pointer}
+.rowg:focus{outline:none}
+.rowg:focus .hit,.rowg.sel .hit{fill:rgba(177,22,94,.07)}
+.rowg:hover .hit{fill:rgba(0,33,71,.05)}
+.nm{font-size:12.5px;font-weight:400}
+.gaptxt{font-size:12px;font-weight:600}
+#tip{position:fixed;pointer-events:none;background:#fff;border:1px solid #b8bdc8;box-shadow:0 4px 14px rgba(0,0,0,.14);border-radius:3px;padding:9px 11px;font-size:12px;line-height:1.45;max-width:330px;z-index:20;display:none;font-weight:400}
+#tip b{font-weight:600}#tip .h{font:700 14px "PT Serif",Georgia,serif;margin-bottom:1px}#tip .t{color:var(--mut);margin-bottom:5px}
+#tip .g{display:flex;gap:6px;margin-top:4px}#tip .g i{width:9px;height:9px;border-radius:50%;margin-top:4px;flex:none}
+#tip .n{color:var(--mut)}#tip hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.read{font:400 14px/1.5 "PT Serif",Georgia,serif;margin:0 0 8px;max-width:900px}
+#detail{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+#detail h3{font:700 16px "PT Serif",Georgia,serif;margin:0 0 2px}
+.foot{font-size:12px;color:var(--mut);margin-top:10px}
+.coming{font-size:11.5px;color:var(--mut);margin-top:2px}
+#pb{margin-top:28px}
+.gbar{background:#fff;border-bottom:1px solid var(--line);padding:10px 0 8px;margin:0 0 12px;display:flex;gap:10px 30px;flex-wrap:wrap;align-items:flex-start}
+.gsel{font:500 15px "IBM Plex Sans",Arial,sans-serif;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23222429' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;-webkit-appearance:none;border:1px solid var(--ink);border-radius:3px;padding:8px 36px 8px 12px;min-width:170px;cursor:pointer}
+.gsel:hover{border-color:var(--accent)}
+.glead{width:100%;font:700 17px "PT Serif",Georgia,serif;color:var(--ink)}
+.gbar .grp{align-self:flex-start}.cl{height:40px;font-size:13px}.gbar .coming:empty{display:none}.gbar .lab{line-height:14px;height:14px}.gsel{height:40px}
+@media(max-width:700px){.gbar{gap:8px 12px}.gbar .grp{flex:1 1 140px}.gbar .grp:last-child{flex:1 0 100%;flex-direction:row}.gbar .grp:last-child .lab{display:none}.cl{height:auto;border:0;background:none;padding:2px 0;text-decoration:underline;text-underline-offset:3px;font-size:12.5px;color:var(--mut)}.gsel{width:100%;min-width:0;font-size:14px}.glead{width:100%;font:700 17px "PT Serif",Georgia,serif;color:var(--ink)}}
+.gtag{align-self:flex-end;font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;color:#fff;background:var(--ink);padding:5px 9px;border-radius:2px}
+@media(min-width:1000px){.gbar{position:sticky;top:0;z-index:20}}
+.intro{margin:0 0 20px}.intro .legend{margin:0 0 10px;font-size:12.5px;gap:6px 16px}.intro .legend span,.gx{white-space:nowrap}.gx{color:var(--mut)}
+.sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 14px}
+.sc{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
+.sc:hover,.sc:focus-visible{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.sc svg{flex:none;border-radius:2px}
+.sc b{display:block;font:700 15px "PT Serif",Georgia,serif}.sc em{display:block;font:400 12.5px/1.35 "IBM Plex Sans",Arial,sans-serif;font-style:normal;color:var(--mut);margin-top:2px}
+@media(max-width:760px){.sections{grid-template-columns:1fr}}
+section.card{scroll-margin-top:90px}
+.csec{margin-top:18px}.ch{font:700 18px "PT Serif",Georgia,serif;margin:0 0 2px;border-top:2px solid var(--ink);padding-top:6px}.prow{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:8px}.panel h4{font:600 13px "IBM Plex Sans";margin:0 0 2px}
+.panel .gov{font-size:11.5px;color:var(--mut);margin:2px 0 0;line-height:1.4}
+.pt{cursor:pointer}
+#chartcard .controls{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0 4px;margin:8px 0 12px}
+.crow{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:flex-end;margin:0 0 8px}
+.controls button{font-size:12.5px;padding:5px 10px}.controls #play{width:30px;padding:5px 0}.controls .yearbox output{font-size:18px;min-width:46px}.controls input[type=range]{width:170px}
+@media(min-width:1000px){.split{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+#detail{position:sticky;top:10px;border-left:1px solid var(--line);padding-left:18px;min-height:200px;max-height:calc(100vh - 20px);overflow:auto}
+#detail h3{font:700 16px "PT Serif",Georgia,serif;margin:0 0 2px;padding-right:26px}#detail .sub{font:400 12px "IBM Plex Sans",Arial,sans-serif;color:var(--mut);margin:0 0 8px}
+#detail .mini{margin:0 0 6px}#detail .mini .mt{font:600 11.5px "IBM Plex Sans",Arial,sans-serif;margin:6px 0 0;color:var(--ink)}#detail .mini .mt span{font-weight:600}
+#detail .xb{position:absolute;right:0;top:0;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--mut);padding:2px 6px}#detail{position:sticky}
+aside.dside{position:sticky;top:10px;border-left:1px solid var(--line);padding-left:18px;min-height:200px;max-height:calc(100vh - 20px);overflow:auto}aside.dside h3{font:700 16px "PT Serif",Georgia,serif;margin:0 0 2px;padding-right:26px}aside.dside .sub{font:400 12px "IBM Plex Sans",Arial,sans-serif;color:var(--mut);margin:0 0 8px}
+aside.dside .mini{margin:0 0 6px}aside.dside .mini .mt{font:600 11.5px "IBM Plex Sans",Arial,sans-serif;margin:6px 0 0;color:var(--ink)}aside.dside .xb{position:absolute;right:0;top:0;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--mut);padding:2px 6px}
+#detail .hint,aside.dside .hint{font:400 13px/1.5 "PT Serif",Georgia,serif;color:var(--mut);margin:4px 0}}
+.fl{display:inline-block;vertical-align:-3px;margin-right:6px;flex:none}.seg button .fl{vertical-align:-2px;margin-right:5px}
+/* heatmap sections */
+.hc .controls{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0 4px;margin:8px 0 12px}
+.hc .controls button{font-size:12.5px;padding:5px 10px}
+.hc .legend{gap:10px 16px}
+.grad{display:inline-block;width:150px;height:10px;border-radius:2px;vertical-align:middle}
+.hinfo{background:#faf9fb;border:1px solid var(--line);border-left:3px solid var(--accent);padding:12px 16px;margin:6px 0 12px;font-size:13px;line-height:1.5;font-weight:400}
+.hinfo h3{font:600 12px "IBM Plex Sans";text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:10px 0 3px}.hinfo h3:first-child{margin-top:0}
+.hinfo p,.hinfo ul{margin:0 0 4px}.hinfo ul{padding-left:18px}
+.hrow{cursor:pointer}.hrow:hover .hl{font-weight:600}
+.hd h3{font:700 16px "PT Serif",Georgia,serif;margin:14px 0 2px}
+@media(max-width:700px){h1{font-size:30px}input[type=range]{width:170px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>Who trusts each top <br>news brand in five <br>European countries</h1>
+<p>Explore how views have evolved through the Digital News Report survey data, and how much people are divided by use, age, education and politics.</p>
+</div></header>
+<main>
+<div class="gbar" role="group" aria-label="Page-wide view">
+ <div class="glead">Change the whole interactive into…</div>
+ <div class="grp"><div class="lab">A country</div><div class="seg" id="ctl-country"></div></div>
+ <div class="grp"><div class="lab">A breakdown</div><div class="seg" id="ctl-lens"></div><div class="coming" id="coming"></div></div>
+ <div class="grp"><div class="lab">&nbsp;</div><button id="copylink" class="cl" type="button">Copy link to this view</button></div>
+</div>
+<div class="intro">
+ <div class="legend" id="legend"></div>
+ <nav class="sections" aria-label="Jump to a section">
+  <a href="#pb" class="sc"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><path d="M19 10 L13 3 M31 10 L37 3" stroke="#222429" stroke-width="1.8" stroke-linecap="round" fill="none"/><rect x="3" y="10" width="44" height="27" rx="3.5" fill="#54778d"/><rect x="8" y="15" width="34" height="13" rx="1.5" fill="#fff"/><rect x="8" y="31" width="22" height="3" rx="1.5" fill="#b1165e"/><path d="M52 17 Q57 23.5 52 30 M57 12 Q64 23.5 57 35" stroke="#b1165e" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span><b>Public broadcasters</b><em>Does a change of government change who trusts them?</em></span></a>
+  <a href="#print" class="sc"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><rect x="38" y="8" width="20" height="30" rx="1.5" fill="#e9ebf1" stroke="#222429" stroke-width="1.5"/><path d="M43 16h10M43 21h10M43 26h10M43 31h7" stroke="#9aa1ad" stroke-width="2" stroke-linecap="round"/><rect x="5" y="2" width="38" height="36" rx="1.5" fill="#fff" stroke="#222429" stroke-width="1.5"/><rect x="9" y="6" width="30" height="6" fill="#b1165e"/><rect x="9" y="15" width="14" height="11" fill="#54778d"/><path d="M27 16.5h12M27 21h12M27 25.5h8M9 30h30M9 34h22" stroke="#9aa1ad" stroke-width="2" stroke-linecap="round"/></svg><span><b>Legacy print</b><em>Same newspapers, very different readers</em></span></a>
+  <a href="#digital" class="sc"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><rect x="19" y="2" width="26" height="36" rx="4.5" fill="#fff" stroke="#222429" stroke-width="1.6"/><rect x="23" y="8" width="18" height="9" rx="1.5" fill="#54778d"/><path d="M23 21h18M23 25h12" stroke="#9aa1ad" stroke-width="2" stroke-linecap="round"/><rect x="23" y="29" width="18" height="5" rx="2.5" fill="#b1165e"/><circle cx="45" cy="5" r="4.5" fill="#b1165e" stroke="#fff" stroke-width="1.5"/></svg><span><b>Digital-born</b><em>Do the newcomers escape the divide?</em></span></a>
+ </nav>
+ <div class="more"><button id="gplus" aria-expanded="false" aria-controls="ginfo">+ Methodology and notes</button></div>
+ <div id="ginfo" class="hinfo" role="region" aria-label="Methodology and notes" style="display:none"></div>
+</div>
+
+
+<section class="card" id="chartcard">
+ <h2 id="title"></h2>
+ <p class="dek" id="dek"></p>
+ <div class="controls">
+  <div class="crow">
+   <div class="grp"><div class="lab">Sort brands by</div><div class="seg" id="ctl-sort"></div></div>
+   <div class="grp"><div class="lab"><label for="year">Year</label></div><select id="year" aria-label="Year"></select></div>
+   <div class="grp"><div class="lab">Layout</div><div class="seg" id="ctl-group"></div></div>
+  </div>
+ </div>
+ <div class="split"><div id="chart"></div><aside id="detail" aria-label="Brand detail"></aside></div>
+ <div class="more"><button id="plus" aria-expanded="false" aria-controls="info">+ Methodology and notes</button></div>
+ <div id="info" role="region" aria-label="Methodology and notes"></div>
+ <p class="foot">Source: Reuters Institute Digital News Report 2019–2026, country data tables and respondent-level survey files. Base: people who have heard of each brand.</p>
+</section>
+<section class="card" id="pb">
+ <h2>How has trust in public broadcasters moved, and who was in government?</h2>
+ <p class="dek">One chart per public broadcaster: share who trust it, 2019–2026, for the groups chosen at the top, with the government in office at the time of the January–February survey shaded behind the lines.</p>
+ <div class="legend" id="pblegend"></div>
+ <div id="pbgrid"></div>
+ <div class="more"><button id="plus2" aria-expanded="false" aria-controls="info2">+ Methodology and notes</button></div>
+ <div id="info2" role="region" aria-label="Methodology and notes" style="display:none"></div>
+ <p class="foot">Source: Reuters Institute Digital News Report 2019–2026. Government periods compiled from public records by the authors and not independently verified.</p>
+</section>
+</main>
+<div id="tip"></div>
+
+<script>/*D3*/</script>
+<script>
+const DATA=/*DATA*/;
+</script>
+<script>
+const Y=DATA.years, ROWS=DATA.rows;
+const TYPES={PUB:'Public broadcaster',COM:'Commercial broadcaster',PRINT:'Legacy print media',DIG:'Digital-born',AGY:'News agency'};
+const TYPE_STYLE={PUB:{fill:'#2872c7',stroke:'#2872c7'},COM:{fill:'#fe6901',stroke:'#fe6901'},PRINT:{fill:'#a8abb1',stroke:'#a8abb1'},DIG:{fill:'#fff',stroke:'#222429'},AGY:{fill:'#dbdfe6',stroke:'#a8abb1'}};
+const COUNTRIES=['UK','Spain','France','Germany','Italy'];
+const LENS={
+ politics:{name:'Political leaning',a:'L',b:'R',m:'C',al:'Left',bl:'Right',ml:'Centre',ca:'#54778d',cb:'#b1165e',cm:'#5d6067',
+  q:'Do people on the left and the right trust the same brands?',
+  def:['Left: respondents placing themselves as very left-wing, fairly left-wing or slightly left-of-centre.','Right: slightly right-of-centre, fairly right-wing or very right-wing.','Centre: respondents who place themselves in the centre. Shown in the tooltips and the trend chart.','Political leaning is self-placement in the survey; people who answered "don\'t know" are not shown.']},
+ edu:{name:'Education',a:'ND',b:'D',m:null,al:'No degree',bl:'Degree',ml:null,ca:'#54778d',cb:'#b1165e',cm:'#5d6067',
+  q:'Do graduates and non-graduates trust the same brands?',
+  def:['Degree: respondents whose highest level of education is a bachelor\'s, master\'s or doctoral degree (or equivalent).','No degree: everyone else with an education answer, from no formal education up to short-cycle tertiary and vocational qualifications.','Available for every year, 2019 to 2026.','Share with a degree differs by market (for example about half of UK respondents but far fewer in Italy), so compare gaps within a market.']},
+ age:{name:'Age',a:'U',b:'O',m:null,al:'Under 35',bl:'Aged 35+',ml:null,ca:'#54778d',cb:'#b1165e',cm:'#5d6067',
+  q:'Do younger and older people trust the same brands?',
+  def:['Under 35: respondents aged 18 to 34. Aged 35+: respondents aged 35 and over.']},
+ users:{name:'Users vs non-users',short:'Use',a:'NUS',b:'USR',m:null,al:'Non-users',bl:'Users',ml:null,ca:'#54778d',cb:'#b1165e',cm:'#5d6067',
+  q:'Do the people who use a brand trust it more than those who don\'t?',
+  def:['Users: respondents who say they used the brand to get news in the last week, offline or online (for example BBC TV, BBC radio or BBC News online all count as using the BBC).','Non-users: people who have heard of the brand but did not use it for news in the last week.','Available for every year, 2019 to 2026.','Users trusting a brand more does not show that use causes trust: people tend to use what they already trust, and the reverse can also be true.']}
+};
+const lensYears=()=>LENS[state.lens].years||Y;
+const state={group:true,c:'UK',y:Y[Y.length-1],lens:'politics',types:new Set(Object.keys(TYPES)),sort:'gap',sel:null,timer:null};
+const pct=v=>Math.round(v*100);
+const wide=()=>matchMedia('(min-width:1000px)').matches;
+let _fid=0;
+function flag(c,s){s=s||14;const id='fc'+(++_fid),r=s/2;let body='';
+ if(c==='France')body='<rect width="%1" height="%1" fill="#fff"/><rect width="%3" height="%1" fill="#0055A4"/><rect x="%4" width="%3" height="%1" fill="#EF4135"/>';
+ else if(c==='Germany')body='<rect width="%1" height="%3" fill="#000"/><rect y="%3" width="%1" height="%3" fill="#DD0000"/><rect y="%4" width="%1" height="%3" fill="#FFCE00"/>';
+ else if(c==='Italy')body='<rect width="%3" height="%1" fill="#009246"/><rect x="%3" width="%3" height="%1" fill="#fff"/><rect x="%4" width="%3" height="%1" fill="#CE2B37"/>';
+ else if(c==='Spain')body='<rect width="%1" height="%1" fill="#AA151B"/><rect y="%5" width="%1" height="%2" fill="#F1BF00"/>';
+ else if(c==='UK')body='<rect width="%1" height="%1" fill="#012169"/><path d="M0 0L%1 %1M%1 0L0 %1" stroke="#fff" stroke-width="%6"/><path d="M0 0L%1 %1M%1 0L0 %1" stroke="#C8102E" stroke-width="%7"/><path d="M%2 0V%1M0 %2H%1" stroke="#fff" stroke-width="%8"/><path d="M%2 0V%1M0 %2H%1" stroke="#C8102E" stroke-width="%9"/>';
+ else return '';
+ const v=[0,s,r,s/3,2*s/3,s/4,s*.2,s*.09,s*.34,s*.2];
+ body=body.replace(/%(\d)/g,(m,i)=>+i===9?s*.2:+i===8?s*.34:+i===7?s*.09:+i===6?s*.2:+i===5?s/4:+i===4?2*s/3:+i===3?s/3:+i===2?r:s);
+ body=body.replace(/ height="%2"/,'');
+ return `<svg class="fl" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="${r}" cy="${r}" r="${r}"/></clipPath></defs><g clip-path="url(#${id})">${body}</g><circle cx="${r}" cy="${r}" r="${r-.4}" fill="none" stroke="rgba(0,0,0,.18)" stroke-width=".8"/></svg>`}
+
+const fmtN=n=>d3.format(',')(Math.round(n));
+const moe=(p,n)=>1.96*Math.sqrt(p*(1-p)/Math.max(n,1));
+
+/* ---------- controls ---------- */
+function buildControls(){
+ if(d3.select('#sel-country').empty())d3.select('#ctl-country').append('select').attr('class','gsel').attr('id','sel-country').attr('aria-label','Country: changes every chart on the page').on('change',function(){setGlobal(this.value,state.lens)}).selectAll('option').data(COUNTRIES).join('option').attr('value',d=>d).property('selected',d=>d===state.c).text(d=>d);
+ if(d3.select('#sel-lens').empty())d3.select('#ctl-lens').append('select').attr('class','gsel').attr('id','sel-lens').attr('aria-label','View: changes every chart on the page').on('change',function(){setGlobal(state.c,this.value)}).selectAll('option').data(Object.keys(LENS)).join('option').attr('value',d=>d).property('selected',d=>d===state.lens).text(d=>LENS[d].name);
+ d3.select('#sel-country').property('value',state.c);d3.select('#sel-lens').property('value',state.lens);
+ d3.select('#coming').text(LENS[state.lens].years?`${LENS[state.lens].name}: ${LENS[state.lens].years.join(', ')} only for now.`:'');
+ d3.select('#ctl-group').selectAll('button').data([[false,'One ranked list'],[true,'Grouped by outlet type']]).join('button').attr('class',d=>d[0]===state.group?'on':'').text(d=>d[1]).on('click',(e,d)=>{state.group=d[0];update(true)});
+ d3.select('#ctl-sort').selectAll('button').data([['gap','Gap'],['chg','Gap change since 2019'],['trust','Trust']]).join('button').attr('class',d=>d[0]===state.sort?'on':'').text(d=>d[1]).on('click',(e,d)=>{state.sort=d[0];update(true)});
+
+}
+function syncYear(){}
+function setGlobal(c,l){state.c=c;state.lens=l;state.sel=null;const ys=lensYears();if(!ys.includes(state.y))state.y=ys[ys.length-1];pbs.c=c;pbs.lens=l;HSET.forEach(f=>f(c,l));update(true);renderPB();if(document.getElementById('info2').style.display==='block')renderInfo2();syncURL()}
+d3.select('#copylink').on('click',function(){const u=deepURL().href,b=this;const done=()=>{b.textContent='Link copied';setTimeout(()=>b.textContent='Copy link to this view',1800)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>prompt('Copy this link',u));else prompt('Copy this link',u)});
+d3.select('#gplus').on('click',function(){const b=document.getElementById('ginfo');const o=b.style.display==='block';b.style.display=o?'none':'block';this.setAttribute('aria-expanded',!o);this.textContent=(o?'+':'–')+' Methodology and notes';b.innerHTML=METH_HTML});
+const yr=d3.select('#year');yr.selectAll('option').data([...Y].reverse()).join('option').attr('value',d=>d).text(d=>d);yr.property('value',state.y).on('change',function(){state.y=this.value;update(false)});
+d3.select('#plus').on('click',function(){const o=d3.select('#info').classed('open');d3.select('#info').classed('open',!o);this.setAttribute('aria-expanded',!o);this.textContent=o?'+ Methodology and notes':'– Methodology and notes';renderInfo()});
+
+/* ---------- data for current state ---------- */
+function currentRows(){
+ const L=LENS[state.lens];
+ let rs=ROWS.filter(r=>r.c===state.c&&state.types.has(r.t)).map(r=>{const v=r.y[state.y];if(!v||!v[L.a]||!v[L.b])return null;
+  const a=v[L.a],b=v[L.b],gap=b[0]-a[0],nz=Math.sqrt(moe(a[0],a[3])**2+moe(b[0],b[3])**2);
+  const sp=lensYears().filter(yy=>r.y[yy]&&r.y[yy][L.a]&&r.y[yy][L.b]).map(yy=>({y:yy,g:r.y[yy][L.b][0]-r.y[yy][L.a][0]}));return{r,v,a,b,m:L.m?v[L.m]:null,t:v.T,gap,noise:Math.abs(gap)<nz,nz,sp,chg:sp.length>1?sp.filter(z=>+z.y<=+state.y).slice(-1)[0].g-sp[0].g:0}}).filter(Boolean);
+ if(state.sort==='gap')rs.sort((x,y)=>y.gap-x.gap);else if(state.sort==='chg')rs.sort((x,y)=>Math.abs(y.chg)-Math.abs(x.chg));else if(state.sort==='trust')rs.sort((x,y)=>y.t[0]-x.t[0]);else rs.sort((x,y)=>x.r.b.localeCompare(y.r.b));
+ const ORD=['PUB','COM','PRINT','DIG','AGY'];if(state.group)rs.sort((x,y)=>ORD.indexOf(x.r.t)-ORD.indexOf(y.r.t));
+ const hh=28;let cur=0,last=null;rs.heads=[];rs.forEach(d=>{if(state.group&&d.r.t!==last){rs.heads.push({t:d.r.t,y:cur,n:rs.filter(z=>z.r.t===d.r.t).length});cur+=hh;last=d.r.t}d.yy=cur;cur+=30});rs.total=cur;
+ return rs;
+}
+
+/* ---------- chart ---------- */
+const svg=d3.select('#chart').append('svg').attr('role','img');
+const gAxis=svg.append('g').attr('class','axis'),gHeads=svg.append('g'),gRows=svg.append('g');
+function update(rebuild){
+ if(rebuild)buildControls();
+ yr.property('value',state.y);
+ const L=LENS[state.lens],rs=currentRows();
+ d3.select('#title').text(`${state.c}: ${L.q}`);
+ d3.select('#dek').text(`Share who trust each brand, 0–10 trust scale (6–10 = trust), among people who have heard of it. ${state.y}.`);
+ renderLegend(L);
+ const W=Math.max(320,document.getElementById('chart').clientWidth),narrow=W<640,panel=!narrow&&wide(),left=narrow?118:panel?176:210,right=narrow?64:panel?112:262,top=narrow?38:54,rh=30,H=top+Math.max(rs.total||0,rh)+14;
+ svg.attr('width',W).attr('height',H).attr('viewBox',`0 0 ${W} ${H}`).attr('aria-label',`Dot chart of trust in news brands in ${state.c}, ${state.y}, by ${L.name}`);
+ const x=d3.scaleLinear([0,1],[left,W-right]);
+ gAxis.selectAll('*').remove();
+ [0,.2,.4,.6,.8,1].forEach(t=>{gAxis.append('line').attr('class','gridl').attr('x1',x(t)).attr('x2',x(t)).attr('y1',top-8).attr('y2',H-8);if(!(narrow&&t===1))gAxis.append('text').attr('x',t===1?x(t)-3:x(t)).attr('y',top-14).attr('text-anchor',t===1?'end':'middle').text(pct(t)+'%')});
+ if(narrow)gAxis.append('text').attr('x',W-right+12).attr('y',top-14).text('Gap, pts').style('font-weight',600);
+ const spx0=W-right+142,spw=56;if(!narrow){if(!panel)gAxis.append('text').attr('x',spx0-36).attr('y',top-14).text('Trend 2019–2026').style('font-weight',600).style('font-size','11px');['pp. gap','between both'].forEach((s,i)=>gAxis.append('text').attr('x',W-right+12).attr('y',top-26+i*12).text(s).style('font-weight',600).style('font-size','10.5px'))}
+ const allG=rs.flatMap(d=>d.sp.map(z=>Math.abs(z.g))),M=Math.max(.1,d3.max(allG)||.1);const sy=d3.scaleLinear([-M,M],[7,-7]);
+ const t=d3.transition().duration(state.timer?900:550).ease(d3.easeCubicInOut);
+ const g=gRows.selectAll('g.rowg').data(rs,d=>d.r.b).join(
+  enter=>{const g=enter.append('g').attr('class','rowg').attr('tabindex',0).attr('transform',d=>`translate(0,${top+d.yy})`).style('opacity',0);
+   g.append('rect').attr('class','hit').attr('x',0).attr('y',-rh/2+2).attr('width',W).attr('height',rh-2).attr('fill','transparent');
+   g.append('line').attr('class','sep').attr('stroke','#e6e8ee').attr('y1',rh/2).attr('y2',rh/2);
+   g.append('rect').attr('class','ty').attr('width',9).attr('height',9).attr('y',-4.5);
+   g.append('text').attr('class','nm').attr('dy','.32em');
+   g.append('line').attr('class','conn').attr('stroke-width',4).attr('stroke-linecap','round');
+   g.append('circle').attr('class','da').attr('r',6.5);g.append('circle').attr('class','db').attr('r',6.5);g.append('circle').attr('class','tot').attr('r',4.2).attr('fill','#fff').attr('stroke','#222429').attr('stroke-width',1.7);g.append('text').attr('class','va vl').attr('dy','.32em').style('font-size','12.5px').style('font-weight',600);g.append('text').attr('class','vb vl').attr('dy','.32em').style('font-size','12.5px').style('font-weight',600);g.append('text').attr('class','sptxt').attr('dy','.32em').style('font-size','10.5px').style('fill','#5d6067');g.append('text').attr('class','sptxt0').attr('dy','.32em').attr('text-anchor','end').style('font-size','10.5px').style('fill','#5d6067');
+   g.append('text').attr('class','gaptxt').attr('dy','.32em');
+   g.append('line').attr('class','sp0').attr('stroke','#dbdfe6');g.append('path').attr('class','spl').attr('fill','none').attr('stroke','#5d6067').attr('stroke-width',1.5);g.append('circle').attr('class','spc').attr('r',3.2);
+   g.transition(t).style('opacity',1);return g},
+  update=>update,
+  exit=>exit.transition(t).style('opacity',0).remove());
+ g.classed('sel',d=>d.r.b===state.sel);
+ g.attr('aria-label',d=>`${d.r.b}: ${L.al} ${pct(d.a[0])} percent, ${L.bl} ${pct(d.b[0])} percent`);
+ g.transition(t).attr('transform',d=>`translate(0,${top+d.yy})`).style('opacity',1);
+ gHeads.selectAll('*').remove();const PL={PUB:'Public broadcasters',COM:'Commercial broadcasters',PRINT:'Legacy print media',DIG:'Digital-born',AGY:'News agency'};
+ (rs.heads||[]).forEach(h=>{const hg=gHeads.append('g').attr('transform',`translate(0,${top+h.y})`).style('opacity',0);hg.append('rect').attr('x',0).attr('y',-11).attr('width',W).attr('height',22).attr('fill','#f1f2f6');hg.append('rect').attr('x',narrow?4:6).attr('y',-4.5).attr('width',9).attr('height',9).attr('fill',TYPE_STYLE[h.t].fill).attr('stroke',TYPE_STYLE[h.t].stroke).attr('stroke-width',1.5);hg.append('text').attr('x',narrow?18:22).attr('dy','.32em').style('font-size','11px').style('font-weight',600).style('letter-spacing','.05em').style('text-transform','uppercase').style('fill','#5d6067').text(`${PL[h.t]} (${h.n})`);hg.transition(t).style('opacity',1)});
+ g.select('.hit').attr('width',W);g.select('.sep').attr('x1',0).attr('x2',W);
+ g.select('.ty').attr('x',narrow?4:6).attr('fill',d=>TYPE_STYLE[d.r.t].fill).attr('stroke',d=>TYPE_STYLE[d.r.t].stroke).attr('stroke-width',1.5);
+ g.select('.ty').style('display',state.group?'none':null);g.select('.nm').attr('x',state.group?(narrow?8:12):(narrow?18:22)).text(d=>d.r.b).style('font-size',narrow?'11px':null);
+ g.select('.conn').transition(t).attr('x1',d=>x(d.a[0])).attr('x2',d=>x(d.b[0])).attr('stroke',d=>d.noise?'#cfd3da':'#9aa1ad').attr('stroke-dasharray',d=>d.noise?'2 5':null);
+ g.select('.tot').transition(t).attr('cx',d=>x(d.t[0]));
+ g.select('.da').transition(t).attr('cx',d=>x(d.a[0])).attr('fill',L.ca);
+ const lx=(d,v,dir)=>{let px=x(v)+dir*11;const tx=x(d.t[0]);const lo=Math.min(px,px+dir*20),hi=Math.max(px,px+dir*20);if(tx+6>=lo&&tx-6<=hi)px=tx+dir*(6+5);return px};
+ g.select('.va').attr('fill',L.ca).text(d=>narrow?'':pct(d.a[0])).transition(t).attr('x',d=>lx(d,d.a[0],d.a[0]<=d.b[0]?-1:1)).attr('text-anchor',d=>d.a[0]<=d.b[0]?'end':'start');
+ g.select('.vb').attr('fill',L.cb).text(d=>narrow?'':pct(d.b[0])).transition(t).attr('x',d=>lx(d,d.b[0],d.a[0]<=d.b[0]?1:-1)).attr('text-anchor',d=>d.a[0]<=d.b[0]?'start':'end');
+ g.select('.db').transition(t).attr('cx',d=>x(d.b[0])).attr('fill',L.cb);
+  g.select('.gaptxt').attr('x',W-right+12).text(d=>{const r=pct(d.gap);return r===0?'0':(r>0?'+':'−')+Math.abs(r)}).attr('fill',d=>d.noise?'#9aa1ad':(d.gap>=0?L.cb:L.ca)).style('font-weight',d=>d.noise?400:600).style('font-size','16px');
+ g.each(function(d){const e=d3.select(this);if(d.sp.length<2||narrow||panel){e.selectAll('.sph').remove();e.select('.sptxt').text('');e.select('.sptxt0').text('');e.select('.spl').attr('d',null);e.select('.spc').style('display','none');e.select('.sp0').style('display','none');return}
+  const sx=d3.scalePoint(d.sp.map(z=>z.y),[spx0,spx0+spw]);
+  e.select('.sp0').style('display',null).attr('x1',spx0).attr('x2',spx0+spw).attr('y1',sy(0)).attr('y2',sy(0));
+  const sg=v=>{const r=pct(v);return r===0?'0':(r>0?'+':'−')+Math.abs(r)};const cur0=d.sp.find(z=>z.y===state.y);
+  e.select('.sptxt').attr('x',spx0+spw+7).text(narrow||!cur0?'':sg(cur0.g));e.select('.sptxt0').attr('x',spx0-7).text(narrow||!cur0?'':sg(d.sp[0].g));
+  e.selectAll('.sph').data(d.sp).join('circle').attr('class','sph').attr('r',6).attr('fill','transparent').attr('cx',z=>sx(z.y)).attr('cy',z=>sy(z.g)).style('cursor','crosshair')
+   .on('mouseenter mousemove',(ev,z)=>{ev.stopPropagation();const v=d.r.y[z.y],a=v[L.a],b=v[L.b];let h=`<div class="h">${d.r.b} · ${z.y}</div><div class="t">${TYPES[d.r.t]} · ${state.c}</div>`+seg(L.ca,L.al,a)+seg(L.cb,L.bl,b)+`<hr><div><b>Gap:</b> ${sg(z.g)} points (${L.bl.toLowerCase()} minus ${L.al.toLowerCase()})</div>`;tip.html(h).style('display','block');const w=tip.node().offsetWidth;let px=ev.clientX+14;if(px+w>innerWidth-8)px=ev.clientX-w-14;tip.style('left',Math.max(8,px)+'px').style('top',ev.clientY+12+'px')}).on('mouseleave',hideTip);
+  e.select('.spl').attr('d',d3.line().x(z=>sx(z.y)).y(z=>sy(z.g))(d.sp));
+  const cur=d.sp.find(z=>z.y===state.y);e.select('.spc').style('display',cur?null:'none').attr('cx',cur?sx(cur.y):0).attr('cy',cur?sy(cur.g):0).attr('fill',cur&&cur.g<0?L.ca:L.cb)});
+ g.on('mouseenter mousemove',(e,d)=>showTip(e,d)).on('mouseleave blur',hideTip).on('mouseenter.panel',(e,d)=>{if(wide()&&!state.sel)renderDetail(d.r.b)}).on('mouseleave.panel',()=>{if(wide()&&!state.sel)renderDetail()}).on('focus',(e,d)=>{const b=e.currentTarget.getBoundingClientRect();showTip({clientX:b.left+b.width/2,clientY:b.top},d)})
+  .on('click',(e,d)=>{state.sel=state.sel===d.r.b?null:d.r.b;gRows.selectAll('g.rowg').classed('sel',z=>z.r.b===state.sel);renderDetail();if(state.sel&&!wide())document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'nearest'})})
+  .on('keydown',(e,d)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();state.sel=state.sel===d.r.b?null:d.r.b;gRows.selectAll('g.rowg').classed('sel',z=>z.r.b===state.sel);renderDetail()}});
+ if(!rs.length)svg.append('text').attr('x',left).attr('y',top+20).text('No brands match the current selection.');
+ renderInfo();renderDetail();
+}
+
+function renderLegend(L){
+ const d=d3.select('#legend');d.html('');
+ const item=(c,l,h)=>`<span><svg width="14" height="14"><circle cx="7" cy="7" r="${h?4.5:6.5}" fill="${h?'#fff':c}" stroke="${c}" stroke-width="${h?1.8:0}"/></svg>${l}</span>`;
+ d.html(item(L.ca,L.al)+item(L.cb,L.bl)+`<span><svg width="14" height="14"><circle cx="7" cy="7" r="4.2" fill="#fff" stroke="#222429" stroke-width="1.7"/></svg>All respondents</span><span><svg width="26" height="8"><line x1="1" x2="25" y1="4" y2="4" stroke="#cfd3da" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 5"/></svg>Gap within margin of error</span><span class="gx">Gap column: points, ${L.bl.toLowerCase()} − ${L.al.toLowerCase()}</span>`);
+}
+function renderRead(rs,L){
+ const real=rs.filter(d=>!d.noise);
+ if(!rs.length){d3.select('#read').text('');return}
+ const up=[...real].sort((x,y)=>y.gap-x.gap).filter(d=>d.gap>0).slice(0,2),dn=[...real].sort((x,y)=>x.gap-y.gap).filter(d=>d.gap<0).slice(0,2);
+ const f=d=>`${d.r.b} (${d.gap>0?'+':'−'}${Math.abs(pct(d.gap))} pts)`;
+ let s=`${real.length} of ${rs.length} brands show a gap larger than sampling noise. `;
+ if(up.length)s+=`Trusted more by ${L.bl.toLowerCase()}: ${up.map(f).join(', ')}. `;
+ if(dn.length)s+=`Trusted more by ${L.al.toLowerCase()}: ${dn.map(f).join(', ')}.`;
+ d3.select('#read').text(s);
+}
+
+/* ---------- tooltip ---------- */
+const tip=d3.select('#tip');
+function seg(color,label,v,hollow){return `<div class="g"><i style="background:${hollow?'#fff':color};border:1.5px solid ${color}"></i><div><b>${label}</b> <span class="n">· n = <b style="color:#222429">${fmtN(v[3])}</b></span><br><b>${pct(v[0])}%</b> trust · ${pct(v[1])}% neither · ${pct(v[2])}% don't trust</div></div>`}
+function showTip(e,d){const L=LENS[state.lens];
+ let h=`<div class="h">${d.r.b}</div><div class="t">${TYPES[d.r.t]} · ${state.c} · ${state.y}</div>`;
+ h+=seg(L.ca,L.al,d.a)+seg(L.cb,L.bl,d.b);if(d.m)h+=seg(L.cm,L.ml,d.m,true);
+ h+=`<hr>`+seg('#222429','All respondents',d.t);if(d.v.share!=null&&state.lens==='users')h+=`<div class="n">${pct(d.v.share)}% of those who know the brand used it in the last week</div>`;
+ h+=`<hr><div><b>Gap:</b> ${d.gap>0?'+':d.gap<0?'−':''}${Math.abs(pct(d.gap))} points (${L.bl.toLowerCase()} minus ${L.al.toLowerCase()})</div>`;
+ tip.html(h).style('display','block');
+ const w=tip.node().offsetWidth,hh=tip.node().offsetHeight;let px=e.clientX+16,py=e.clientY+14;
+ if(px+w>innerWidth-8)px=e.clientX-w-16;if(py+hh>innerHeight-8)py=Math.max(8,innerHeight-hh-8);
+ tip.style('left',Math.max(8,px)+'px').style('top',py+'px');
+}
+function hideTip(){tip.style('display','none')}
+
+/* ---------- info panel (+) ---------- */
+function renderInfo(){
+ const L=LENS[state.lens],rs=currentRows();
+ const ns=k=>rs.map(d=>d[k][3]).sort(d3.ascending);
+ const row=(lab,arr)=>arr.length?`<tr><td>${lab}</td><td>${fmtN(d3.min(arr))}</td><td>${fmtN(d3.median(arr))}</td><td>${fmtN(d3.max(arr))}</td></tr>`:'';
+ const all=rs.map(d=>d.t[3]).sort(d3.ascending);
+ d3.select('#info').html(`
+ <h3>Data and method</h3>
+ <p>Source: Reuters Institute Digital News Report, an annual online survey of about 2,000 people in each market, fielded in January and February. Brand trust is asked of people who have heard of the brand; trust uses the 0–10 scale with 6–10 counted as trust. Percentages are weighted, n is the unweighted number of respondents. Group breakdowns come from the survey’s respondent-level files, and the totals match the published country tables. Full method: <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/methodology" target="_blank" rel="noopener">DNR 2026 methodology</a>.</p>
+ <h3>The question</h3>
+ <p>“How trustworthy would you say news from the following brands is? Please use the scale below, where 0 is ‘not at all trustworthy’ and 10 is ‘completely trustworthy’.”</p>
+ <h3>What the numbers mean</h3>
+ <p><b>Trust</b> = answers 6–10. <b>Neither</b> = 5. <b>Don't trust</b> = 0–4. Percentages are of people who have heard of the brand, not of all respondents. The gap is the difference in the percentage who trust between the two groups, in percentage points.</p>
+ <h3>Groups in this view: ${L.name}</h3><ul>${(L.def||[]).map(s=>`<li>${s}</li>`).join('')}</ul>
+ <h3>Caveats</h3>
+ <ul>
+ <li>Online survey, fieldwork each January–February; people who are online and sign up to a panel, so results describe online populations, not everyone.</li>
+ <li>Subgroups are small (see sample sizes below). The “sampling margin” shown is approximate (95%, ignoring weighting and design effects), so real uncertainty is somewhat larger. Gaps of a few points are usually noise.</li>
+ <li>Brand lists differ by market and change over time; brands appear or drop out. Only brands with at least three years of data are shown.</li>
+ <li>Trust is among those who know the brand, so it is not comparable with trust among all adults. Small outlets known to few people have small bases.</li>
+ <li>Outlet-type labels are our own draft classification.</li>
+ </ul>
+ <h3>Sample sizes shown on screen (${state.c}, ${state.y}; unweighted people per brand)</h3>
+ <table><tr><th>Group</th><th>Smallest</th><th>Median</th><th>Largest</th></tr>
+ ${row(L.al,ns('a'))}${row(L.bl,ns('b'))}${L.m?row(L.ml,rs.map(d=>d.m?d.m[3]:null).filter(v=>v!=null).sort(d3.ascending)):''}${row('All respondents',all)}</table>`);
+}
+
+/* ---------- brand detail ---------- */
+function miniTrend(box,r,key,noyear,hh){
+ const L=LENS[key],W=Math.max(240,(box.node().clientWidth||312)-24),H=hh||96,m={l:30,r:36,t:6,b:18};
+ const wrap=box.append('div').attr('class','mini');
+ wrap.append('div').attr('class','mt').html(`${L.name}: <span style="color:${L.ca}">${L.al}</span> vs <span style="color:${L.cb}">${L.bl}</span>`);
+ const s=wrap.append('svg').attr('width',W).attr('height',H).attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label',`${r.b}: trust by ${L.name}, 2019 to 2026`);
+ const x=d3.scalePoint(Y,[m.l,W-m.r]),y=d3.scaleLinear([0,1],[H-m.b,m.t]);
+ [0,.5,1].forEach(v=>{s.append('line').attr('class','gridl').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(v)).attr('y2',y(v));s.append('text').attr('x',m.l-4).attr('y',y(v)+3.5).attr('text-anchor','end').style('font-size','9.5px').style('fill','#5d6067').text(pct(v)+'%')});
+ Y.forEach((v,i)=>{if(i%2===0)s.append('text').attr('x',x(v)).attr('y',H-4).attr('text-anchor','middle').style('font-size','9.5px').style('fill','#5d6067').text("'"+v.slice(2))});
+ if(!noyear)s.append('line').attr('x1',x(state.y)).attr('x2',x(state.y)).attr('y1',m.t).attr('y2',H-m.b).attr('stroke','#c9ccd4').attr('stroke-dasharray','2 2');
+ const pts=k=>Y.filter(v=>r.y[v]&&r.y[v][k]).map(v=>({t:v,v:r.y[v][k]}));
+ const common=Y.filter(v=>r.y[v]&&r.y[v][L.a]&&r.y[v][L.b]);
+ if(common.length>1)s.append('path').attr('d',d3.area().x(v=>x(v)).y0(v=>y(r.y[v][L.a][0])).y1(v=>y(r.y[v][L.b][0]))(common)).attr('fill','#9aa1ad').attr('opacity',.14);
+ const labs=[];
+ [['T','#222429','All respondents'],[L.a,L.ca,L.al],[L.b,L.cb,L.bl]].forEach(([k,c,lab])=>{const p=pts(k);if(!p.length)return;
+  s.append('path').attr('d',d3.line().x(d=>x(d.t)).y(d=>y(d.v[0]))(p)).attr('fill','none').attr('stroke',c).attr('stroke-width',k==='T'?1.3:2.2).attr('stroke-dasharray',k==='T'?'4 3':null);
+  p.forEach(d=>s.append('circle').attr('cx',x(d.t)).attr('cy',y(d.v[0])).attr('r',k==='T'?1.8:3).attr('fill',k==='T'?'#fff':c).attr('stroke',c).attr('stroke-width',1.3)
+   .on('mouseenter mousemove',e=>{const v=r.y[d.t];tip.html(`<div class="h">${r.b} · ${d.t}</div><div class="t">${L.name}</div>${seg(L.ca,L.al,v[L.a])}${seg(L.cb,L.bl,v[L.b])}${L.m&&v[L.m]?seg(L.cm,L.ml,v[L.m],true):''}<hr>${seg('#222429','All respondents',v.T)}`).style('display','block');const w=tip.node().offsetWidth;let px=e.clientX-w-14;if(px<8)px=e.clientX+14;tip.style('left',px+'px').style('top',Math.min(e.clientY+12,innerHeight-tip.node().offsetHeight-8)+'px')}).on('mouseleave',hideTip));
+  const last=p[p.length-1];labs.push({y:y(last.v[0]),c,txt:pct(last.v[0]),x:x(last.t)+6})});
+ labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<13)labs[i].y=labs[i-1].y+13;
+ labs.forEach(l=>s.append('text').attr('x',l.x).attr('y',l.y+3.5).style('font-size','10.5px').style('font-weight',600).style('fill',l.c).text(l.txt));
+}
+function renderDetail(hov){
+ const box=d3.select('#detail');box.html('');
+ if(wide()){
+  const nm=hov||state.sel;
+  if(!nm){box.append('p').attr('class','hint').text('Click a brand to see how trust in it has changed since 2019 for all four breakdowns: political leaning, education, age and use.');return}
+  const r=ROWS.find(z=>z.c===state.c&&z.b===nm);if(!r){return}
+  if(!hov||hov===state.sel)box.append('button').attr('class','xb').attr('aria-label','Close brand detail').text('×').on('click',()=>{state.sel=null;d3.selectAll('#chart g.rowg').classed('sel',false);renderDetail()});
+  box.append('h3').text(r.b);box.append('p').attr('class','sub').text(`${TYPES[r.t]} · ${state.c} · share who trust it, 2019–2026. Dashed line: all respondents. Hover points for n.`);
+  ['politics','edu','age','users'].forEach(k=>miniTrend(box,r,k));
+  return}
+ if(!state.sel){box.append('p').attr('class','coming').text('Click a brand to see how its trust has changed over time for each group.');return}
+ const L=LENS[state.lens],r=ROWS.find(z=>z.c===state.c&&z.b===state.sel);if(!r){return}
+ box.append('h3').text(`${r.b}: trust over time, by ${L.name.toLowerCase()}`);
+ const W=Math.max(300,document.getElementById('chart').clientWidth),H=210,m={l:36,r:W<520?112:140,t:12,b:24};
+ const s=box.append('svg').attr('width',W).attr('height',H).attr('viewBox',`0 0 ${W} ${H}`);
+ const x=d3.scalePoint(Y,[m.l,W-m.r]),y=d3.scaleLinear([0,1],[H-m.b,m.t]);
+ y.ticks(5).forEach(t=>{s.append('line').attr('class','gridl').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(t)).attr('y2',y(t));s.append('text').attr('x',m.l-6).attr('y',y(t)+4).attr('text-anchor','end').attr('class','axis').style('font-size','11px').style('fill','#5d6067').text(pct(t)+'%')});
+ Y.forEach(t=>s.append('text').attr('x',x(t)).attr('y',H-6).attr('text-anchor','middle').style('font-size','11px').style('fill','#5d6067').text(W<520?"'"+String(t).slice(2):t));
+ const labs=[];const series=[[L.a,L.ca,L.al],[L.b,L.cb,L.bl],...(L.m?[[L.m,L.cm,L.ml]]:[]),['T','#222429','All respondents']];
+ const pts=k=>Y.filter(t=>r.y[t]&&r.y[t][k]).map(t=>({t,v:r.y[t][k]}));
+ const A=pts(L.a),B=pts(L.b),common=Y.filter(t=>r.y[t]&&r.y[t][L.a]&&r.y[t][L.b]);
+ s.append('path').attr('d',d3.area().x(t=>x(t)).y0(t=>y(r.y[t][L.a][0])).y1(t=>y(r.y[t][L.b][0]))(common)).attr('fill','#9aa1ad').attr('opacity',.14);
+ series.forEach(([k,c,lab],i)=>{const p=pts(k);if(!p.length)return;
+  s.append('path').attr('d',d3.line().x(d=>x(d.t)).y(d=>y(d.v[0]))(p)).attr('fill','none').attr('stroke',c).attr('stroke-width',k==='T'?1.5:2.4).attr('stroke-dasharray',k==='T'?'4 3':k===L.m?'1 3':null);
+  p.forEach(d=>s.append('circle').attr('cx',x(d.t)).attr('cy',y(d.v[0])).attr('r',k==='T'?2.2:3.6).attr('fill',k===L.m?'#fff':c).attr('stroke',c).attr('stroke-width',1.5)
+   .on('mouseenter mousemove',e=>{tip.html(`<div class="h">${r.b} · ${d.t}</div><div class="t">${lab}</div><b>${pct(d.v[0])}%</b> trust · ${pct(d.v[1])}% neither · ${pct(d.v[2])}% don't trust<div class="n">n = <b style="color:#222429">${fmtN(d.v[3])}</b></div>`).style('display','block').style('left',e.clientX+14+'px').style('top',e.clientY+12+'px')}).on('mouseleave',hideTip));
+  const last=p[p.length-1];labs.push({y:y(last.v[0]),c,txt:(W<520&&k==='T'?'All':lab)+' '+pct(last.v[0])+'%',x:x(last.t)+8})});
+ labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<13)labs[i].y=labs[i-1].y+13;
+ labs.forEach(l=>s.append('text').attr('x',l.x).attr('y',l.y+4).style('font-size','11.5px').style('font-weight',600).style('fill',l.c).text(l.txt));
+}
+
+addEventListener('resize',()=>{update(false);renderPB();HEATS.forEach(f=>f())});
+/* deep links: ?country=spain&view=age */
+const VSLUG={politics:'politics',edu:'education',age:'age',users:'use'};
+(function(){const q=new URLSearchParams(location.search),c=(q.get('country')||'').toLowerCase(),v=(q.get('view')||'').toLowerCase();
+ const cc=COUNTRIES.find(x=>x.toLowerCase()===c),vv=Object.keys(VSLUG).find(k=>VSLUG[k]===v||k===v);
+ if(cc)state.c=cc;if(vv)state.lens=vv;const ys=lensYears();if(!ys.includes(state.y))state.y=ys[ys.length-1]})();
+function deepURL(){const u=new URL(location.href);u.search='';u.searchParams.set('country',state.c.toLowerCase());u.searchParams.set('view',VSLUG[state.lens]);return u}
+function syncURL(){try{history.replaceState(null,'',deepURL().search+location.hash)}catch(e){}document.title=`${state.c} · ${LENS[state.lens].name} – Who trusts each top news brand`}
+update(true);
+
+/* ---------- public broadcasters ---------- */
+const GOV={
+ UK:[{f:2019,t:2024,n:'Conservative',s:'Con'},{f:2025,t:2026,n:'Labour',s:'Lab'}],
+ Spain:[{f:2019,t:2019,n:'PSOE (minority)',s:'PSOE'},{f:2020,t:2023,n:'PSOE–Unidas Podemos coalition',s:'PSOE–UP'},{f:2024,t:2026,n:'PSOE–Sumar coalition',s:'PSOE–Sumar'}],
+ France:[{f:2019,t:2026,n:'President Macron (Renaissance and allies); prime ministers changed several times',s:'Macron'}],
+ Germany:[{f:2019,t:2021,n:'CDU/CSU–SPD (Merkel)',s:'CDU–SPD'},{f:2022,t:2024,n:'SPD–Greens–FDP (Scholz)',s:'SPD–Grüne–FDP'},{f:2025,t:2025,n:'SPD–Greens minority (Scholz, caretaker)',s:'SPD–Grüne'},{f:2026,t:2026,n:'CDU/CSU–SPD (Merz)',s:'CDU–SPD'}],
+ Italy:[{f:2019,t:2019,n:'Conte I (M5S–Lega)',s:'Conte I'},{f:2020,t:2021,n:'Conte II (M5S–PD–IV)',s:'Conte II'},{f:2022,t:2022,n:'Draghi (national unity)',s:'Draghi'},{f:2023,t:2026,n:'Meloni (FdI–Lega–FI)',s:'Meloni'}]};
+const govAt=(c,y)=>GOV[c].find(g=>g.f<=+y&&+y<=g.t);
+const PBCOL=['#54778d','#b1165e','#009a84','#fe6901','#54778d','#2872c7'];
+const pbs={lens:state.lens,c:state.c};
+function renderPB(){
+ const L=LENS[pbs.lens],grid=d3.select('#pbgrid');grid.html('');
+ d3.select('#pblegend').html(`<span><svg width="22" height="8"><line x1="1" x2="21" y1="4" y2="4" stroke="${L.ca}" stroke-width="2.6"/></svg>${L.al}</span><span><svg width="22" height="8"><line x1="1" x2="21" y1="4" y2="4" stroke="${L.cb}" stroke-width="2.6"/></svg>${L.bl}</span>${L.m?`<span><svg width="22" height="8"><line x1="1" x2="21" y1="4" y2="4" stroke="${L.cm}" stroke-width="1.6" stroke-dasharray="2 3"/></svg>${L.ml}</span>`:''}<span><svg width="22" height="8"><line x1="1" x2="21" y1="4" y2="4" stroke="#9aa1ad" stroke-width="1.6" stroke-dasharray="5 3"/></svg>All respondents</span><span><svg width="26" height="12"><rect width="26" height="12" fill="#e9ebf1"/></svg>Shading alternates with each change of government at survey time</span>`);
+ COUNTRIES.filter(c=>pbs.c==='All'||pbs.c===c).forEach(c=>{
+  const brands=ROWS.filter(r=>r.c===c&&r.t==='PUB'&&Y.filter(yy=>r.y[yy]&&r.y[yy].T).length>=3);if(!brands.length)return;
+  const sec=grid.append('div').attr('class','csec');sec.append('h3').attr('class','ch').html(flag(c,18)+c);
+  sec.append('p').attr('class','gov').html('<b>Government at survey time:</b> '+GOV[c].map(g=>`${g.f===g.t?g.f:g.f+'–'+g.t} ${g.n}`).join('; ')+'.');
+  const row=sec.append('div').attr('class','prow');
+  brands.forEach(r=>{
+   const p=row.append('div').attr('class','panel');p.append('h4').text(r.b);
+   const W=Math.max(220,p.node().clientWidth||260),H=210,m={l:32,r:6,t:20,b:20};
+   const s=p.append('svg').attr('width',W).attr('height',H).attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label',`${r.b}: trust by ${L.name}, 2019 to 2026`);
+   const x=d3.scalePoint(Y,[m.l+8,W-m.r-8]),y=d3.scaleLinear([0,1],[H-m.b,m.t]),step=x(Y[1])-x(Y[0]);
+   GOV[c].forEach((g,i)=>{const x0=Math.max(m.l,x(String(g.f))-step/2),x1=Math.min(W-m.r,x(String(g.t))+step/2);
+    s.append('rect').attr('x',x0).attr('width',x1-x0).attr('y',m.t-14).attr('height',H-m.b-m.t+14).attr('fill',i%2?'#e9ebf1':'#f3f4f8');
+    if(x1-x0>=44)s.append('text').attr('x',(x0+x1)/2).attr('y',m.t-4).attr('text-anchor','middle').style('font-size','9.5px').style('fill','#5d6067').style('font-weight',500).text(g.s)});
+   y.ticks(5).forEach(v=>{s.append('line').attr('class','gridl').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(v)).attr('y2',y(v));s.append('text').attr('x',m.l-4).attr('y',y(v)+3.5).attr('text-anchor','end').style('font-size','9.5px').style('fill','#5d6067').text(pct(v)+'%')});
+   Y.forEach((v,i)=>{if(i%2===0)s.append('text').attr('x',x(v)).attr('y',H-5).attr('text-anchor','middle').style('font-size','9.5px').style('fill','#5d6067').text("'"+v.slice(2))});
+   const series=[['T','#9aa1ad','All respondents','5 3',1.5,2.2],...(L.m?[[L.m,L.cm,L.ml,'2 3',1.6,2.6]]:[]),[L.a,L.ca,L.al,null,2.4,3.4],[L.b,L.cb,L.bl,null,2.4,3.4]];
+   series.forEach(([k,col,nm,dash,sw,rad])=>{const pts=Y.filter(yy=>r.y[yy]&&r.y[yy][k]).map(yy=>({y:yy,v:r.y[yy][k]}));if(pts.length<2)return;
+    s.append('path').attr('d',d3.line().x(d=>x(d.y)).y(d=>y(d.v[0]))(pts)).attr('fill','none').attr('stroke',col).attr('stroke-width',sw).attr('stroke-dasharray',dash);
+    pts.forEach(d=>s.append('circle').attr('cx',x(d.y)).attr('cy',y(d.v[0])).attr('r',rad).attr('fill',k==='T'||k===L.m?'#fff':col).attr('stroke',col).attr('stroke-width',1.5));});
+   const guide=s.append('line').attr('y1',m.t).attr('y2',H-m.b).attr('stroke','#222429').attr('stroke-width',1).attr('opacity',0).style('pointer-events','none');
+   Y.forEach(yy=>{const v=r.y[yy];if(!v||!v.T)return;
+    s.append('rect').attr('x',x(yy)-step/2).attr('width',step).attr('y',m.t-14).attr('height',H-m.b-m.t+14).attr('fill','transparent')
+     .on('mouseenter mousemove',e=>{const g=govAt(c,yy);guide.attr('x1',x(yy)).attr('x2',x(yy)).attr('opacity',.35);
+      let h=`<div class="h">${r.b}</div><div class="t">${TYPES[r.t]} · ${c} · ${yy}</div>`;
+      if(v[L.a])h+=seg(L.ca,L.al,v[L.a]);if(v[L.b])h+=seg(L.cb,L.bl,v[L.b]);if(L.m&&v[L.m])h+=seg(L.cm,L.ml,v[L.m],true);
+      h+=`<hr>`+seg('#222429','All respondents',v.T);
+      if(v[L.a]&&v[L.b]){const gp=v[L.b][0]-v[L.a][0];h+=`<hr><div><b>Gap:</b> ${gp>0?'+':gp<0?'−':''}${Math.abs(pct(gp))} points (${L.bl.toLowerCase()} minus ${L.al.toLowerCase()})</div>`}
+      if(g)h+=`<div class="n" style="margin-top:4px"><b>Government:</b> ${g.n}</div>`;
+      tip.html(h).style('display','block');const w=tip.node().offsetWidth,hh=tip.node().offsetHeight;let px=e.clientX+16,py=e.clientY+14;if(px+w>innerWidth-8)px=e.clientX-w-16;if(py+hh>innerHeight-8)py=Math.max(8,innerHeight-hh-8);tip.style('left',Math.max(8,px)+'px').style('top',py+'px')})
+     .on('mouseleave',()=>{guide.attr('opacity',0);hideTip()})});
+
+  });
+ });
+}
+function renderInfo2(){
+ d3.select('#info2').attr('class','').attr('id','info2');
+ const box=document.getElementById('info2');
+ box.innerHTML=`<style>#info2{background:#faf9fb;border:1px solid var(--line);border-left:3px solid var(--accent);padding:12px 16px;margin:6px 0 12px;font-size:13px;line-height:1.5;font-weight:400}#info2 h3{font:600 12px "IBM Plex Sans";text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:10px 0 3px}#info2 h3:first-child{margin-top:0}#info2 p,#info2 ul{margin:0 0 4px}#info2 ul{padding-left:18px}</style>
+ <h3>Data and method</h3>
+ <p>Source: Reuters Institute Digital News Report, an annual online survey of about 2,000 people in each market, fielded in January and February. Brand trust is asked of people who have heard of the brand; trust uses the 0–10 scale with 6–10 counted as trust. Percentages are weighted, n is the unweighted number of respondents. Group breakdowns come from the survey’s respondent-level files, and the totals match the published country tables. Full method: <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/methodology" target="_blank" rel="noopener">DNR 2026 methodology</a>.</p>
+ <h3>The question</h3><p>“How trustworthy would you say news from the following brands is? Please use the scale below, where 0 is ‘not at all trustworthy’ and 10 is ‘completely trustworthy’.”</p>
+ <h3>What the numbers mean</h3><p>Lines show the share answering 6–10 (trust) among people who have heard of each public broadcaster, for the two groups of the chosen breakdown (the grey dashed line is all respondents).</p><h3>Groups in this view: ${LENS[pbs.lens].name}</h3><ul>${LENS[pbs.lens].def.map(s=>`<li>${s}</li>`).join('')}</ul>
+ <h3>The shaded bands</h3><p>The band shows which government was in office when the survey was in the field, normally January and February each year. It marks context, not a cause: trust in a public broadcaster moves for many reasons, and a government’s party colour is not a measure of its stance towards the broadcaster.</p>
+ <h3>Caveats</h3><ul>
+ <li>Government periods are compiled by us from public records and need checking before publication. Changes close to fieldwork are judgement calls (for example Italy’s Draghi government took office in mid-February 2021, and Spain’s coalition in mid-January 2020).</li>
+ <li>Where a broadcaster has several channels or services the survey asks about the brand as listed that year; wording and brand lists can change.</li>
+ <li>Subgroup samples are smaller than the total (see n in each tooltip); small differences are within sampling noise.</li>
+ <li>Online sample: people who are online and in the panel, not all adults.</li></ul>`;
+}
+d3.select('#plus2').on('click',function(){const box=document.getElementById('info2');const o=box.style.display==='block';box.style.display=o?'none':'block';this.setAttribute('aria-expanded',!o);this.textContent=o?'+ Methodology and notes':'– Methodology and notes';renderInfo2()});
+renderPB();
+
+/* ---------- heatmap sections (legacy print, digital-born) ---------- */
+var HEATS=[],HSET=[];
+const METH_HTML=`<h3>Data and method</h3><p>Source: Reuters Institute Digital News Report, an annual online survey of about 2,000 people in each market, fielded in January and February. Brand trust is asked of people who have heard of the brand; trust uses the 0–10 scale with 6–10 counted as trust. Percentages are weighted, n is the unweighted number of respondents. Group breakdowns come from the survey’s respondent-level files, and the totals match the published country tables. Full method: <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/methodology" target="_blank" rel="noopener">DNR 2026 methodology</a>.</p><h3>The question</h3><p>“How trustworthy would you say news from the following brands is? Please use the scale below, where 0 is ‘not at all trustworthy’ and 10 is ‘completely trustworthy’.”</p>`;
+function drawTrend(sel,r,L){
+ sel.html('');if(!r)return;
+ sel.append('h3').text(`${r.b}: trust over time, by ${L.name.toLowerCase()}`);
+ const W=Math.max(300,sel.node().clientWidth||600),H=210,m={l:36,r:W<520?106:136,t:12,b:24};
+ const s=sel.append('svg').attr('width',W).attr('height',H).attr('viewBox',`0 0 ${W} ${H}`);
+ const x=d3.scalePoint(Y,[m.l,W-m.r]),y=d3.scaleLinear([0,1],[H-m.b,m.t]);
+ y.ticks(5).forEach(v=>{s.append('line').attr('class','gridl').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(v)).attr('y2',y(v));s.append('text').attr('x',m.l-6).attr('y',y(v)+4).attr('text-anchor','end').style('font-size','11px').style('fill','#5d6067').text(pct(v)+'%')});
+ Y.forEach(v=>s.append('text').attr('x',x(v)).attr('y',H-6).attr('text-anchor','middle').style('font-size','11px').style('fill','#5d6067').text(W<520?"'"+String(v).slice(2):v));
+ const labs=[];const pts=k=>Y.filter(v=>r.y[v]&&r.y[v][k]).map(v=>({t:v,v:r.y[v][k]}));
+ const common=Y.filter(v=>r.y[v]&&r.y[v][L.a]&&r.y[v][L.b]);
+ s.append('path').attr('d',d3.area().x(v=>x(v)).y0(v=>y(r.y[v][L.a][0])).y1(v=>y(r.y[v][L.b][0]))(common)).attr('fill','#9aa1ad').attr('opacity',.14);
+ [[L.a,L.ca,L.al],[L.b,L.cb,L.bl],['T','#222429','All respondents']].forEach(([k,c,lab])=>{const p=pts(k);if(!p.length)return;
+  s.append('path').attr('d',d3.line().x(d=>x(d.t)).y(d=>y(d.v[0]))(p)).attr('fill','none').attr('stroke',c).attr('stroke-width',k==='T'?1.5:2.4).attr('stroke-dasharray',k==='T'?'4 3':null);
+  p.forEach(d=>s.append('circle').attr('cx',x(d.t)).attr('cy',y(d.v[0])).attr('r',k==='T'?2.2:3.6).attr('fill',k==='T'?'#fff':c).attr('stroke',c).attr('stroke-width',1.5)
+   .on('mouseenter mousemove',e=>{tip.html(`<div class="h">${r.b} · ${d.t}</div><div class="t">${lab}</div><b>${pct(d.v[0])}%</b> trust · ${pct(d.v[1])}% neither · ${pct(d.v[2])}% don't trust<div class="n">n = <b style="color:#222429">${fmtN(d.v[3])}</b></div>`).style('display','block');const w=tip.node().offsetWidth;let px=e.clientX+14;if(px+w>innerWidth-8)px=e.clientX-w-14;tip.style('left',Math.max(8,px)+'px').style('top',e.clientY+12+'px')}).on('mouseleave',hideTip));
+  const last=p[p.length-1];labs.push({y:y(last.v[0]),c,txt:(W<520&&k==='T'?'All':lab)+' '+pct(last.v[0])+'%',x:x(last.t)+8})});
+ labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<13)labs[i].y=labs[i-1].y+13;
+ labs.forEach(l=>s.append('text').attr('x',l.x).attr('y',l.y+4).style('font-size','11.5px').style('font-weight',600).style('fill',l.c).text(l.txt));
+}
+function setupHeat(cfg){
+ const id=cfg.id,hs={c:state.c,lens:state.lens,sel:null};
+ const card=d3.select('main').append('section').attr('class','card hc').attr('id',id);
+ card.html(`<h2>${cfg.title}</h2><p class="dek">${cfg.dek}</p>
+ <div class="legend" id="${id}-lg"></div><div class="split"><div id="${id}-g"></div><aside id="${id}-d" class="hd dside" aria-label="Outlet detail"></aside></div>
+ <div class="more"><button id="${id}-p" aria-expanded="false" aria-controls="${id}-i">+ Methodology and notes</button></div><div id="${id}-i" class="hinfo" role="region" aria-label="Methodology and notes" style="display:none"></div>
+ <p class="foot">Source: Reuters Institute Digital News Report 2019–2026, country data tables and respondent-level survey files. Base: people who have heard of each brand.</p>`);
+ const brandsFor=c=>ROWS.filter(r=>r.c===c&&r.t===cfg.type&&!(cfg.exclude&&cfg.exclude.test(r.b))&&Y.filter(y=>r.y[y]&&r.y[y].T).length>=cfg.minYears);
+ function controls(){}
+ const colour=L=>{const f=d3.scaleLinear().domain([-40,0,40]).range([L.ca,'#f1f2f6',L.cb]).interpolate(d3.interpolateRgb).clamp(true);return f};
+function panel(s){const det=d3.select(`#${id}-d`);det.html('');
+  if(!s){det.append('p').attr('class','hint').text('Click an outlet to see how trust in it has changed since 2019 for all four breakdowns: political leaning, education, age and use. Hover to preview.');return}
+  const r=ROWS.find(z=>z.c===s.c&&z.b===s.b);if(!r)return;
+  if(hs.sel&&hs.sel.c===s.c&&hs.sel.b===s.b)det.append('button').attr('class','xb').attr('aria-label','Close outlet detail').text('×').on('click',()=>{hs.sel=null;render()});
+  det.append('h3').text(r.b);det.append('p').attr('class','sub').text(`${TYPES[r.t]} · ${r.c} · share who trust it, 2019–2026. Dashed line: all respondents. Hover points for n.`);
+  const nRows=document.querySelectorAll(`#${id}-g .hrow`).length;['politics','edu','age','users'].forEach(k=>miniTrend(det,r,k,true,nRows<5?74:96))}
+ function render(){
+  const L=LENS[hs.lens],col=colour(L),box=d3.select(`#${id}-g`);box.html('');
+  d3.select(`#${id}-lg`).html(`<span>Trusted more by ${L.al.toLowerCase()}</span><span class="grad" style="background:linear-gradient(90deg,${L.ca},#f1f2f6 50%,${L.cb})"></span><span>Trusted more by ${L.bl.toLowerCase()}</span><span>Numbers are percentage-point gaps between the two groups (${L.bl.toLowerCase()} minus ${L.al.toLowerCase()}). Blank = not asked or too few respondents.</span>`);
+  const list=hs.c==='All'?COUNTRIES:[hs.c];let any=false;
+  list.forEach(c=>{
+   const rows=brandsFor(c).filter(r=>Y.some(y=>r.y[y]&&r.y[y][L.a]&&r.y[y][L.b]));if(!rows.length)return;any=true;
+   const last=r=>{const ys=Y.filter(y=>r.y[y]&&r.y[y][L.a]&&r.y[y][L.b]);const y=ys[ys.length-1];return r.y[y][L.b][0]-r.y[y][L.a][0]};
+   rows.sort((p,q)=>last(q)-last(p));
+   if(hs.c==='All')box.append('h3').attr('class','ch').style('margin-top','14px').html(flag(c,18)+c);
+   const W=Math.max(300,box.node().clientWidth||700),narrow=W<640,left=narrow?112:210,pad=6,cw=(W-left-pad)/Y.length,rh=narrow?24:(wide()?Math.min(58,Math.max(28,Math.floor(440/Math.max(1,rows.length)))):26),top=52,H=top+rows.length*rh+6;
+   const s=box.append('svg').attr('width',W).attr('height',H).attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label',`${c}: gap in trust by ${L.name} for ${rows.length} outlets, 2019 to 2026`);
+   GOV[c].forEach((g,i)=>{const x0=left+Y.indexOf(String(g.f))*cw,x1=left+(Y.indexOf(String(g.t))+1)*cw;
+    s.append('rect').attr('x',x0+1).attr('width',x1-x0-2).attr('y',0).attr('height',16).attr('fill',i%2?'#e3e5ec':'#eceef3');
+    if(x1-x0>=40)s.append('text').attr('x',(x0+x1)/2).attr('y',11.5).attr('text-anchor','middle').style('font-size','9.5px').style('fill','#5d6067').style('font-weight',500).text(g.s)});
+   s.append('text').attr('x',left-8).attr('y',11.5).attr('text-anchor','end').style('font-size','9.5px').style('fill','#5d6067').text('Government');
+   Y.forEach((y,i)=>s.append('text').attr('x',left+i*cw+cw/2).attr('y',36).attr('text-anchor','middle').style('font-size',narrow?'10px':'11px').style('fill','#5d6067').style('font-weight',500).text(narrow?"'"+y.slice(2):y));
+   rows.forEach((r,ri)=>{
+    const g=s.append('g').attr('class','hrow').attr('transform',`translate(0,${top+ri*rh})`).attr('tabindex',0).attr('role','button').attr('aria-label',`${r.b}: show trend`);
+    const selThis=hs.sel&&hs.sel.c===c&&hs.sel.b===r.b;
+    g.append('rect').attr('x',0).attr('y',-2).attr('width',W).attr('height',rh).attr('fill',selThis?'rgba(177,22,94,.07)':'transparent');
+    g.append('text').attr('class','hl').attr('x',left-8).attr('y',rh/2).attr('dy','.32em').attr('text-anchor','end').style('font-size',narrow?'11px':'12.5px').style('font-weight',selThis?600:400).text(r.b);
+    Y.forEach((y,i)=>{const v=r.y[y],a=v&&v[L.a],b=v&&v[L.b];
+     if(!a||!b){g.append('rect').attr('x',left+i*cw+1).attr('y',0).attr('width',cw-2).attr('height',rh-3).attr('fill','#fafafb').attr('stroke','#e6e8ee').attr('stroke-dasharray','2 2');return}
+     const gap=(b[0]-a[0])*100,fill=col(gap),dark=(()=>{const c=d3.rgb(fill),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)},Lm=.2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b);return 1.05/(Lm+.05)>.72*(Lm+.05)/.0676})();
+     const c0=g.append('g').on('mouseenter mousemove',e=>{const gv=govAt(c,y);tip.html(`<div class="h">${r.b}</div><div class="t">${TYPES[r.t]} · ${c} · ${y} · Government: ${gv.n}</div>${seg(L.ca,L.al,a)}${seg(L.cb,L.bl,b)}<hr>${seg('#222429','All respondents',v.T)}<hr><div><b>Gap:</b> ${gap>0?'+':gap<0?'−':''}${Math.abs(Math.round(gap))} points (${L.bl.toLowerCase()} minus ${L.al.toLowerCase()})</div>`).style('display','block');const w=tip.node().offsetWidth;let px=e.clientX+14;if(px+w>innerWidth-8)px=e.clientX-w-14;tip.style('left',Math.max(8,px)+'px').style('top',Math.min(e.clientY+12,innerHeight-tip.node().offsetHeight-8)+'px')}).on('mouseleave',hideTip);
+     c0.append('rect').attr('x',left+i*cw+1).attr('y',0).attr('width',cw-2).attr('height',rh-3).attr('fill',fill);
+     if(cw>=26)c0.append('text').attr('x',left+i*cw+cw/2).attr('y',(rh-3)/2).attr('dy','.34em').attr('text-anchor','middle').style('font-size',narrow?'10.5px':'12.5px').style('font-weight',600).style('fill',dark?'#fff':'#222429').text(Math.abs(Math.round(gap))===0?'0':(gap>0?'+':'−')+Math.abs(Math.round(gap)))});
+    const pick=()=>{hs.sel=selThis?null:{c,b:r.b};render();if(hs.sel&&!wide())document.getElementById(`${id}-d`).scrollIntoView({behavior:'smooth',block:'nearest'})};
+    g.on('mouseenter.panel',()=>{if(wide()&&!hs.sel)panel({c,b:r.b})}).on('mouseleave.panel',()=>{if(wide()&&!hs.sel)panel(null)}).on('click',pick).on('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
+   });
+  });
+  if(!any)box.append('p').attr('class','coming').text('No outlets of this type have enough data for this selection.');
+  const det=d3.select(`#${id}-d`);
+  if(wide()){panel(hs.sel);return}
+  if(hs.sel){drawTrend(det,ROWS.find(r=>r.c===hs.sel.c&&r.b===hs.sel.b),L)}else{det.html('');det.append('p').attr('class','coming').text('Click an outlet to see how its trust has changed over time for each group.')}
+ }
+ function info(){
+  const L=LENS[hs.lens];
+  document.getElementById(`${id}-i`).innerHTML=METH_HTML+`<h3>How to read this chart</h3><p>Each row is one outlet and each column a year. The number in a cell is the gap in percentage points between the share who trust the outlet among ${L.bl.toLowerCase()} and among ${L.al.toLowerCase()}; the colour shows which group trusts it more. The shaded strip at the top shows the government in office when the survey was in the field, for context only.</p><h3>Groups in this view: ${L.name}</h3><ul>${L.def.map(s=>`<li>${s}</li>`).join('')}</ul><h3>Caveats</h3><ul><li>Subgroups are small; gaps of a few points are usually within sampling noise (see n in the tooltip).</li><li>Brand lists and question wording change across years; a blank cell means the outlet was not asked or had too few respondents.</li><li>Trust is among those who have heard of the outlet, so it is not comparable with trust among all adults.</li><li>Government periods were compiled by us and need checking before publication.</li>${cfg.note?`<li>${cfg.note}</li>`:''}</ul>`;
+ }
+ d3.select(`#${id}-p`).on('click',function(){const b=document.getElementById(`${id}-i`);const o=b.style.display==='block';b.style.display=o?'none':'block';this.setAttribute('aria-expanded',!o);this.textContent=(o?'+':'–')+' Methodology and notes';info()});
+ HEATS.push(render);HSET.push((c,l)=>{hs.c=c;hs.lens=l;hs.sel=null;render();if(document.getElementById(`${id}-i`).style.display==='block')info()});controls();render();
+}
+setupHeat({id:'print',type:'PRINT',minYears:3,exclude:/regional|local/i,title:'Do readers of legacy print outlets divide over the same titles?',dek:'Newspapers and magazines together: how far apart the two groups are on trust in each title, 2019–2026. One row per outlet, one column per year.'});
+setupHeat({id:'digital',type:'DIG',c:'Germany',minYears:3,exclude:/regional|local/i,title:'Do digital-born outlets divide their audiences differently?',dek:'Outlets that started online. Far fewer have been in the survey long enough to compare, so each market shows only the few that have at least three years of data.',note:'Digital-born outlets are only included from the year the survey first asked about them, so some rows start later, and some markets have only one or two outlets (the UK only HuffPost). Treat the comparison across markets with care.'});
+</script>
+</body>
+</html>
