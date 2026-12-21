@@ -229,7 +229,7 @@ body{overflow-x:hidden}#briefing{background:#002147;color:#fff;border-radius:0;b
  <p class="foot">Generated automatically from the data on this page. Percentage points (pp) are differences between two percentages. The sampling margin is approximate (95%, ignoring weighting), so real uncertainty is larger.</p>
 </section>
 <section class="card" id="pb">
- <h2>How has trust in public broadcasters moved, and who was in government?</h2>
+ <h2 id="pb-h">Trust in public broadcasters · by political leaning</h2>
  <p class="dek">One chart per public broadcaster: share who trust it, 2019–2026, for the two groups selected, with the government in office at the time of the January–February survey shaded behind the lines.</p>
  <div class="row"><div class="grp full"><div class="lab">Market</div><div class="seg" id="ctl-pbc"></div></div><div class="grp full"><div class="lab"><span class="lf">Compare people by</span><span class="ls">By</span></div><div class="seg" id="ctl-pbm"></div></div></div>
  <div class="legend" id="pblegend"></div>
@@ -286,6 +286,7 @@ function flag(c,s){s=s||14;const id='fc'+(++_fid),r=s/2;let body='';
  return `<svg class="fl" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="${r}" cy="${r}" r="${r}"/></clipPath></defs><g clip-path="url(#${id})">${body}</g><circle cx="${r}" cy="${r}" r="${r-.4}" fill="none" stroke="rgba(0,0,0,.18)" stroke-width=".8"/></svg>`}
 
 const two=(f,s)=>`<span class="lf">${f}</span><span class="ls">${s}</span>`;
+const TL={politics:'political leaning',edu:'education',age:'age',users:'use'};
 const SHL={politics:'Politics',edu:'Education',age:'Age',users:'Use'};
 const lensLbl=d=>two(LENS[d].short||LENS[d].name,SHL[d]);
 const ctryLbl=d=>d==='All'?'All<span class="cn"> markets</span>':flag(d,14)+'<span class="cn">'+d+'</span>';
@@ -357,7 +358,7 @@ function update(rebuild){
  if(rebuild)buildControls();
  yr.property('value',state.y);
  const L=LENS[state.lens],rs=currentRows();
- d3.select('#title').html(flag(state.c,24)+state.c+': '+L.q);
+ d3.select('#title').html(flag(state.c,24)+state.c+': Trust in news brands · by '+TL[state.lens]);
  d3.select('#dek').text(`Share who trust each brand, 0–10 trust scale (6–10 = trust), among people who have heard of it. ${state.y}.`);
  renderLegend(L);
  const W=Math.max(320,document.getElementById('chart').clientWidth),narrow=W<640,panel=!narrow&&wide(),left=narrow?118:panel?176:210,right=narrow?64:panel?112:262,top=narrow?38:54,rh=30,H=top+Math.max(rs.total||0,rh)+14;
@@ -598,6 +599,7 @@ mkTable('#tbl-pb','#tbox-pb',()=>{const L=LENS[pbs.lens],cs=COUNTRIES.filter(c=>
  return{...trendRows(list,L,pbs.c==='All'),caption:`Public broadcasters, ${pbs.c==='All'?'all markets':pbs.c}: percentage who trust each broadcaster, by ${L.name.toLowerCase()}, with the gap in percentage points. Blank = not asked or too few respondents.`,file:`dnr-trust-public-broadcasters-${pbs.c.toLowerCase()}-${pbs.lens}.csv`}});
 function renderPB(){
  TABLES.forEach(f=>f());
+ d3.select('#pb-h').html((pbs.c==='All'?'':flag(pbs.c,24)+pbs.c+': ')+'Trust in public broadcasters · by '+TL[pbs.lens]);
  const L=LENS[pbs.lens],grid=d3.select('#pbgrid');grid.html('');
  d3.select('#pblegend').html(`<span><svg width="22" height="8"><line x1="1" x2="21" y1="4" y2="4" stroke="${L.ca}" stroke-width="2.6"/></svg>${L.al}</span><span><svg width="22" height="8"><line x1="1" x2="21" y1="4" y2="4" stroke="${L.cb}" stroke-width="2.6"/></svg>${L.bl}</span>${L.m?`<span><svg width="22" height="8"><line x1="1" x2="21" y1="4" y2="4" stroke="${L.cm}" stroke-width="1.6" stroke-dasharray="2 3"/></svg>${L.ml}</span>`:''}<span><svg width="22" height="8"><line x1="1" x2="21" y1="4" y2="4" stroke="#9aa1ad" stroke-width="1.6" stroke-dasharray="5 3"/></svg>All respondents</span><span><svg width="26" height="12"><rect width="26" height="12" fill="#e9ebf1"/></svg>Shading alternates with each change of government at survey time</span>`);
  COUNTRIES.filter(c=>pbs.c==='All'||pbs.c===c).forEach(c=>{
@@ -699,7 +701,7 @@ function panel(s){const det=d3.select(`#${id}-d`);det.html('');
   const nRows=document.querySelectorAll(`#${id}-g .hrow`).length;['politics','edu','age','users'].forEach(k=>miniTrend(det,r,k,true,nRows<5?74:96))}
  function render(){
   TABLES.forEach(f=>f());
-  d3.select(`#${id}-h`).html(hs.c==='All'?cfg.title:flag(hs.c,24)+hs.c+': '+cfg.title);
+  d3.select(`#${id}-h`).html((hs.c==='All'?'':flag(hs.c,24)+hs.c+': ')+(id==='print'?'Trust in legacy print media':'Trust in digital-born outlets')+' · by '+TL[hs.lens]);
   const L=LENS[hs.lens],col=colour(L),box=d3.select(`#${id}-g`);box.html('');
   d3.select(`#${id}-lg`).html(`<span>Trusted more by ${L.al.toLowerCase()}</span><span class="grad" style="background:linear-gradient(90deg,${L.ca},#f1f2f6 50%,${L.cb})"></span><span>Trusted more by ${L.bl.toLowerCase()}</span><span>Numbers are percentage-point gaps between the two groups (${L.bl.toLowerCase()} minus ${L.al.toLowerCase()}). Blank = not asked or too few respondents.</span>`);
   const list=hs.c==='All'?COUNTRIES:[hs.c];let any=false;
