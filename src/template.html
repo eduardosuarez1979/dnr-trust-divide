@@ -73,7 +73,7 @@ svg text{font-family:"IBM Plex Sans",Arial,sans-serif;fill:var(--ink)}
 .rowg:hover .hit{fill:rgba(0,33,71,.05)}
 .nm{font-size:12.5px;font-weight:400}
 .gaptxt{font-size:12px;font-weight:600}
-#tip{position:fixed;pointer-events:none;background:#fff;border:1px solid #b8bdc8;box-shadow:0 4px 14px rgba(0,0,0,.14);border-radius:3px;padding:9px 11px;font-size:12px;line-height:1.45;max-width:330px;z-index:20;display:none;font-weight:400}
+#tip{z-index:60;position:fixed;pointer-events:none;background:#fff;border:1px solid #b8bdc8;box-shadow:0 4px 14px rgba(0,0,0,.14);border-radius:3px;padding:9px 11px;font-size:12px;line-height:1.45;max-width:330px;z-index:20;display:none;font-weight:400}
 #tip b{font-weight:600}#tip .h{font:700 14px "PT Serif",Georgia,serif;margin-bottom:1px}#tip .t{color:var(--mut);margin-bottom:5px}
 #tip .g{display:flex;gap:6px;margin-top:4px}#tip .g i{width:9px;height:9px;border-radius:50%;margin-top:4px;flex:none}
 #tip .n{color:var(--mut)}#tip hr{border:0;border-top:1px solid var(--line);margin:6px 0}
@@ -150,6 +150,9 @@ aside.dside .mini{margin:0 0 6px}aside.dside .mini .mt{font:600 11.5px "IBM Plex
 .hrow{cursor:pointer}.hrow:hover .hl{font-weight:600}
 .hd h3{font:700 16px "PT Serif",Georgia,serif;margin:14px 0 2px}
 @media(max-width:700px){h1{font-size:30px}input[type=range]{width:170px}}
+@media(max-width:999px){#detail.sheet,aside.dside.sheet{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;max-height:46vh;overflow:auto;background:#fff;margin:0;padding:16px 16px 18px;border:0;border-top:1px solid var(--line);box-shadow:0 -8px 22px rgba(0,0,0,.16)}
+#detail.sheet .xb,aside.dside.sheet .xb{position:absolute;right:6px;top:6px;border:0;background:none;font-size:26px;line-height:1;color:var(--mut);padding:4px 10px}
+body:has(.sheet){padding-bottom:48vh}}
 </style>
 </head>
 <body>
@@ -349,7 +352,7 @@ function update(rebuild){
   e.select('.spl').attr('d',d3.line().x(z=>sx(z.y)).y(z=>sy(z.g))(d.sp));
   const cur=d.sp.find(z=>z.y===state.y);e.select('.spc').style('display',cur?null:'none').attr('cx',cur?sx(cur.y):0).attr('cy',cur?sy(cur.g):0).attr('fill',cur&&cur.g<0?L.ca:L.cb)});
  g.on('mouseenter mousemove',(e,d)=>showTip(e,d)).on('mouseleave blur',hideTip).on('mouseenter.panel',(e,d)=>{if(wide()&&!state.sel)renderDetail(d.r.b)}).on('mouseleave.panel',()=>{if(wide()&&!state.sel)renderDetail()}).on('focus',(e,d)=>{const b=e.currentTarget.getBoundingClientRect();showTip({clientX:b.left+b.width/2,clientY:b.top},d)})
-  .on('click',(e,d)=>{state.sel=state.sel===d.r.b?null:d.r.b;gRows.selectAll('g.rowg').classed('sel',z=>z.r.b===state.sel);renderDetail();if(state.sel&&!wide())document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'nearest'})})
+  .on('click',(e,d)=>{state.sel=state.sel===d.r.b?null:d.r.b;gRows.selectAll('g.rowg').classed('sel',z=>z.r.b===state.sel);renderDetail();if(state.sel&&!wide())keepVisible(e.currentTarget)})
   .on('keydown',(e,d)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();state.sel=state.sel===d.r.b?null:d.r.b;gRows.selectAll('g.rowg').classed('sel',z=>z.r.b===state.sel);renderDetail()}});
  if(!rs.length)svg.append('text').attr('x',left).attr('y',top+20).text('No brands match the current selection.');
  renderInfo();renderDetail();
@@ -435,8 +438,9 @@ function miniTrend(box,r,key,noyear,hh){
  labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<13)labs[i].y=labs[i-1].y+13;
  labs.forEach(l=>s.append('text').attr('x',l.x).attr('y',l.y+3.5).style('font-size','10.5px').style('font-weight',600).style('fill',l.c).text(l.txt));
 }
+function keepVisible(el){requestAnimationFrame(()=>{const b=el.getBoundingClientRect(),lim=innerHeight*.52;if(b.bottom>lim||b.top<0)window.scrollBy({top:b.top-innerHeight*.15,behavior:'smooth'})})}
 function renderDetail(hov){
- const box=d3.select('#detail');box.html('');
+ const box=d3.select('#detail');box.html('');box.classed('sheet',!wide()&&!!state.sel);
  if(wide()){
   const nm=hov||state.sel;
   if(!nm){box.append('p').attr('class','hint').text('Click a brand to see how trust in it has changed since 2019 for all four breakdowns: political leaning, education, age and use.');return}
@@ -447,6 +451,7 @@ function renderDetail(hov){
   return}
  if(!state.sel){box.append('p').attr('class','coming').text('Click a brand to see how its trust has changed over time for each group.');return}
  const L=LENS[state.lens],r=ROWS.find(z=>z.c===state.c&&z.b===state.sel);if(!r){return}
+ box.append('button').attr('class','xb').attr('aria-label','Close brand detail').text('×').on('click',()=>{state.sel=null;d3.selectAll('#chart g.rowg').classed('sel',false);renderDetail()});
  box.append('h3').text(`${r.b}: trust over time, by ${L.name.toLowerCase()}`);
  const W=Math.max(300,document.getElementById('chart').clientWidth),H=210,m={l:36,r:W<520?112:140,t:12,b:24};
  const s=box.append('svg').attr('width',W).attr('height',H).attr('viewBox',`0 0 ${W} ${H}`);
@@ -615,14 +620,15 @@ function panel(s){const det=d3.select(`#${id}-d`);det.html('');
      const c0=g.append('g').on('mouseenter mousemove',e=>{const gv=govAt(c,y);tip.html(`<div class="h">${r.b}</div><div class="t">${TYPES[r.t]} · ${c} · ${y} · Government: ${gv.n}</div>${seg(L.ca,L.al,a)}${seg(L.cb,L.bl,b)}<hr>${seg('#222429','All respondents',v.T)}<hr><div><b>Gap:</b> ${gap>0?'+':gap<0?'−':''}${Math.abs(Math.round(gap))} points (${L.bl.toLowerCase()} minus ${L.al.toLowerCase()})</div>`).style('display','block');const w=tip.node().offsetWidth;let px=e.clientX+14;if(px+w>innerWidth-8)px=e.clientX-w-14;tip.style('left',Math.max(8,px)+'px').style('top',Math.min(e.clientY+12,innerHeight-tip.node().offsetHeight-8)+'px')}).on('mouseleave',hideTip);
      c0.append('rect').attr('x',left+i*cw+1).attr('y',0).attr('width',cw-2).attr('height',rh-3).attr('fill',fill);
      if(cw>=26)c0.append('text').attr('x',left+i*cw+cw/2).attr('y',(rh-3)/2).attr('dy','.34em').attr('text-anchor','middle').style('font-size',narrow?'10.5px':'12.5px').style('font-weight',600).style('fill',dark?'#fff':'#222429').text(Math.abs(Math.round(gap))===0?'0':(gap>0?'+':'−')+Math.abs(Math.round(gap)))});
-    const pick=()=>{hs.sel=selThis?null:{c,b:r.b};render();if(hs.sel&&!wide())document.getElementById(`${id}-d`).scrollIntoView({behavior:'smooth',block:'nearest'})};
+    const pick=()=>{hs.sel=selThis?null:{c,b:r.b};render();if(hs.sel&&!wide())keepVisible(g.node())};
     g.on('mouseenter.panel',()=>{if(wide()&&!hs.sel)panel({c,b:r.b})}).on('mouseleave.panel',()=>{if(wide()&&!hs.sel)panel(null)}).on('click',pick).on('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
    });
   });
   if(!any)box.append('p').attr('class','coming').text('No outlets of this type have enough data for this selection.');
   const det=d3.select(`#${id}-d`);
+  det.classed('sheet',!wide()&&!!hs.sel);
   if(wide()){panel(hs.sel);return}
-  if(hs.sel){drawTrend(det,ROWS.find(r=>r.c===hs.sel.c&&r.b===hs.sel.b),L)}else{det.html('');det.append('p').attr('class','coming').text('Click an outlet to see how its trust has changed over time for each group.')}
+  if(hs.sel){drawTrend(det,ROWS.find(r=>r.c===hs.sel.c&&r.b===hs.sel.b),L);det.append('button').attr('class','xb').attr('aria-label','Close outlet detail').text('×').on('click',()=>{hs.sel=null;render()})}else{det.html('');det.append('p').attr('class','coming').text('Click an outlet to see how its trust has changed over time for each group.')}
  }
  function info(){
   const L=LENS[hs.lens];
@@ -653,6 +659,7 @@ function setupSticky(card){
  desk.addEventListener('change',()=>apply(false));
 }
 document.querySelectorAll('section.card').forEach(setupSticky);
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')hideTip()});
 </script>
 </body>
 </html>
