@@ -93,7 +93,7 @@ svg text{font-family:"IBM Plex Sans",Arial,sans-serif;fill:var(--ink)}
 @media(max-width:700px){.gbar{gap:8px 12px}.gbar .grp{flex:1 1 140px}.gbar .grp:last-child{flex:1 0 100%;flex-direction:row}.gbar .grp:last-child .lab{display:none}.cl{height:auto;border:0;background:none;padding:2px 0;text-decoration:underline;text-underline-offset:3px;font-size:12.5px;color:var(--mut)}.gsel{width:100%;min-width:0;font-size:14px}.glead{width:100%;font:700 17px "PT Serif",Georgia,serif;color:var(--ink)}}
 .gtag{align-self:flex-end;font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:600;color:#fff;background:var(--ink);padding:5px 9px;border-radius:2px}
 
-.intro{margin:0 0 20px}#chartcard .legend{margin:12px 0 2px;font-size:12.5px;gap:6px 16px}#chartcard .legend span,.gx{white-space:nowrap}.gx{color:var(--mut)}
+.intro{margin:0 0 20px}#chartcard .howto{font:400 14px/1.45 "PT Serif",Georgia,serif;color:var(--ink);margin:12px 0 0}#chartcard .legend{margin:8px 0 2px;font-size:12.5px;gap:6px 16px}#chartcard .legend span,.gx{white-space:nowrap}.gx{color:var(--mut)}
 .sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 14px}
 .sc{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
 .sc:hover,.sc:focus-visible{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
@@ -203,13 +203,13 @@ body{overflow-x:hidden}#briefing{background:#002147;color:#fff;border-radius:0;b
   <div class="crow">
    <div class="grp"><div class="lab"><span class="lf">Sort brands by</span><span class="ls">Sort</span></div><div class="seg" id="ctl-sort"></div></div>
    <div class="grp"><div class="lab"><label for="year">Year</label></div><select id="year" aria-label="Year"></select></div>
-   <div class="grp nolab"><div class="lab">Layout</div><div class="seg" id="ctl-group"></div></div>
   </div>
   <div class="crow">
    <div class="grp nolab"><div class="lab">Market</div><div class="seg" id="mc-c"></div></div>
    <div class="grp full"><div class="lab"><span class="lf">Compare people by</span><span class="ls">By</span></div><div class="seg" id="mc-l"></div></div>
   </div>
  </div>
+ <p class="howto" id="howto"></p>
  <div class="legend" id="legend"></div>
  <div class="split"><div id="chart"></div><aside id="detail" aria-label="Brand detail"></aside></div>
  <div class="more"><button id="plus" aria-expanded="false" aria-controls="info">+ Methodology and notes</button><button class="tblbtn" id="tbl-main" aria-expanded="false" aria-controls="tbox-main">+ View data as a table</button></div>
@@ -301,7 +301,6 @@ function buildControls(){
  mkSel('#mc-c',COUNTRIES.map(c=>[c,c]),state.c,'Market',v=>setGlobal(v,state.lens,false));
  d3.select('#mc-l').selectAll('button').data(Object.keys(LENS)).join('button').attr('class',d=>d===state.lens?'on':'').html(lensLbl).on('click',(e,d)=>setGlobal(state.c,d,true));
  d3.select('#coming').text(LENS[state.lens].years?`${LENS[state.lens].name}: ${LENS[state.lens].years.join(', ')} only for now.`:'');
- d3.select('#ctl-group').selectAll('button').data([[false,'One ranked list','Ranked'],[true,'Grouped by outlet type','By type']]).join('button').attr('class',d=>d[0]===state.group?'on':'').html(d=>two(d[1],d[2])).on('click',(e,d)=>{state.group=d[0];update(true)});
  d3.select('#ctl-sort').selectAll('button').data([['gap','Gap','Gap'],['chg','Gap change since 2019','Change'],['trust','Trust','Trust']]).join('button').attr('class',d=>d[0]===state.sort?'on':'').html(d=>two(d[1],d[2])).on('click',(e,d)=>{state.sort=d[0];update(true)});
 
 }
@@ -412,7 +411,7 @@ function update(rebuild){
 }
 
 function renderLegend(L){
- const d=d3.select('#legend');d.html('');
+ const d=d3.select('#legend');d.html('');d3.select('#howto').text(`How to read: each row is a news brand. The dots show the share of each group who trust it (${L.al} and ${L.bl}); the further apart the dots, the bigger the divide.`);
  const item=(c,l,h)=>`<span><svg width="14" height="14"><circle cx="7" cy="7" r="${h?4.5:6.5}" fill="${h?'#fff':c}" stroke="${c}" stroke-width="${h?1.8:0}"/></svg>${l}</span>`;
  d.html(item(L.ca,L.al)+item(L.cb,L.bl)+`<span><svg width="14" height="14"><circle cx="7" cy="7" r="4.2" fill="#fff" stroke="#222429" stroke-width="1.7"/></svg>All respondents</span><span><svg width="26" height="8"><line x1="1" x2="25" y1="4" y2="4" stroke="#cfd3da" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 5"/></svg>Gap within margin of error</span><span class="gx">Gap column: points, ${L.bl.toLowerCase()} − ${L.al.toLowerCase()}</span>`);
 }
@@ -571,10 +570,10 @@ const VSLUG={politics:'politics',edu:'education',age:'age',users:'use'},SSLUG={g
  const cc=COUNTRIES.find(x=>x.toLowerCase()===c),vv=Object.keys(VSLUG).find(k=>VSLUG[k]===v||k===v);
  if(cc)state.c=cc;if(vv)state.lens=vv;
  const yy=Y.find(t=>String(t)===q.get('year')),so=Object.keys(SSLUG).find(k=>SSLUG[k]===(q.get('sort')||'').toLowerCase()),ly=(q.get('layout')||'').toLowerCase(),br=(q.get('brand')||'').toLowerCase();
- if(yy)state.y=yy;if(so)state.sort=so;if(ly==='ranked')state.group=false;if(ly==='type')state.group=true;
+ if(yy)state.y=yy;if(so)state.sort=so;
  if(br){const rr=ROWS.find(r=>r.c===state.c&&r.b.toLowerCase()===br);if(rr)state.sel=rr.b}
  const ys=lensYears();if(!ys.includes(state.y))state.y=ys[ys.length-1]})();
-function deepURL(){const u=new URL(location.href);u.search='';u.searchParams.set('country',state.c.toLowerCase());u.searchParams.set('view',VSLUG[state.lens]);if(String(state.y)!==String(Y[Y.length-1]))u.searchParams.set('year',state.y);if(state.sort!=='gap')u.searchParams.set('sort',SSLUG[state.sort]);if(!state.group)u.searchParams.set('layout','ranked');if(state.sel)u.searchParams.set('brand',state.sel);return u}
+function deepURL(){const u=new URL(location.href);u.search='';u.searchParams.set('country',state.c.toLowerCase());u.searchParams.set('view',VSLUG[state.lens]);if(String(state.y)!==String(Y[Y.length-1]))u.searchParams.set('year',state.y);if(state.sort!=='gap')u.searchParams.set('sort',SSLUG[state.sort]);if(state.sel)u.searchParams.set('brand',state.sel);return u}
 function syncURL(){try{history.replaceState(null,'',deepURL().search+location.hash)}catch(e){}document.title=`${state.c} · ${LENS[state.lens].name} – Who trusts each top news brand`}
 update(true);
 
