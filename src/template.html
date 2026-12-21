@@ -555,7 +555,7 @@ function drawTrend(sel,r,L){
 function setupHeat(cfg){
  const id=cfg.id,hs={c:state.c,lens:state.lens,sel:null};
  const card=d3.select('main').append('section').attr('class','card hc').attr('id',id);
- card.html(`<h2>${cfg.title}</h2><p class="dek">${cfg.dek}</p>
+ card.html(`<h2 id="${id}-h">${cfg.title}</h2><p class="dek">${cfg.dek}</p>
  <div class="controls"><div class="crow"><div class="grp full"><div class="lab">Market</div><div class="seg" id="${id}-c"></div></div><div class="grp full"><div class="lab"><span class="lf">Compare people by</span><span class="ls">By</span></div><div class="seg" id="${id}-l"></div></div></div></div>
  <div class="legend" id="${id}-lg"></div><div class="split"><div id="${id}-g"></div><aside id="${id}-d" class="hd dside" aria-label="Outlet detail"></aside></div>
  <div class="more"><button id="${id}-p" aria-expanded="false" aria-controls="${id}-i">+ Methodology and notes</button></div><div id="${id}-i" class="hinfo" role="region" aria-label="Methodology and notes" style="display:none"></div>
@@ -574,6 +574,7 @@ function panel(s){const det=d3.select(`#${id}-d`);det.html('');
   det.append('h3').text(r.b);det.append('p').attr('class','sub').text(`${TYPES[r.t]} · ${r.c} · share who trust it, 2019–2026. Dashed line: all respondents. Hover points for n.`);
   const nRows=document.querySelectorAll(`#${id}-g .hrow`).length;['politics','edu','age','users'].forEach(k=>miniTrend(det,r,k,true,nRows<5?74:96))}
  function render(){
+  d3.select(`#${id}-h`).html(hs.c==='All'?cfg.title:flag(hs.c,24)+hs.c+': '+cfg.title);
   const L=LENS[hs.lens],col=colour(L),box=d3.select(`#${id}-g`);box.html('');
   d3.select(`#${id}-lg`).html(`<span>Trusted more by ${L.al.toLowerCase()}</span><span class="grad" style="background:linear-gradient(90deg,${L.ca},#f1f2f6 50%,${L.cb})"></span><span>Trusted more by ${L.bl.toLowerCase()}</span><span>Numbers are percentage-point gaps between the two groups (${L.bl.toLowerCase()} minus ${L.al.toLowerCase()}). Blank = not asked or too few respondents.</span>`);
   const list=hs.c==='All'?COUNTRIES:[hs.c];let any=false;
