@@ -285,6 +285,7 @@ function flag(c,s){s=s||14;const id='fc'+(++_fid),r=s/2;let body='';
  return `<svg class="fl" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="${r}" cy="${r}" r="${r}"/></clipPath></defs><g clip-path="url(#${id})">${body}</g><circle cx="${r}" cy="${r}" r="${r-.4}" fill="none" stroke="rgba(0,0,0,.18)" stroke-width=".8"/></svg>`}
 
 const two=(f,s)=>`<span class="lf">${f}</span><span class="ls">${s}</span>`;
+const TLC={politics:'Political leaning',edu:'Education',age:'Age',users:'Use'};
 const TL={politics:'political leaning',edu:'education',age:'age',users:'use'};
 const SHL={politics:'Politics',edu:'Education',age:'Age',users:'Use'};
 const lensLbl=d=>two(LENS[d].short||LENS[d].name,SHL[d]);
@@ -476,7 +477,7 @@ function renderInfo(){
 function miniTrend(box,r,key,noyear,hh){
  const L=LENS[key],W=Math.max(240,(box.node().clientWidth||312)-24),H=hh||96,m={l:30,r:36,t:6,b:18};
  const wrap=box.append('div').attr('class','mini');
- wrap.append('div').attr('class','mt').html(`${L.name}: <span style="color:${L.ca}">${L.al}</span> vs <span style="color:${L.cb}">${L.bl}</span>`);
+ wrap.append('div').attr('class','mt').html(`${TLC[key]}: <span style="color:${L.ca}">${L.al}</span> vs <span style="color:${L.cb}">${L.bl.charAt(0).toLowerCase()+L.bl.slice(1)}</span>`);
  const s=wrap.append('svg').attr('width',W).attr('height',H).attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label',`${r.b}: trust by ${L.name}, 2019 to 2026`);
  const x=d3.scalePoint(Y,[m.l,W-m.r]),y=d3.scaleLinear([0,1],[H-m.b,m.t]);
  [0,.5,1].forEach(v=>{s.append('line').attr('class','gridl').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(v)).attr('y2',y(v));s.append('text').attr('x',m.l-4).attr('y',y(v)+3.5).attr('text-anchor','end').style('font-size','9.5px').style('fill','#5d6067').text(pct(v)+'%')});
