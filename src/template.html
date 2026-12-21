@@ -161,6 +161,10 @@ body:has(.sheet){padding-bottom:48vh}}
 .twrap{overflow:auto;max-height:420px;border:1px solid var(--line)}.twrap table{border-collapse:collapse;font:400 12px "IBM Plex Sans",Arial,sans-serif;width:100%;white-space:nowrap}
 .twrap th,.twrap td{padding:5px 9px;border-bottom:1px solid var(--line);text-align:right}.twrap th:first-child,.twrap td:first-child{text-align:left}.twrap th:nth-child(2){text-align:left}.twrap thead th{position:sticky;top:0;background:#f1f2f6;font-weight:600;z-index:1}
 .tdl{margin-top:10px;border:1px solid var(--accent);background:#fff;color:var(--accent);padding:6px 12px;border-radius:3px;font-size:12.5px;cursor:pointer}.tdl:hover{background:var(--accent);color:#fff}
+.bf{margin:10px 0 4px;padding:0;list-style:none}.bf li{font:400 16px/1.55 "PT Serif",Georgia,serif;padding:12px 0 12px 20px;border-top:1px solid var(--line);position:relative}.bf li:first-child{border-top:0}
+.bf li::before{content:"";position:absolute;left:2px;top:21px;width:8px;height:8px;border-radius:50%;background:var(--accent)}.bf b{font-weight:700}
+.bfl{border:0;background:none;color:var(--accent);font:600 12.5px "IBM Plex Sans",Arial,sans-serif;cursor:pointer;padding:0 0 0 6px;white-space:nowrap}.bfl:hover{text-decoration:underline}
+#briefing .controls,#briefing .row{border:0}
 </style>
 </head>
 <body>
@@ -207,6 +211,13 @@ body:has(.sheet){padding-bottom:48vh}}
  <div class="tbox" id="tbox-main" style="display:none"></div>
  <p class="foot">Source: Reuters Institute Digital News Report 2019–2026, country data tables and respondent-level survey files. Base: people who have heard of each brand.</p>
 </section>
+<section class="card" id="briefing">
+ <h2 id="bf-h">What stands out</h2>
+ <p class="dek">A quick read of the biggest changes and divides in the data for one market. Only differences larger than the sampling margin are counted.</p>
+ <div class="row"><div class="grp nolab"><div class="lab">Market</div><div class="seg" id="bf-c"></div></div></div>
+ <ul id="bf-list" class="bf"></ul>
+ <p class="foot">Generated automatically from the data on this page. Percentage points (pp) are differences between two percentages. The sampling margin is approximate (95%, ignoring weighting), so real uncertainty is larger.</p>
+</section>
 <section class="card" id="pb">
  <h2>How has trust in public broadcasters moved, and who was in government?</h2>
  <p class="dek">One chart per public broadcaster: share who trust it, 2019–2026, for the two groups selected, with the government in office at the time of the January–February survey shaded behind the lines.</p>
@@ -237,7 +248,7 @@ const LENS={
   def:['Left: respondents placing themselves as very left-wing, fairly left-wing or slightly left-of-centre.','Right: slightly right-of-centre, fairly right-wing or very right-wing.','Centre: respondents who place themselves in the centre. Shown in the tooltips and the trend chart.','Political leaning is self-placement in the survey; people who answered "don\'t know" are not shown.']},
  edu:{name:'Education',a:'ND',b:'D',m:null,al:'No degree',bl:'Degree',ml:null,ca:'#54778d',cb:'#b1165e',cm:'#5d6067',
   q:'Do graduates and non-graduates trust the same brands?',
-  def:['Degree: respondents whose highest level of education is a bachelor\'s, master\'s or doctoral degree (or equivalent).','No degree: everyone else with an education answer, from no formal education up to short-cycle tertiary and vocational qualifications.','Available for every year, 2019 to 2026.','Share with a degree differs by market (for example about half of UK respondents but far fewer in Italy), so compare gaps within a market.']},
+  def:['Degree: respondents whose highest level of education is short-cycle tertiary (for example higher vocational), or a bachelor\'s, master\'s or doctoral degree (or equivalent). This is the grouping used in the Digital News Report interactive.','No degree: everyone else with an education answer, from no formal education up to post-secondary non-tertiary (for example vocational qualifications of one to two years).','Available for every year, 2019 to 2026.','Share with a degree differs by market (for example about half of UK respondents but far fewer in Italy), so compare gaps within a market.']},
  age:{name:'Age',a:'U',b:'O',m:null,al:'Under 35',bl:'Aged 35+',ml:null,ca:'#54778d',cb:'#b1165e',cm:'#5d6067',
   q:'Do younger and older people trust the same brands?',
   def:['Under 35: respondents aged 18 to 34. Aged 35+: respondents aged 35 and over.']},
@@ -389,7 +400,7 @@ function update(rebuild){
   .on('click',(e,d)=>{state.sel=state.sel===d.r.b?null:d.r.b;gRows.selectAll('g.rowg').classed('sel',z=>z.r.b===state.sel);renderDetail();if(state.sel&&!wide())keepVisible(e.currentTarget)})
   .on('keydown',(e,d)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();state.sel=state.sel===d.r.b?null:d.r.b;gRows.selectAll('g.rowg').classed('sel',z=>z.r.b===state.sel);renderDetail()}});
  if(!rs.length)svg.append('text').attr('x',left).attr('y',top+20).text('No brands match the current selection.');
- renderInfo();renderDetail();TABLES.forEach(f=>f());
+ renderInfo();renderDetail();TABLES.forEach(f=>f());renderBrief();
 }
 
 function renderLegend(L){
@@ -515,6 +526,37 @@ mkTable('#tbl-main','#tbox-main',()=>{const L=LENS[state.lens],rs=currentRows();
  return{head,rows:rs.map(d=>[d.r.b,TYPES[d.r.t],pct(d.a[0])+'%',pct(d.b[0])+'%',...(L.m?[d.m?pct(d.m[0])+'%':'']:[]),pct(d.t[0])+'%',sg(d.gap*100),d.a[3],d.b[3]]),
   caption:`${state.c}, ${state.y}: percentage who trust each brand (6–10 on the 0–10 scale, among people who have heard of it), by ${L.name.toLowerCase()}. n = unweighted respondents.`,file:`dnr-trust-${state.c.toLowerCase()}-${state.y}-${state.lens}.csv`}});
 d3.select('#dlall').on('click',()=>dl(fullCSV(),'dnr-trust-in-news-brands-2019-2026.csv'));
+/* ---------- briefing ---------- */
+function briefFacts(c){const rows=ROWS.filter(r=>r.c===c&&r.t!=='AGY'&&!/regional|local/i.test(r.b)),yrs=Y.map(String);
+ const sgn=v=>v>0?1:v<0?-1:0,P=v=>Math.round(v*100);
+ const span=(r,ok)=>{const ys=yrs.filter(y=>r.y[y]&&ok(r.y[y]));return ys.length>=4?[ys[0],ys[ys.length-1]]:null};
+ const out={};
+ // overall trust change
+ const tc=[];rows.forEach(r=>{const s=span(r,v=>v.T);if(!s)return;const a=r.y[s[0]].T,b=r.y[s[1]].T,d=b[0]-a[0];if(Math.abs(d)>Math.hypot(moe(a[0],a[3]),moe(b[0],b[3])))tc.push({r,y0:s[0],y1:s[1],a:P(a[0]),b:P(b[0]),d:P(b[0])-P(a[0])})});
+ out.up=tc.filter(x=>x.d>0).sort((x,y)=>y.d-x.d)[0];out.dn=tc.filter(x=>x.d<0).sort((x,y)=>x.d-y.d)[0];
+ const lensGap=(k)=>{const L=LENS[k],cur=[],chg=[];rows.forEach(r=>{const s=span(r,v=>v[L.a]&&v[L.b]);if(!s)return;
+   const g=y=>{const v=r.y[y],a=v[L.a],b=v[L.b];return{g:b[0]-a[0],nz:Math.hypot(moe(a[0],a[3]),moe(b[0],b[3])),a:P(a[0]),b:P(b[0])}};const g0=g(s[0]),g1=g(s[1]);
+   if(Math.abs(g1.g)>g1.nz)cur.push({r,k,y:s[1],g:g1.g,a:g1.a,b:g1.b});
+   if(Math.abs(Math.abs(g1.g)-Math.abs(g0.g))>Math.hypot(g0.nz,g1.nz)||(sgn(g1.g)!==sgn(g0.g)&&Math.abs(g1.g-g0.g)>Math.hypot(g0.nz,g1.nz)))chg.push({r,k,y0:s[0],y1:s[1],g0:g0.g,g1:g1.g,dm:Math.abs(g1.g)-Math.abs(g0.g),d:g1.g-g0.g})});return{cur,chg}};
+ const pol=lensGap('politics');out.polTop=pol.cur.sort((x,y)=>Math.abs(y.g)-Math.abs(x.g))[0];out.polChg=pol.chg.sort((x,y)=>Math.abs(y.d)-Math.abs(x.d))[0];
+ const ed=lensGap('edu').cur.sort((x,y)=>Math.abs(y.g)-Math.abs(x.g))[0],ag=lensGap('age').cur.sort((x,y)=>Math.abs(y.g)-Math.abs(x.g))[0];
+ out.demo=ed&&(!ag||Math.abs(ed.g)>=Math.abs(ag.g))?ed:ag;return out}
+function renderBrief(){const c=state.c;d3.select('#bf-h').html(flag(c,24)+c+': what stands out');
+ mkSel('#bf-c',COUNTRIES.map(x=>[x,x]),c,'Market',v=>setGlobal(v,state.lens,false));
+ const f=briefFacts(c),items=[],pp=n=>{n=Math.round(Math.abs(n));return n+(n===1?' percentage point':' percentage points')};
+ const link=(b,l)=>` <button type="button" class="bfl" data-b="${b.replace(/"/g,'&quot;')}" data-l="${l||''}">View in chart ›</button>`;
+ if(f.up||f.dn){let s='';if(f.up)s+=`Trust in <b>${f.up.r.b}</b> rose by ${pp(f.up.d)} between ${f.up.y0} and ${f.up.y1}, from ${f.up.a}% to ${f.up.b}%, the largest increase among the brands tracked`;
+  if(f.dn)s+=(f.up?'; trust in ':'Trust in ')+(f.up?`<b>${f.dn.r.b}</b>`:`<b>${f.dn.r.b}</b>`)+` fell by ${pp(f.dn.d)}, from ${f.dn.a}% to ${f.dn.b}%${f.up?', the largest fall':', the largest fall among the brands tracked'}`;
+  items.push(s+'.'+link((f.up&&(!f.dn||Math.abs(f.up.d)>=Math.abs(f.dn.d))?f.up:f.dn).r.b))}
+ if(f.polTop){const x=f.polTop,hi=x.g>0;items.push(`<b>${x.r.b}</b> is the brand that divides people most by political leaning in ${x.y}: ${hi?x.b:x.a}% of people on the ${hi?'right':'left'} trust it, compared with ${hi?x.a:x.b}% of people on the ${hi?'left':'right'}, a gap of ${pp(x.g*100)}.`+link(x.r.b,'politics'))}
+ if(f.polChg){const x=f.polChg,flip=Math.sign(x.g0)!==Math.sign(x.g1),w=x.dm>0,hi=v=>v>0?'right':'left',lo=v=>v>0?'left':'right';
+  items.push((flip?`The political divide over <b>${x.r.b}</b> has reversed since ${x.y0}: in ${x.y0} trust was ${pp(x.g0*100)} higher among people on the ${hi(x.g0)} than among people on the ${lo(x.g0)}; in ${x.y1} it is ${pp(x.g1*100)} higher among people on the ${hi(x.g1)}.`:
+   `The political divide over <b>${x.r.b}</b> has ${w?'widened':'narrowed'} since ${x.y0}: trust is now ${pp(x.g1*100)} higher among people on the ${hi(x.g1)} than among people on the ${lo(x.g1)}, ${w?'up from':'down from'} ${pp(x.g0*100)} in ${x.y0}.`)+link(x.r.b,'politics'))}
+ if(f.demo){const x=f.demo,e=x.k==='edu';const hi=x.g>0;
+  items.push(e?`<b>${x.r.b}</b> shows the biggest divide by education in ${x.y}: ${hi?x.b:x.a}% of people with ${hi?'a degree':'no degree'} trust it, compared with ${hi?x.a:x.b}% of those with ${hi?'no degree':'a degree'}, a gap of ${pp(x.g*100)}.`:
+   `<b>${x.r.b}</b> shows the biggest divide by age in ${x.y}: ${hi?x.b:x.a}% of ${hi?'those aged 35 and over':'under-35s'} trust it, compared with ${hi?x.a:x.b}% of ${hi?'under-35s':'those aged 35 and over'}, a gap of ${pp(x.g*100)}.`);items[items.length-1]+=link(x.r.b,x.k)}
+ d3.select('#bf-list').html(items.length?items.map(h=>`<li>${h}</li>`).join(''):'<li>No changes or divides larger than the sampling margin in this selection.</li>');
+ d3.selectAll('#bf-list .bfl').on('click',function(){const b=this.dataset.b,l=this.dataset.l;setGlobal(state.c,l||state.lens,false);const r=ROWS.find(z=>z.c===state.c&&z.b===b);if(r){state.sel=b;d3.selectAll('#chart g.rowg').classed('sel',z=>z.r.b===b);renderDetail()}document.getElementById('chartcard').scrollIntoView({behavior:'smooth',block:'start'})})}
 /* deep links: ?country=spain&view=age */
 const VSLUG={politics:'politics',edu:'education',age:'age',users:'use'},SSLUG={gap:'gap',chg:'change',trust:'trust'};
 (function(){const q=new URLSearchParams(location.search),c=(q.get('country')||'').toLowerCase(),v=(q.get('view')||'').toLowerCase();
@@ -713,7 +755,7 @@ function setupSticky(card){
  new IntersectionObserver(es=>{const e=es[0];apply(!e.isIntersecting&&e.boundingClientRect.top<0)}).observe(sent);
  desk.addEventListener('change',()=>apply(false));
 }
-document.querySelectorAll('section.card').forEach(setupSticky);
+document.querySelectorAll('section.card:not(#briefing)').forEach(setupSticky);
 document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')hideTip()});
 </script>
 </body>
