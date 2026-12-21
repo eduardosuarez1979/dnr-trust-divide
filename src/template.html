@@ -146,6 +146,10 @@ aside.dside .mini{margin:0 0 6px}aside.dside .mini .mt{font:600 11.5px "IBM Plex
    <div class="grp"><div class="lab"><label for="year">Year</label></div><select id="year" aria-label="Year"></select></div>
    <div class="grp"><div class="lab">Layout</div><div class="seg" id="ctl-group"></div></div>
   </div>
+  <div class="crow">
+   <div class="grp"><div class="lab">Market</div><div class="seg" id="mc-c"></div></div>
+   <div class="grp"><div class="lab">Compare people by</div><div class="seg" id="mc-l"></div></div>
+  </div>
  </div>
  <div class="split"><div id="chart"></div><aside id="detail" aria-label="Brand detail"></aside></div>
  <div class="more"><button id="plus" aria-expanded="false" aria-controls="info">+ Methodology and notes</button></div>
@@ -154,7 +158,8 @@ aside.dside .mini{margin:0 0 6px}aside.dside .mini .mt{font:600 11.5px "IBM Plex
 </section>
 <section class="card" id="pb">
  <h2>How has trust in public broadcasters moved, and who was in government?</h2>
- <p class="dek">One chart per public broadcaster: share who trust it, 2019–2026, for the groups chosen at the top, with the government in office at the time of the January–February survey shaded behind the lines.</p>
+ <p class="dek">One chart per public broadcaster: share who trust it, 2019–2026, for the two groups selected, with the government in office at the time of the January–February survey shaded behind the lines.</p>
+ <div class="row"><div class="grp"><div class="lab">Market</div><div class="seg" id="ctl-pbc"></div></div><div class="grp"><div class="lab">Compare people by</div><div class="seg" id="ctl-pbm"></div></div></div>
  <div class="legend" id="pblegend"></div>
  <div id="pbgrid"></div>
  <div class="more"><button id="plus2" aria-expanded="false" aria-controls="info2">+ Methodology and notes</button></div>
@@ -209,16 +214,18 @@ const moe=(p,n)=>1.96*Math.sqrt(p*(1-p)/Math.max(n,1));
 
 /* ---------- controls ---------- */
 function buildControls(){
- if(d3.select('#sel-country').empty())d3.select('#ctl-country').append('select').attr('class','gsel').attr('id','sel-country').attr('aria-label','Country: changes every chart on the page').on('change',function(){setGlobal(this.value,state.lens)}).selectAll('option').data(COUNTRIES).join('option').attr('value',d=>d).property('selected',d=>d===state.c).text(d=>d);
- if(d3.select('#sel-lens').empty())d3.select('#ctl-lens').append('select').attr('class','gsel').attr('id','sel-lens').attr('aria-label','View: changes every chart on the page').on('change',function(){setGlobal(state.c,this.value)}).selectAll('option').data(Object.keys(LENS)).join('option').attr('value',d=>d).property('selected',d=>d===state.lens).text(d=>LENS[d].name);
+ if(d3.select('#sel-country').empty())d3.select('#ctl-country').append('select').attr('class','gsel').attr('id','sel-country').attr('aria-label','Country: changes every chart on the page').on('change',function(){setGlobal(this.value,state.lens,false)}).selectAll('option').data(COUNTRIES).join('option').attr('value',d=>d).property('selected',d=>d===state.c).text(d=>d);
+ if(d3.select('#sel-lens').empty())d3.select('#ctl-lens').append('select').attr('class','gsel').attr('id','sel-lens').attr('aria-label','View: changes every chart on the page').on('change',function(){setGlobal(state.c,this.value,true)}).selectAll('option').data(Object.keys(LENS)).join('option').attr('value',d=>d).property('selected',d=>d===state.lens).text(d=>LENS[d].name);
  d3.select('#sel-country').property('value',state.c);d3.select('#sel-lens').property('value',state.lens);
+ d3.select('#mc-c').selectAll('button').data(COUNTRIES).join('button').attr('class',d=>d===state.c?'on':'').html(d=>flag(d,14)+d).on('click',(e,d)=>setGlobal(d,state.lens,false));
+ d3.select('#mc-l').selectAll('button').data(Object.keys(LENS)).join('button').attr('class',d=>d===state.lens?'on':'').text(d=>LENS[d].short||LENS[d].name).on('click',(e,d)=>setGlobal(state.c,d,true));
  d3.select('#coming').text(LENS[state.lens].years?`${LENS[state.lens].name}: ${LENS[state.lens].years.join(', ')} only for now.`:'');
  d3.select('#ctl-group').selectAll('button').data([[false,'One ranked list'],[true,'Grouped by outlet type']]).join('button').attr('class',d=>d[0]===state.group?'on':'').text(d=>d[1]).on('click',(e,d)=>{state.group=d[0];update(true)});
  d3.select('#ctl-sort').selectAll('button').data([['gap','Gap'],['chg','Gap change since 2019'],['trust','Trust']]).join('button').attr('class',d=>d[0]===state.sort?'on':'').text(d=>d[1]).on('click',(e,d)=>{state.sort=d[0];update(true)});
 
 }
 function syncYear(){}
-function setGlobal(c,l){state.c=c;state.lens=l;state.sel=null;const ys=lensYears();if(!ys.includes(state.y))state.y=ys[ys.length-1];pbs.c=c;pbs.lens=l;HSET.forEach(f=>f(c,l));update(true);renderPB();if(document.getElementById('info2').style.display==='block')renderInfo2();syncURL()}
+function setGlobal(c,l,keep){state.c=c;state.lens=l;state.sel=null;const ys=lensYears();if(!ys.includes(state.y))state.y=ys[ys.length-1];pbs.c=(keep&&pbs.c==='All')?'All':c;pbs.lens=l;pbCtry();pbControls();HSET.forEach(f=>f(c,l,keep));update(true);renderPB();if(document.getElementById('info2').style.display==='block')renderInfo2();syncURL()}
 d3.select('#copylink').on('click',function(){const u=deepURL().href,b=this;const done=()=>{b.textContent='Link copied';setTimeout(()=>b.textContent='Copy link to this view',1800)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>prompt('Copy this link',u));else prompt('Copy this link',u)});
 d3.select('#gplus').on('click',function(){const b=document.getElementById('ginfo');const o=b.style.display==='block';b.style.display=o?'none':'block';this.setAttribute('aria-expanded',!o);this.textContent=(o?'+':'–')+' Methodology and notes';b.innerHTML=METH_HTML});
 const yr=d3.select('#year');yr.selectAll('option').data([...Y].reverse()).join('option').attr('value',d=>d).text(d=>d);yr.property('value',state.y).on('change',function(){state.y=this.value;update(false)});
@@ -431,6 +438,9 @@ const GOV={
 const govAt=(c,y)=>GOV[c].find(g=>g.f<=+y&&+y<=g.t);
 const PBCOL=['#54778d','#b1165e','#009a84','#fe6901','#54778d','#2872c7'];
 const pbs={lens:state.lens,c:state.c};
+function pbControls(){d3.select('#ctl-pbm').selectAll('button').data(Object.keys(LENS)).join('button').attr('class',d=>d===pbs.lens?'on':'').text(d=>LENS[d].short||LENS[d].name).on('click',(e,d)=>setGlobal(state.c,d,true))}
+function pbCtry(){d3.select('#ctl-pbc').selectAll('button').data([...COUNTRIES,'All']).join('button').attr('class',d=>d===pbs.c?'on':'').html(d=>d==='All'?'All markets':flag(d,14)+d).on('click',(e,d)=>{if(d==='All'){pbs.c='All';pbCtry();renderPB()}else setGlobal(d,pbs.lens,false)})}
+pbControls();pbCtry();
 function renderPB(){
  const L=LENS[pbs.lens],grid=d3.select('#pbgrid');grid.html('');
  d3.select('#pblegend').html(`<span><svg width="22" height="8"><line x1="1" x2="21" y1="4" y2="4" stroke="${L.ca}" stroke-width="2.6"/></svg>${L.al}</span><span><svg width="22" height="8"><line x1="1" x2="21" y1="4" y2="4" stroke="${L.cb}" stroke-width="2.6"/></svg>${L.bl}</span>${L.m?`<span><svg width="22" height="8"><line x1="1" x2="21" y1="4" y2="4" stroke="${L.cm}" stroke-width="1.6" stroke-dasharray="2 3"/></svg>${L.ml}</span>`:''}<span><svg width="22" height="8"><line x1="1" x2="21" y1="4" y2="4" stroke="#9aa1ad" stroke-width="1.6" stroke-dasharray="5 3"/></svg>All respondents</span><span><svg width="26" height="12"><rect width="26" height="12" fill="#e9ebf1"/></svg>Shading alternates with each change of government at survey time</span>`);
@@ -512,11 +522,15 @@ function setupHeat(cfg){
  const id=cfg.id,hs={c:state.c,lens:state.lens,sel:null};
  const card=d3.select('main').append('section').attr('class','card hc').attr('id',id);
  card.html(`<h2>${cfg.title}</h2><p class="dek">${cfg.dek}</p>
+ <div class="controls"><div class="crow"><div class="grp"><div class="lab">Market</div><div class="seg" id="${id}-c"></div></div><div class="grp"><div class="lab">Compare people by</div><div class="seg" id="${id}-l"></div></div></div></div>
  <div class="legend" id="${id}-lg"></div><div class="split"><div id="${id}-g"></div><aside id="${id}-d" class="hd dside" aria-label="Outlet detail"></aside></div>
  <div class="more"><button id="${id}-p" aria-expanded="false" aria-controls="${id}-i">+ Methodology and notes</button></div><div id="${id}-i" class="hinfo" role="region" aria-label="Methodology and notes" style="display:none"></div>
  <p class="foot">Source: Reuters Institute Digital News Report 2019–2026, country data tables and respondent-level survey files. Base: people who have heard of each brand.</p>`);
  const brandsFor=c=>ROWS.filter(r=>r.c===c&&r.t===cfg.type&&!(cfg.exclude&&cfg.exclude.test(r.b))&&Y.filter(y=>r.y[y]&&r.y[y].T).length>=cfg.minYears);
- function controls(){}
+ function controls(){
+  d3.select(`#${id}-c`).selectAll('button').data([...COUNTRIES,'All']).join('button').attr('class',d=>d===hs.c?'on':'').attr('disabled',d=>d!=='All'&&!brandsFor(d).length?true:null).attr('title',d=>d!=='All'&&!brandsFor(d).length?'No outlets of this type with at least three years of data':null).html(d=>d==='All'?'All markets':flag(d,14)+d).on('click',(e,d)=>{if(d==='All'){hs.c='All';hs.sel=null;controls();render()}else setGlobal(d,hs.lens,false)});
+  d3.select(`#${id}-l`).selectAll('button').data(Object.keys(LENS)).join('button').attr('class',d=>d===hs.lens?'on':'').text(d=>LENS[d].short||LENS[d].name).on('click',(e,d)=>setGlobal(state.c,d,true));
+ }
  const colour=L=>{const f=d3.scaleLinear().domain([-40,0,40]).range([L.ca,'#f1f2f6',L.cb]).interpolate(d3.interpolateRgb).clamp(true);return f};
 function panel(s){const det=d3.select(`#${id}-d`);det.html('');
   if(!s){det.append('p').attr('class','hint').text('Click an outlet to see how trust in it has changed since 2019 for all four breakdowns: political leaning, education, age and use. Hover to preview.');return}
@@ -565,7 +579,7 @@ function panel(s){const det=d3.select(`#${id}-d`);det.html('');
   document.getElementById(`${id}-i`).innerHTML=METH_HTML+`<h3>How to read this chart</h3><p>Each row is one outlet and each column a year. The number in a cell is the gap in percentage points between the share who trust the outlet among ${L.bl.toLowerCase()} and among ${L.al.toLowerCase()}; the colour shows which group trusts it more. The shaded strip at the top shows the government in office when the survey was in the field, for context only.</p><h3>Groups in this view: ${L.name}</h3><ul>${L.def.map(s=>`<li>${s}</li>`).join('')}</ul><h3>Caveats</h3><ul><li>Subgroups are small; gaps of a few points are usually within sampling noise (see n in the tooltip).</li><li>Brand lists and question wording change across years; a blank cell means the outlet was not asked or had too few respondents.</li><li>Trust is among those who have heard of the outlet, so it is not comparable with trust among all adults.</li><li>Government periods were compiled by us and need checking before publication.</li>${cfg.note?`<li>${cfg.note}</li>`:''}</ul>`;
  }
  d3.select(`#${id}-p`).on('click',function(){const b=document.getElementById(`${id}-i`);const o=b.style.display==='block';b.style.display=o?'none':'block';this.setAttribute('aria-expanded',!o);this.textContent=(o?'+':'–')+' Methodology and notes';info()});
- HEATS.push(render);HSET.push((c,l)=>{hs.c=c;hs.lens=l;hs.sel=null;render();if(document.getElementById(`${id}-i`).style.display==='block')info()});controls();render();
+ HEATS.push(render);HSET.push((c,l,keep)=>{hs.c=(keep&&hs.c==='All')?'All':c;hs.lens=l;hs.sel=null;controls();render();if(document.getElementById(`${id}-i`).style.display==='block')info()});controls();render();
 }
 setupHeat({id:'print',type:'PRINT',minYears:3,exclude:/regional|local/i,title:'Do readers of legacy print outlets divide over the same titles?',dek:'Newspapers and magazines together: how far apart the two groups are on trust in each title, 2019–2026. One row per outlet, one column per year.'});
 setupHeat({id:'digital',type:'DIG',c:'Germany',minYears:3,exclude:/regional|local/i,title:'Do digital-born outlets divide their audiences differently?',dek:'Outlets that started online. Far fewer have been in the survey long enough to compare, so each market shows only the few that have at least three years of data.',note:'Digital-born outlets are only included from the year the survey first asked about them, so some rows start later, and some markets have only one or two outlets (the UK only HuffPost). Treat the comparison across markets with care.'});
