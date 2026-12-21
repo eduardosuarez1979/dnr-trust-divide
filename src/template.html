@@ -150,6 +150,8 @@ aside.dside .mini{margin:0 0 6px}aside.dside .mini .mt{font:600 11.5px "IBM Plex
 .hrow{cursor:pointer}.hrow:hover .hl{font-weight:600}
 .hd h3{font:700 16px "PT Serif",Georgia,serif;margin:14px 0 2px}
 @media(max-width:700px){h1{font-size:30px}input[type=range]{width:170px}}
+.mpick{display:none}
+@media(max-width:999px){.mpick{display:block;margin:14px 0 6px}.mpick label{display:block;font:600 12px/1.3 "IBM Plex Sans",Arial,sans-serif;color:var(--mut);margin-bottom:6px}.mpick select{display:block;width:100%;height:40px;font-size:14px}}
 @media(max-width:999px){#detail.sheet,aside.dside.sheet{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;max-height:46vh;overflow:auto;background:#fff;margin:0;padding:16px 16px 18px;border:0;border-top:1px solid var(--line);box-shadow:0 -8px 22px rgba(0,0,0,.16)}
 #detail.sheet .xb,aside.dside.sheet .xb{position:absolute;right:6px;top:6px;border:0;background:none;font-size:26px;line-height:1;color:var(--mut);padding:4px 10px}
 body:has(.sheet){padding-bottom:48vh}}
@@ -438,9 +440,13 @@ function miniTrend(box,r,key,noyear,hh){
  labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<13)labs[i].y=labs[i-1].y+13;
  labs.forEach(l=>s.append('text').attr('x',l.x).attr('y',l.y+3.5).style('font-size','10.5px').style('font-weight',600).style('fill',l.c).text(l.txt));
 }
+function mobPick(anchor,key,opts,cur,pick){let w=d3.select('#mp-'+key);if(w.empty()){w=d3.select(anchor.parentNode).insert('div',function(){return anchor}).attr('id','mp-'+key).attr('class','mpick');w.append('label').attr('for','mps-'+key).text('See how trust in a brand has changed');w.append('select').attr('id','mps-'+key).attr('class','gsel').on('change',function(){pick(this.value)})}
+ const s=w.select('select');s.selectAll('option').data([['','Choose a brand…'],...opts]).join('option').attr('value',d=>d[0]).text(d=>d[1]);s.property('value',cur||'')}
 function keepVisible(el){requestAnimationFrame(()=>{const b=el.getBoundingClientRect(),lim=innerHeight*.52;if(b.bottom>lim||b.top<0)window.scrollBy({top:b.top-innerHeight*.15,behavior:'smooth'})})}
 function renderDetail(hov){
  const box=d3.select('#detail');box.html('');box.classed('sheet',!wide()&&!!state.sel);
+ {const seen=new Set(),opts=[];d3.selectAll('#chart g.rowg').each(d=>{if(!seen.has(d.r.b)){seen.add(d.r.b);opts.push([d.r.b,d.r.b])}});
+  mobPick(document.getElementById('detail'),'main',opts,state.sel,v=>{state.sel=v||null;const rg=d3.selectAll('#chart g.rowg').classed('sel',z=>z.r.b===state.sel);renderDetail();if(state.sel&&!wide()){const n=rg.filter(z=>z.r.b===state.sel).node();if(n)keepVisible(n)}})}
  if(wide()){
   const nm=hov||state.sel;
   if(!nm){box.append('p').attr('class','hint').text('Click a brand to see how trust in it has changed since 2019 for all four breakdowns: political leaning, education, age and use.');return}
@@ -627,6 +633,8 @@ function panel(s){const det=d3.select(`#${id}-d`);det.html('');
   if(!any)box.append('p').attr('class','coming').text('No outlets of this type have enough data for this selection.');
   const det=d3.select(`#${id}-d`);
   det.classed('sheet',!wide()&&!!hs.sel);
+  {const cs=hs.c==='All'?COUNTRIES:[hs.c],opts=[];cs.forEach(c=>brandsFor(c).forEach(r=>opts.push([c+'|'+r.b,hs.c==='All'?c+' · '+r.b:r.b])));
+   mobPick(det.node(),id,opts,hs.sel?hs.sel.c+'|'+hs.sel.b:'',v=>{if(!v)hs.sel=null;else{const i=v.indexOf('|');hs.sel={c:v.slice(0,i),b:v.slice(i+1)}}render()})}
   if(wide()){panel(hs.sel);return}
   if(hs.sel){drawTrend(det,ROWS.find(r=>r.c===hs.sel.c&&r.b===hs.sel.b),L);det.append('button').attr('class','xb').attr('aria-label','Close outlet detail').text('×').on('click',()=>{hs.sel=null;render()})}else{det.html('');det.append('p').attr('class','coming').text('Click an outlet to see how its trust has changed over time for each group.')}
  }
