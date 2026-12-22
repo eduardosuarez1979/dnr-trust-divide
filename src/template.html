@@ -7,18 +7,18 @@
 <meta name="license" content="https://creativecommons.org/licenses/by/4.0/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Reuters Institute Digital News Report">
-<meta property="og:title" content="Who trusts each top news brand in five European countries">
+<meta property="og:title" content="Who trusts each top news brand in ten European countries">
 <meta property="og:description" content="Explore how views have evolved through the Digital News Report survey data, and how much people are divided by use, age, education and politics.">
 <meta property="og:url" content="https://eduardosuarez1979.github.io/dnr-trust-divide/">
 <meta property="og:image" content="https://eduardosuarez1979.github.io/dnr-trust-divide/social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Who trusts each top news brand in five European countries: trust in news brands 2019-2026 by politics, age, education and use">
+<meta property="og:image:alt" content="Who trusts each top news brand in ten European countries: trust in news brands 2019-2026 by politics, age, education and use">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Who trusts each top news brand in five European countries">
+<meta name="twitter:title" content="Who trusts each top news brand in ten European countries">
 <meta name="twitter:description" content="Explore how views have evolved through the Digital News Report survey data, and how much people are divided by use, age, education and politics.">
 <meta name="twitter:image" content="https://eduardosuarez1979.github.io/dnr-trust-divide/social.jpg">
-<title>Who trusts each top news brand in five European countries</title>
+<title>Who trusts each top news brand in ten European countries</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=PT+Serif:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -156,6 +156,7 @@ aside.dside .mini{margin:0 0 6px}aside.dside .mini .mt{font:600 11.5px "IBM Plex
 @media(max-width:999px){.mpick{display:block;margin:14px 0 6px}.mpick label{display:block;font:600 12px/1.3 "IBM Plex Sans",Arial,sans-serif;color:var(--mut);margin-bottom:6px}.mpick select{display:block;width:100%;height:40px;font-size:14px}}
 .hc .split.one{display:block}.split.one>aside{display:none}.hc .gov{font-size:11.5px;color:var(--mut);margin:0 0 4px;line-height:1.4}
 @media(max-width:700px){#pb .legend,.hc .legend{font-size:11px;gap:4px 12px;line-height:1.35}#pb .legend span.chgkey,.hc .legend span.chgkey{font-size:10.5px}.csec .gov,.hc .gov,.panel .gov{font-size:10.5px}.panel h4{font-size:12.5px}.panel .chg{font-size:11px}}
+.cfold{margin-top:8px}.cfold summary{cursor:pointer;font:700 18px "PT Serif",Georgia,serif;border-top:2px solid var(--ink);padding:8px 0}
 @media(max-width:999px){#detail.sheet,aside.dside.sheet{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;max-height:46vh;overflow:auto;background:#fff;margin:0;padding:16px 16px 18px;border:0;border-top:1px solid var(--line);box-shadow:0 -8px 22px rgba(0,0,0,.16)}
 #detail.sheet .xb,aside.dside.sheet .xb{position:absolute;right:6px;top:6px;border:0;background:none;font-size:26px;line-height:1;color:var(--mut);padding:4px 10px}
 body:has(.sheet){padding-bottom:48vh}}
@@ -181,7 +182,7 @@ h2 .by{color:var(--accent)}
 </head>
 <body>
 <header><div class="in">
-<h1>Who trusts each top <br>news brand in five <br>European countries</h1>
+<h1>Who trusts each top <br>news brand in ten <br>European countries</h1>
 <p>Explore how views have evolved through the Digital News Report survey data, and how much people are divided by use, age, education and politics.</p>
 </div></header>
 <main>
@@ -255,7 +256,7 @@ const DATA=/*DATA*/;
 const Y=DATA.years, ROWS=DATA.rows;
 const TYPES={PUB:'Public broadcaster',COM:'Commercial broadcaster',PRINT:'Legacy print media',DIG:'Digital-born',AGY:'News agency'};
 const TYPE_STYLE={PUB:{fill:'#2872c7',stroke:'#2872c7'},COM:{fill:'#fe6901',stroke:'#fe6901'},PRINT:{fill:'#a8abb1',stroke:'#a8abb1'},DIG:{fill:'#fff',stroke:'#222429'},AGY:{fill:'#dbdfe6',stroke:'#a8abb1'}};
-const COUNTRIES=['UK','Spain','France','Germany','Italy'];
+const COUNTRIES=['Finland','France','Germany','Italy','Netherlands','Poland','Portugal','Spain','Sweden','UK'];
 const LENS={
  politics:{name:'Political leaning',a:'L',b:'R',m:'C',al:'Left',bl:'Right',ml:'Centre',ca:'#54778d',cb:'#b1165e',cm:'#5d6067',
   q:'Do people on the left and the right trust the same brands?',
@@ -281,6 +282,11 @@ function flag(c,s){s=s||14;const id='fc'+(++_fid),r=s/2;let body='';
  else if(c==='Italy')body='<rect width="%3" height="%1" fill="#009246"/><rect x="%3" width="%3" height="%1" fill="#fff"/><rect x="%4" width="%3" height="%1" fill="#CE2B37"/>';
  else if(c==='Spain')body='<rect width="%1" height="%1" fill="#AA151B"/><rect y="%5" width="%1" height="%2" fill="#F1BF00"/>';
  else if(c==='UK')body='<rect width="%1" height="%1" fill="#012169"/><path d="M0 0L%1 %1M%1 0L0 %1" stroke="#fff" stroke-width="%6"/><path d="M0 0L%1 %1M%1 0L0 %1" stroke="#C8102E" stroke-width="%7"/><path d="M%2 0V%1M0 %2H%1" stroke="#fff" stroke-width="%8"/><path d="M%2 0V%1M0 %2H%1" stroke="#C8102E" stroke-width="%9"/>';
+ else if(c==='Netherlands')body='<rect width="%1" height="%1" fill="#fff"/><rect width="%1" height="%3" fill="#AE1C28"/><rect y="%4" width="%1" height="%3" fill="#21468B"/>';
+ else if(c==='Poland')body='<rect width="%1" height="%1" fill="#fff"/><rect y="%2" width="%1" height="%2" fill="#DC143C"/>';
+ else if(c==='Portugal')body='<rect width="%1" height="%1" fill="#DA291C"/><rect width="%3" height="%1" fill="#046A38"/><circle cx="%3" cy="%2" r="%6" fill="#FFCD00"/>';
+ else if(c==='Sweden')body='<rect width="%1" height="%1" fill="#006AA7"/><path d="M%3 0V%1M0 %2H%1" stroke="#FECC02" stroke-width="%6"/>';
+ else if(c==='Finland')body='<rect width="%1" height="%1" fill="#fff"/><path d="M%3 0V%1M0 %2H%1" stroke="#003580" stroke-width="%8"/>';
  else return '';
  const v=[0,s,r,s/3,2*s/3,s/4,s*.2,s*.09,s*.34,s*.2];
  body=body.replace(/%(\d)/g,(m,i)=>+i===9?s*.2:+i===8?s*.34:+i===7?s*.09:+i===6?s*.2:+i===5?s/4:+i===4?2*s/3:+i===3?s/3:+i===2?r:s);
@@ -460,7 +466,7 @@ function renderInfo(){
  const all=rs.map(d=>d.t[3]).sort(d3.ascending);
  d3.select('#info').html(`
  <h3>Data and method</h3>
- <p>Source: Reuters Institute Digital News Report, an annual online survey of about 2,000 people in each market, fielded in January and February. Brand trust is asked of people who have heard of the brand; trust uses the 0–10 scale with 6–10 counted as trust. Percentages are weighted, n is the unweighted number of respondents. Group breakdowns come from the survey’s respondent-level files, and the totals match the published country tables. Full method: <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/methodology" target="_blank" rel="noopener">DNR 2026 methodology</a>.</p>
+ <p>Source: Reuters Institute Digital News Report, an annual online survey of about 2,000 people in each market, fielded in January and February. Brand trust is asked of people who have heard of the brand; trust uses the 0–10 scale with 6–10 counted as trust. Percentages are weighted, n is the unweighted number of respondents. Group breakdowns come from the survey’s respondent-level files, and totals were checked against the published country tables (for the Netherlands, Poland, Portugal, Sweden and Finland, for 2026 only). Full method: <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/methodology" target="_blank" rel="noopener">DNR 2026 methodology</a>.</p>
  <h3>The question</h3>
  <p>“How trustworthy would you say news from the following brands is? Please use the scale below, where 0 is ‘not at all trustworthy’ and 10 is ‘completely trustworthy’.”</p>
  <h3>What the numbers mean</h3>
@@ -594,7 +600,12 @@ const GOV={
  Spain:[{f:2019,t:2019,n:'PSOE (minority)',s:'PSOE'},{f:2020,t:2023,n:'PSOE–Unidas Podemos coalition',s:'PSOE–UP'},{f:2024,t:2026,n:'PSOE–Sumar coalition',s:'PSOE–Sumar'}],
  France:[{f:2019,t:2026,n:'President Macron (Renaissance and allies); prime ministers changed several times',s:'Macron'}],
  Germany:[{f:2019,t:2021,n:'CDU/CSU–SPD (Merkel)',s:'CDU–SPD'},{f:2022,t:2024,n:'SPD–Greens–FDP (Scholz)',s:'SPD–Grüne–FDP'},{f:2025,t:2025,n:'SPD–Greens minority (Scholz, caretaker)',s:'SPD–Grüne'},{f:2026,t:2026,n:'CDU/CSU–SPD (Merz)',s:'CDU–SPD'}],
- Italy:[{f:2019,t:2019,n:'Conte I (M5S–Lega)',s:'Conte I'},{f:2020,t:2021,n:'Conte II (M5S–PD–IV)',s:'Conte II'},{f:2022,t:2022,n:'Draghi (national unity)',s:'Draghi'},{f:2023,t:2026,n:'Meloni (FdI–Lega–FI)',s:'Meloni'}]};
+ Italy:[{f:2019,t:2019,n:'Conte I (M5S–Lega)',s:'Conte I'},{f:2020,t:2021,n:'Conte II (M5S–PD–IV)',s:'Conte II'},{f:2022,t:2022,n:'Draghi (national unity)',s:'Draghi'},{f:2023,t:2026,n:'Meloni (FdI–Lega–FI)',s:'Meloni'}],
+ Netherlands:[{f:2019,t:2021,n:'Rutte III (VVD–CDA–D66–CU; caretaker in 2021)',s:'Rutte III'},{f:2022,t:2024,n:'Rutte IV (VVD–D66–CDA–CU; caretaker in 2024)',s:'Rutte IV'},{f:2025,t:2026,n:'Schoof (PVV–VVD–NSC–BBB; VVD–BBB caretaker in 2026)',s:'Schoof'}],
+ Poland:[{f:2019,t:2023,n:'PiS-led (Morawiecki)',s:'PiS'},{f:2024,t:2026,n:'Coalition led by Civic Coalition (Tusk)',s:'Tusk'}],
+ Portugal:[{f:2019,t:2024,n:'PS (Costa; caretaker in 2024)',s:'PS'},{f:2025,t:2026,n:'AD, PSD–CDS (Montenegro)',s:'AD'}],
+ Sweden:[{f:2019,t:2021,n:'Social Democrats–Greens (Löfven)',s:'S–MP'},{f:2022,t:2022,n:'Social Democrats (Andersson)',s:'S'},{f:2023,t:2026,n:'Moderate-led (Kristersson), supported by the Sweden Democrats',s:'M-led'}],
+ Finland:[{f:2019,t:2019,n:'Centre-led (Sipilä)',s:'C'},{f:2020,t:2023,n:'SDP-led (Rinne, Marin)',s:'SDP-led'},{f:2024,t:2026,n:'NCP-led (Orpo)',s:'NCP-led'}]};
 const govAt=(c,y)=>GOV[c].find(g=>g.f<=+y&&+y<=g.t);
 const PBCOL=['#54778d','#b1165e','#009a84','#fe6901','#54778d','#2872c7'];
 const pbs={lens:state.lens,c:state.c};
@@ -658,7 +669,7 @@ function renderInfo2(){
  const box=document.getElementById('info2');
  box.innerHTML=`<style>#info2{background:#faf9fb;border:1px solid var(--line);border-left:3px solid var(--accent);padding:12px 16px;margin:6px 0 12px;font-size:13px;line-height:1.5;font-weight:400}#info2 h3{font:600 12px "IBM Plex Sans";text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:10px 0 3px}#info2 h3:first-child{margin-top:0}#info2 p,#info2 ul{margin:0 0 4px}#info2 ul{padding-left:18px}</style>
  <h3>Data and method</h3>
- <p>Source: Reuters Institute Digital News Report, an annual online survey of about 2,000 people in each market, fielded in January and February. Brand trust is asked of people who have heard of the brand; trust uses the 0–10 scale with 6–10 counted as trust. Percentages are weighted, n is the unweighted number of respondents. Group breakdowns come from the survey’s respondent-level files, and the totals match the published country tables. Full method: <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/methodology" target="_blank" rel="noopener">DNR 2026 methodology</a>.</p>
+ <p>Source: Reuters Institute Digital News Report, an annual online survey of about 2,000 people in each market, fielded in January and February. Brand trust is asked of people who have heard of the brand; trust uses the 0–10 scale with 6–10 counted as trust. Percentages are weighted, n is the unweighted number of respondents. Group breakdowns come from the survey’s respondent-level files, and totals were checked against the published country tables (for the Netherlands, Poland, Portugal, Sweden and Finland, for 2026 only). Full method: <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/methodology" target="_blank" rel="noopener">DNR 2026 methodology</a>.</p>
  <h3>The question</h3><p>“How trustworthy would you say news from the following brands is? Please use the scale below, where 0 is ‘not at all trustworthy’ and 10 is ‘completely trustworthy’.”</p>
  <h3>What the numbers mean</h3><p>Lines show the share answering 6–10 (trust) among people who have heard of each public broadcaster, for the two groups of the chosen breakdown (the grey dashed line is all respondents).</p><h3>Groups in this view: ${LENS[pbs.lens].name}</h3><ul>${LENS[pbs.lens].def.map(s=>`<li>${s}</li>`).join('')}</ul>
  <h3>The shaded bands</h3><p>The band shows which government was in office when the survey was in the field, normally January and February each year. It marks context, not a cause: trust in a public broadcaster moves for many reasons, and a government’s party colour is not a measure of its stance towards the broadcaster.</p>
@@ -673,7 +684,7 @@ renderPB();
 
 /* ---------- heatmap sections (legacy print, digital-born) ---------- */
 var HEATS=[],HSET=[];
-const METH_HTML=`<h3>Data and method</h3><p>Source: Reuters Institute Digital News Report, an annual online survey of about 2,000 people in each market, fielded in January and February. Brand trust is asked of people who have heard of the brand; trust uses the 0–10 scale with 6–10 counted as trust. Percentages are weighted, n is the unweighted number of respondents. Group breakdowns come from the survey’s respondent-level files, and the totals match the published country tables. Full method: <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/methodology" target="_blank" rel="noopener">DNR 2026 methodology</a>.</p><h3>The question</h3><p>“How trustworthy would you say news from the following brands is? Please use the scale below, where 0 is ‘not at all trustworthy’ and 10 is ‘completely trustworthy’.”</p>`;
+const METH_HTML=`<h3>Data and method</h3><p>Source: Reuters Institute Digital News Report, an annual online survey of about 2,000 people in each market, fielded in January and February. Brand trust is asked of people who have heard of the brand; trust uses the 0–10 scale with 6–10 counted as trust. Percentages are weighted, n is the unweighted number of respondents. Group breakdowns come from the survey’s respondent-level files, and totals were checked against the published country tables (for the Netherlands, Poland, Portugal, Sweden and Finland, for 2026 only). Full method: <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/methodology" target="_blank" rel="noopener">DNR 2026 methodology</a>.</p><h3>The question</h3><p>“How trustworthy would you say news from the following brands is? Please use the scale below, where 0 is ‘not at all trustworthy’ and 10 is ‘completely trustworthy’.”</p>`;
 function drawTrend(sel,r,L){
  sel.html('');if(!r)return;
  sel.append('h3').text(`${r.b}: trust over time, by ${L.name.toLowerCase()}`);
@@ -694,7 +705,7 @@ function drawTrend(sel,r,L){
  labs.forEach(l=>s.append('text').attr('x',l.x).attr('y',l.y+4).style('font-size','11.5px').style('font-weight',600).style('fill',l.c).text(l.txt));
 }
 function setupHeat(cfg){
- const id=cfg.id,hs={c:state.c,lens:state.lens,sel:null};
+ const id=cfg.id,hs={c:state.c,lens:state.lens,sel:null},openC=new Set([state.c]);
  const card=d3.select('main').append('section').attr('class','card hc').attr('id',id);
  card.html(`<h2 id="${id}-h">${cfg.title}</h2><p class="dek">${cfg.dek}</p>
  <div class="controls"><div class="crow"><div class="grp full"><div class="lab">Market</div><div class="seg" id="${id}-c"></div></div><div class="grp full"><div class="lab"><span class="lf">Compare people by</span><span class="ls">By</span></div><div class="seg" id="${id}-l"></div></div></div></div>
@@ -736,9 +747,9 @@ function panel(s){const det=d3.select(`#${id}-d`);det.html('');
    const rows=brandsFor(c).filter(r=>Y.some(y=>r.y[y]&&r.y[y][L.a]&&r.y[y][L.b]));if(!rows.length)return;any=true;
    const last=r=>{const ys=Y.filter(y=>r.y[y]&&r.y[y][L.a]&&r.y[y][L.b]);const y=ys[ys.length-1];return r.y[y][L.b][0]-r.y[y][L.a][0]};
    rows.sort((p,q)=>last(q)-last(p));
-   if(hs.c==='All')box.append('h3').attr('class','ch').style('margin-top','14px').html(flag(c,18)+c);
+   let host=box;if(hs.c==='All'){host=box.append('details').attr('class','cfold').property('open',openC.has(c));host.on('toggle',function(){this.open?openC.add(c):openC.delete(c)});host.append('summary').html(flag(c,18)+c)}
    const W=Math.max(300,box.node().clientWidth||700),narrow=W<640,left=narrow?112:210,pad=6,cw=(W-left-pad)/Y.length,rh=narrow?24:(wide()?Math.min(58,Math.max(28,Math.floor(440/Math.max(1,rows.length)))):26),top=52,H=top+rows.length*rh+6;
-   const s=box.append('svg').attr('width',W).attr('height',H).attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label',`${c}: gap in trust by ${L.name} for ${rows.length} outlets, 2019 to 2026`);
+   const s=host.append('svg').attr('width',W).attr('height',H).attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label',`${c}: gap in trust by ${L.name} for ${rows.length} outlets, 2019 to 2026`);
    GOV[c].forEach((g,i)=>{const x0=left+Y.indexOf(String(g.f))*cw,x1=left+(Y.indexOf(String(g.t))+1)*cw;
     s.append('rect').attr('x',x0+1).attr('width',x1-x0-2).attr('y',0).attr('height',16).attr('fill',i%2?'#e3e5ec':'#eceef3');
     if(x1-x0>=40)s.append('text').attr('x',(x0+x1)/2).attr('y',11.5).attr('text-anchor','middle').style('font-size','9.5px').style('fill','#5d6067').style('font-weight',500).text(g.s)});
