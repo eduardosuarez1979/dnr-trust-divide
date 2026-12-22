@@ -20,7 +20,7 @@ An interactive on trust in news brands in Argentina, Australia, Austria, Belgium
 
 ## Data and method
 
-Source: Reuters Institute Digital News Report 2018–2026. Trust is the share answering 6–10 on a 0–10 scale among people who have heard of the brand. Group results come from the survey's respondent-level files, which are not included here; only aggregated results are. Political leaning, education and their groups follow the Digital News Report interactive. Totals were checked against the published country tables (for the Netherlands, Poland, Portugal, Sweden, Finland, the US, Australia, Norway, Denmark, Austria, Japan, South Korea, Canada, Brazil, Mexico, Argentina, Belgium, the Czech Republic, Ireland and Switzerland, for 2018 and 2026 only; for Canada, the national sample). Government periods are compiled from public records and not independently verified.
+Source: Reuters Institute Digital News Report 2018–2026. Trust is the share answering 6–10 on a 0–10 scale among people who have heard of the brand. Group results come from the survey's respondent-level files, which are not included here; only aggregated results are. Political leaning, education and their groups follow the Digital News Report interactive. Main source (TV or social media) follows the “Net TV” and “Social media” groups in the report’s tables. Totals were checked against the published country tables (for the Netherlands, Poland, Portugal, Sweden, Finland, the US, Australia, Norway, Denmark, Austria, Japan, South Korea, Canada, Brazil, Mexico, Argentina, Belgium, the Czech Republic, Ireland and Switzerland, for 2018 and 2026 only; for Canada, the national sample). Government periods are compiled from public records and not independently verified.
 
 ## Licence
 
