@@ -451,7 +451,7 @@ function seg(color,label,v,hollow){return `<div class="g"><i style="background:$
 function showTip(e,d){const L=LENS[state.lens];
  let h=`<div class="h">${d.r.b}</div><div class="t">${TYPES[d.r.t]} · ${state.c} · ${state.y}</div>`;
  h+=seg(L.ca,L.al,d.a)+seg(L.cb,L.bl,d.b);if(d.m)h+=seg(L.cm,L.ml,d.m,true);
- h+=`<hr>`+seg('#222429','All respondents',d.t);if(d.v.share!=null&&state.lens==='users')h+=`<div class="n">${pct(d.v.share)}% of those who know the brand used it in the last week</div>`;
+ h+=`<hr>`+seg('#002147','All respondents',d.t);if(d.v.share!=null&&state.lens==='users')h+=`<div class="n">${pct(d.v.share)}% of those who know the brand used it in the last week</div>`;
  h+=`<hr><div><b>Gap:</b> ${d.gap>0?'+':d.gap<0?'−':''}${Math.abs(pct(d.gap))} points (${L.bl.toLowerCase()} minus ${L.al.toLowerCase()})</div>`;
  tip.html(h).style('display','block');
  const w=tip.node().offsetWidth,hh=tip.node().offsetHeight;let px=e.clientX+16,py=e.clientY+14;
@@ -503,10 +503,10 @@ function miniTrend(box,r,key,noyear,hh){
  const common=Y.filter(v=>r.y[v]&&r.y[v][L.a]&&r.y[v][L.b]);
  if(common.length>1)s.append('path').attr('d',d3.area().x(v=>x(v)).y0(v=>y(r.y[v][L.a][0])).y1(v=>y(r.y[v][L.b][0]))(common)).attr('fill','#9aa1ad').attr('opacity',.14);
  const labs=[];
- [['T','#222429','All respondents'],[L.a,L.ca,L.al],[L.b,L.cb,L.bl]].forEach(([k,c,lab])=>{const p=pts(k);if(!p.length)return;
-  s.append('path').attr('d',d3.line().x(d=>x(d.t)).y(d=>y(d.v[0]))(p)).attr('fill','none').attr('stroke',c).attr('stroke-width',k==='T'?1.3:2.2).attr('stroke-dasharray',k==='T'?'4 3':null);
+ [['T','#002147','All respondents'],[L.a,L.ca,L.al],[L.b,L.cb,L.bl]].forEach(([k,c,lab])=>{const p=pts(k);if(!p.length)return;
+  s.append('path').attr('d',d3.line().x(d=>x(d.t)).y(d=>y(d.v[0]))(p)).attr('fill','none').attr('stroke',c).attr('stroke-width',k==='T'?1.3:2.2).attr('stroke-dasharray',null);
   p.forEach(d=>s.append('circle').attr('cx',x(d.t)).attr('cy',y(d.v[0])).attr('r',k==='T'?1.8:3).attr('fill',k==='T'?'#fff':c).attr('stroke',c).attr('stroke-width',1.3)
-   .on('mouseenter mousemove',e=>{const v=r.y[d.t];tip.html(`<div class="h">${r.b} · ${d.t}</div><div class="t">${L.name}</div>${seg(L.ca,L.al,v[L.a])}${seg(L.cb,L.bl,v[L.b])}${L.m&&v[L.m]?seg(L.cm,L.ml,v[L.m],true):''}<hr>${seg('#222429','All respondents',v.T)}`).style('display','block');const w=tip.node().offsetWidth;let px=e.clientX-w-14;if(px<8)px=e.clientX+14;tip.style('left',px+'px').style('top',Math.min(e.clientY+12,innerHeight-tip.node().offsetHeight-8)+'px')}).on('mouseleave',hideTip));
+   .on('mouseenter mousemove',e=>{const v=r.y[d.t];tip.html(`<div class="h">${r.b} · ${d.t}</div><div class="t">${L.name}</div>${seg(L.ca,L.al,v[L.a])}${seg(L.cb,L.bl,v[L.b])}${L.m&&v[L.m]?seg(L.cm,L.ml,v[L.m],true):''}<hr>${seg('#002147','All respondents',v.T)}`).style('display','block');const w=tip.node().offsetWidth;let px=e.clientX-w-14;if(px<8)px=e.clientX+14;tip.style('left',px+'px').style('top',Math.min(e.clientY+12,innerHeight-tip.node().offsetHeight-8)+'px')}).on('mouseleave',hideTip));
   const last=p[p.length-1];labs.push({y:y(last.v[0]),c,txt:pct(last.v[0]),x:x(last.t)+6})});
  labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<13)labs[i].y=labs[i-1].y+13;
  labs.forEach(l=>s.append('text').attr('x',l.x).attr('y',l.y+3.5).style('font-size','10.5px').style('font-weight',600).style('fill',l.c).text(l.txt));
@@ -536,12 +536,12 @@ function renderDetail(hov){
  const x=d3.scalePoint(Y,[m.l,W-m.r]),y=d3.scaleLinear([0,1],[H-m.b,m.t]);
  y.ticks(5).forEach(t=>{s.append('line').attr('class','gridl').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(t)).attr('y2',y(t));s.append('text').attr('x',m.l-6).attr('y',y(t)+4).attr('text-anchor','end').attr('class','axis').style('font-size','11px').style('fill','#5d6067').text(pct(t)+'%')});
  Y.forEach(t=>s.append('text').attr('x',x(t)).attr('y',H-6).attr('text-anchor','middle').style('font-size','11px').style('fill','#5d6067').text(W<520?"'"+String(t).slice(2):t));
- const labs=[];const series=[[L.a,L.ca,L.al],[L.b,L.cb,L.bl],...(L.m?[[L.m,L.cm,L.ml]]:[]),['T','#222429','All respondents']];
+ const labs=[];const series=[[L.a,L.ca,L.al],[L.b,L.cb,L.bl],...(L.m?[[L.m,L.cm,L.ml]]:[]),['T','#002147','All respondents']];
  const pts=k=>Y.filter(t=>r.y[t]&&r.y[t][k]).map(t=>({t,v:r.y[t][k]}));
  const A=pts(L.a),B=pts(L.b),common=Y.filter(t=>r.y[t]&&r.y[t][L.a]&&r.y[t][L.b]);
  s.append('path').attr('d',d3.area().x(t=>x(t)).y0(t=>y(r.y[t][L.a][0])).y1(t=>y(r.y[t][L.b][0]))(common)).attr('fill','#9aa1ad').attr('opacity',.14);
  series.forEach(([k,c,lab],i)=>{const p=pts(k);if(!p.length)return;
-  s.append('path').attr('d',d3.line().x(d=>x(d.t)).y(d=>y(d.v[0]))(p)).attr('fill','none').attr('stroke',c).attr('stroke-width',k==='T'?1.5:2.4).attr('stroke-dasharray',k==='T'?'4 3':k===L.m?'1 3':null);
+  s.append('path').attr('d',d3.line().x(d=>x(d.t)).y(d=>y(d.v[0]))(p)).attr('fill','none').attr('stroke',c).attr('stroke-width',k==='T'?1.5:2.4).attr('stroke-dasharray',k===L.m?'1 3':null);
   p.forEach(d=>s.append('circle').attr('cx',x(d.t)).attr('cy',y(d.v[0])).attr('r',k==='T'?2.2:3.6).attr('fill',k===L.m?'#fff':c).attr('stroke',c).attr('stroke-width',1.5)
    .on('mouseenter mousemove',e=>{tip.html(`<div class="h">${r.b} · ${d.t}</div><div class="t">${lab}</div><b>${pct(d.v[0])}%</b> trust · ${pct(d.v[1])}% neither · ${pct(d.v[2])}% don't trust<div class="n">n = <b style="color:#222429">${fmtN(d.v[3])}</b></div>`).style('display','block').style('left',e.clientX+14+'px').style('top',e.clientY+12+'px')}).on('mouseleave',hideTip));
   const last=p[p.length-1];labs.push({y:y(last.v[0]),c,txt:(W<520&&k==='T'?'All':lab)+' '+pct(last.v[0])+'%',x:x(last.t)+8})});
@@ -640,23 +640,23 @@ function trendPanel(row,r,c,L){
     if(x1-x0>=44)s.append('text').attr('x',(x0+x1)/2).attr('y',m.t-4).attr('text-anchor','middle').style('font-size','9.5px').style('fill','#5d6067').style('font-weight',500).text(g.s)});
    y.ticks(5).forEach(v=>{s.append('line').attr('class','gridl').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(v)).attr('y2',y(v));s.append('text').attr('x',m.l-4).attr('y',y(v)+3.5).attr('text-anchor','end').style('font-size','9.5px').style('fill','#5d6067').text(pct(v)+'%')});
    Y.forEach((v,i)=>{if(i%2===0)s.append('text').attr('x',x(v)).attr('y',H-5).attr('text-anchor','middle').style('font-size','9.5px').style('fill','#5d6067').text("'"+v.slice(2))});
-   const series=[['T','#9aa1ad','All respondents','5 3',1.5,2.2],...(L.m?[[L.m,L.cm,L.ml,'2 3',1.6,2.6]]:[]),[L.a,L.ca,L.al,null,2.4,3.4],[L.b,L.cb,L.bl,null,2.4,3.4]];
+   const series=[['T','#002147','All respondents',null,2,2.4],...(L.m?[[L.m,L.cm,L.ml,'2 3',1.6,2.6]]:[]),[L.a,L.ca,L.al,null,2.4,3.4],[L.b,L.cb,L.bl,null,2.4,3.4]];
    series.forEach(([k,col,nm,dash,sw,rad])=>{const pts=Y.filter(yy=>r.y[yy]&&r.y[yy][k]).map(yy=>({y:yy,v:r.y[yy][k]}));if(pts.length<2)return;
     s.append('path').attr('d',d3.line().x(d=>x(d.y)).y(d=>y(d.v[0]))(pts)).attr('fill','none').attr('stroke',col).attr('stroke-width',sw).attr('stroke-dasharray',dash);
-    pts.forEach(d=>s.append('circle').attr('cx',x(d.y)).attr('cy',y(d.v[0])).attr('r',rad).attr('fill',k==='T'||k===L.m?'#fff':col).attr('stroke',col).attr('stroke-width',1.5));});
+    pts.forEach(d=>s.append('circle').attr('cx',x(d.y)).attr('cy',y(d.v[0])).attr('r',rad).attr('fill',k===L.m?'#fff':col).attr('stroke',col).attr('stroke-width',1.5));});
    const guide=s.append('line').attr('y1',m.t).attr('y2',H-m.b).attr('stroke','#222429').attr('stroke-width',1).attr('opacity',0).style('pointer-events','none');
    Y.forEach(yy=>{const v=r.y[yy];if(!v||!v.T)return;
     s.append('rect').attr('x',x(yy)-step/2).attr('width',step).attr('y',m.t-14).attr('height',H-m.b-m.t+14).attr('fill','transparent')
      .on('mouseenter mousemove',e=>{const g=govAt(c,yy);guide.attr('x1',x(yy)).attr('x2',x(yy)).attr('opacity',.35);
       let h=`<div class="h">${r.b}</div><div class="t">${TYPES[r.t]} · ${c} · ${yy}</div>`;
       if(v[L.a])h+=seg(L.ca,L.al,v[L.a]);if(v[L.b])h+=seg(L.cb,L.bl,v[L.b]);if(L.m&&v[L.m])h+=seg(L.cm,L.ml,v[L.m],true);
-      h+=`<hr>`+seg('#222429','All respondents',v.T);
+      h+=`<hr>`+seg('#002147','All respondents',v.T);
       if(v[L.a]&&v[L.b]){const gp=v[L.b][0]-v[L.a][0];h+=`<hr><div><b>Gap:</b> ${gp>0?'+':gp<0?'−':''}${Math.abs(pct(gp))} points (${L.bl.toLowerCase()} minus ${L.al.toLowerCase()})</div>`}
       if(g)h+=`<div class="n" style="margin-top:4px"><b>Government:</b> ${g.n}</div>`;
       tip.html(h).style('display','block');const w=tip.node().offsetWidth,hh=tip.node().offsetHeight;let px=e.clientX+16,py=e.clientY+14;if(px+w>innerWidth-8)px=e.clientX-w-16;if(py+hh>innerHeight-8)py=Math.max(8,innerHeight-hh-8);tip.style('left',Math.max(8,px)+'px').style('top',py+'px')})
      .on('mouseleave',()=>{guide.attr('opacity',0);hideTip()})});
 }
-function lineLegend(L){const ln=(c,w,d,l)=>`<span><svg width="22" height="8"><line x1="1" x2="21" y1="4" y2="4" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/></svg>${l}</span>`;return ln(L.ca,2.6,'',L.al)+ln(L.cb,2.6,'',L.bl)+(L.m?ln(L.cm,1.6,'2 3',L.ml):'')+ln('#9aa1ad',1.6,'5 3','All respondents')+'<span><svg width="26" height="12"><rect width="26" height="12" fill="#e9ebf1"/></svg>Shading alternates with each change of government at survey time</span><span class="chgkey">Beside each name: change for all respondents (bold if 10 points or more and beyond the margin of error). A coloured figure marks a group that fell by 10 points or more, at least 3 more than all respondents.'+(L.a==='ND'?' Education groups are compared from 2019, because the 2018 question differed.':'')+'</span>'}
+function lineLegend(L){const ln=(c,w,d,l)=>`<span><svg width="22" height="8"><line x1="1" x2="21" y1="4" y2="4" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/></svg>${l}</span>`;return ln(L.ca,2.6,'',L.al)+ln(L.cb,2.6,'',L.bl)+(L.m?ln(L.cm,1.6,'2 3',L.ml):'')+ln('#002147',2,'','All respondents')+'<span><svg width="26" height="12"><rect width="26" height="12" fill="#e9ebf1"/></svg>Shading alternates with each change of government at survey time</span><span class="chgkey">Beside each name: change for all respondents (bold if 10 points or more and beyond the margin of error). A coloured figure marks a group that fell by 10 points or more, at least 3 more than all respondents.'+(L.a==='ND'?' Education groups are compared from 2019, because the 2018 question differed.':'')+'</span>'}
 function renderPB(){
  TABLES.forEach(f=>f());
  d3.select('#pb-h').html((pbs.c==='All'?'':flag(pbs.c,24)+pbs.c+': ')+'Trust in public broadcasters · <span class="by">by '+TL[pbs.lens]+'</span>');
@@ -677,7 +677,7 @@ function renderInfo2(){
  <h3>Data and method</h3>
  <p>Source: Reuters Institute Digital News Report, an annual online survey of about 2,000 people in each market, fielded in January and February. Brand trust is asked of people who have heard of the brand; trust uses the 0–10 scale with 6–10 counted as trust. Percentages are weighted, n is the unweighted number of respondents. Group breakdowns come from the survey’s respondent-level files, and totals were checked against the published country tables (for the Netherlands, Poland, Portugal, Sweden, Finland, the US, Australia, Norway, Denmark and Austria, for 2018 and 2026 only). Full method: <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/methodology" target="_blank" rel="noopener">DNR 2026 methodology</a>.</p>
  <h3>About 2018</h3><p>The 2018 survey asked about education with fewer categories, with none for short higher-education courses, so “degree” that year means a bachelor’s, master’s or doctoral degree. The share with a degree differs sharply from 2019 in several markets (in Portugal, 53% in 2018 and 20% in 2019), so changes for people with and without a degree between those two years may reflect the question rather than opinion. For that reason, changes for these two groups are calculated from 2019; 2018 is still shown in the charts. Not every brand was included in 2018; where one was not, its series starts later.</p><h3>The question</h3><p>“How trustworthy would you say news from the following brands is? Please use the scale below, where 0 is ‘not at all trustworthy’ and 10 is ‘completely trustworthy’.”</p>
- <h3>What the numbers mean</h3><p>Lines show the share answering 6–10 (trust) among people who have heard of each public broadcaster, for the two groups of the chosen breakdown (the grey dashed line is all respondents).</p><h3>Groups in this view: ${LENS[pbs.lens].name}</h3><ul>${LENS[pbs.lens].def.map(s=>`<li>${s}</li>`).join('')}</ul>
+ <h3>What the numbers mean</h3><p>Lines show the share answering 6–10 (trust) among people who have heard of each public broadcaster, for the two groups of the chosen breakdown (the solid dark blue line is all respondents).</p><h3>Groups in this view: ${LENS[pbs.lens].name}</h3><ul>${LENS[pbs.lens].def.map(s=>`<li>${s}</li>`).join('')}</ul>
  <h3>The shaded bands</h3><p>The band shows which government was in office when the survey was in the field, normally January and February each year. It marks context, not a cause: trust in a public broadcaster moves for many reasons, and a government’s party colour is not a measure of its stance towards the broadcaster.</p>
  <h3>Caveats</h3><ul>
  <li>Government periods are compiled by us from public records and need checking before publication. Changes close to fieldwork are judgement calls (for example Italy’s Draghi government took office in mid-February 2021, and Spain’s coalition in mid-January 2020).</li>
@@ -702,8 +702,8 @@ function drawTrend(sel,r,L){
  const labs=[];const pts=k=>Y.filter(v=>r.y[v]&&r.y[v][k]).map(v=>({t:v,v:r.y[v][k]}));
  const common=Y.filter(v=>r.y[v]&&r.y[v][L.a]&&r.y[v][L.b]);
  s.append('path').attr('d',d3.area().x(v=>x(v)).y0(v=>y(r.y[v][L.a][0])).y1(v=>y(r.y[v][L.b][0]))(common)).attr('fill','#9aa1ad').attr('opacity',.14);
- [[L.a,L.ca,L.al],[L.b,L.cb,L.bl],['T','#222429','All respondents']].forEach(([k,c,lab])=>{const p=pts(k);if(!p.length)return;
-  s.append('path').attr('d',d3.line().x(d=>x(d.t)).y(d=>y(d.v[0]))(p)).attr('fill','none').attr('stroke',c).attr('stroke-width',k==='T'?1.5:2.4).attr('stroke-dasharray',k==='T'?'4 3':null);
+ [[L.a,L.ca,L.al],[L.b,L.cb,L.bl],['T','#002147','All respondents']].forEach(([k,c,lab])=>{const p=pts(k);if(!p.length)return;
+  s.append('path').attr('d',d3.line().x(d=>x(d.t)).y(d=>y(d.v[0]))(p)).attr('fill','none').attr('stroke',c).attr('stroke-width',k==='T'?1.5:2.4).attr('stroke-dasharray',null);
   p.forEach(d=>s.append('circle').attr('cx',x(d.t)).attr('cy',y(d.v[0])).attr('r',k==='T'?2.2:3.6).attr('fill',k==='T'?'#fff':c).attr('stroke',c).attr('stroke-width',1.5)
    .on('mouseenter mousemove',e=>{tip.html(`<div class="h">${r.b} · ${d.t}</div><div class="t">${lab}</div><b>${pct(d.v[0])}%</b> trust · ${pct(d.v[1])}% neither · ${pct(d.v[2])}% don't trust<div class="n">n = <b style="color:#222429">${fmtN(d.v[3])}</b></div>`).style('display','block');const w=tip.node().offsetWidth;let px=e.clientX+14;if(px+w>innerWidth-8)px=e.clientX-w-14;tip.style('left',Math.max(8,px)+'px').style('top',e.clientY+12+'px')}).on('mouseleave',hideTip));
   const last=p[p.length-1];labs.push({y:y(last.v[0]),c,txt:(W<520&&k==='T'?'All':lab)+' '+pct(last.v[0])+'%',x:x(last.t)+8})});
@@ -769,7 +769,7 @@ function panel(s){const det=d3.select(`#${id}-d`);det.html('');
     Y.forEach((y,i)=>{const v=r.y[y],a=v&&v[L.a],b=v&&v[L.b];
      if(!a||!b){g.append('rect').attr('x',left+i*cw+1).attr('y',0).attr('width',cw-2).attr('height',rh-3).attr('fill','#fafafb').attr('stroke','#e6e8ee').attr('stroke-dasharray','2 2');return}
      const gap=(b[0]-a[0])*100,fill=col(gap),dark=(()=>{const c=d3.rgb(fill),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)},Lm=.2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b);return 1.05/(Lm+.05)>.72*(Lm+.05)/.0676})();
-     const c0=g.append('g').on('mouseenter mousemove',e=>{const gv=govAt(c,y);tip.html(`<div class="h">${r.b}</div><div class="t">${TYPES[r.t]} · ${c} · ${y} · Government: ${gv.n}</div>${seg(L.ca,L.al,a)}${seg(L.cb,L.bl,b)}<hr>${seg('#222429','All respondents',v.T)}<hr><div><b>Gap:</b> ${gap>0?'+':gap<0?'−':''}${Math.abs(Math.round(gap))} points (${L.bl.toLowerCase()} minus ${L.al.toLowerCase()})</div>`).style('display','block');const w=tip.node().offsetWidth;let px=e.clientX+14;if(px+w>innerWidth-8)px=e.clientX-w-14;tip.style('left',Math.max(8,px)+'px').style('top',Math.min(e.clientY+12,innerHeight-tip.node().offsetHeight-8)+'px')}).on('mouseleave',hideTip);
+     const c0=g.append('g').on('mouseenter mousemove',e=>{const gv=govAt(c,y);tip.html(`<div class="h">${r.b}</div><div class="t">${TYPES[r.t]} · ${c} · ${y} · Government: ${gv.n}</div>${seg(L.ca,L.al,a)}${seg(L.cb,L.bl,b)}<hr>${seg('#002147','All respondents',v.T)}<hr><div><b>Gap:</b> ${gap>0?'+':gap<0?'−':''}${Math.abs(Math.round(gap))} points (${L.bl.toLowerCase()} minus ${L.al.toLowerCase()})</div>`).style('display','block');const w=tip.node().offsetWidth;let px=e.clientX+14;if(px+w>innerWidth-8)px=e.clientX-w-14;tip.style('left',Math.max(8,px)+'px').style('top',Math.min(e.clientY+12,innerHeight-tip.node().offsetHeight-8)+'px')}).on('mouseleave',hideTip);
      c0.append('rect').attr('x',left+i*cw+1).attr('y',0).attr('width',cw-2).attr('height',rh-3).attr('fill',fill);
      if(cw>=26)c0.append('text').attr('x',left+i*cw+cw/2).attr('y',(rh-3)/2).attr('dy','.34em').attr('text-anchor','middle').style('font-size',narrow?'10.5px':'12.5px').style('font-weight',600).style('fill',dark?'#fff':'#222429').text(Math.abs(Math.round(gap))===0?'0':(gap>0?'+':'−')+Math.abs(Math.round(gap)))});
     const pick=()=>{hs.sel=selThis?null:{c,b:r.b};render();if(hs.sel&&!wide())keepVisible(g.node())};
