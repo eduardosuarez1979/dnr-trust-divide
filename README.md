@@ -1,12 +1,12 @@
 # Who trusts every top news brand in 25 countries
 
-An interactive on trust in news brands in Argentina, Australia, Austria, Belgium (Dutch- and French-speaking samples), Brazil, Canada (English- and French-speaking samples shown separately), the Czech Republic, Denmark, Finland, France, Germany, Ireland, Italy, Japan, Mexico, the Netherlands, Norway, Poland, Portugal, South Korea, Spain, Sweden, Switzerland (German- and French-speaking samples), the UK and the US, 2018–2026, and how much trust divides people by political leaning, education, age and use of the brand. Built with D3 from Reuters Institute Digital News Report survey data.
+An interactive on trust in news brands in Argentina, Australia, Austria, Belgium (Flemish and French-speaking samples), Brazil, Canada (English- and French-speaking samples shown separately), the Czech Republic, Denmark, Finland, France, Germany, Ireland, Italy, Japan, Mexico, the Netherlands, Norway, Poland, Portugal, South Korea, Spain, Sweden, Switzerland (German- and French-speaking samples), the UK and the US, 2018–2026, and how much trust divides people by political leaning, education, age and use of the brand. Built with D3 from Reuters Institute Digital News Report survey data.
 
 **Live page:** see the repository's GitHub Pages URL (Settings → Pages).
 
 ## Deep links
 
-`?country=spain&view=education` — countries: `uk`, `spain`, `france`, `germany`, `italy`, `netherlands`, `poland`, `portugal`, `sweden`, `finland`, `us`, `australia`, `norway`, `denmark`, `austria`, `argentina`, `brazil`, `canada (english)`, `canada (french)`, `japan`, `mexico`, `south korea`, `belgium (dutch)`, `belgium (french)`, `czech republic`, `ireland`, `switzerland (german)`, `switzerland (french)` (spaces written as `%20`); views: `politics`, `education`, `age`, `use`. Optional, for the main chart: `year=2022`, `sort=gap|change|trust`, `brand=BBC News` (opens that brand's trends). Example: `?country=uk&view=age&year=2022&sort=change&brand=BBC%20News`. The address bar updates as you change the page, and "Copy link to this view" copies it. Add `#pb`, `#print` or `#digital` to jump to a section.
+`?country=spain&view=education` — countries: `uk`, `spain`, `france`, `germany`, `italy`, `netherlands`, `poland`, `portugal`, `sweden`, `finland`, `us`, `australia`, `norway`, `denmark`, `austria`, `argentina`, `brazil`, `canada (english)`, `canada (french)`, `japan`, `mexico`, `south korea`, `belgium (flemish)`, `belgium (french)`, `czech republic`, `ireland`, `switzerland (german)`, `switzerland (french)` (spaces written as `%20`); views: `politics`, `education`, `age`, `use`. Optional, for the main chart: `year=2022`, `sort=gap|change|trust`, `brand=BBC News` (opens that brand's trends). Example: `?country=uk&view=age&year=2022&sort=change&brand=BBC%20News`. The address bar updates as you change the page, and "Copy link to this view" copies it. Add `#pb`, `#print` or `#digital` to jump to a section.
 
 ## Data and tables
 
@@ -16,6 +16,7 @@ An interactive on trust in news brands in Argentina, Australia, Austria, Belgium
 
 - `index.html` — the built, self-contained page (this is what GitHub Pages serves).
 - `src/template.html` — page template; `src/data.json` — aggregated brand-level results (percentages and unweighted n by group and year); `src/hero.jpg`; `src/d3.v7.min.js` (D3 v7, ISC licence).
+- `src/index.json` — aggregated scores for the News Brand Trust Divide Index: the average left–right trust gap per country and year, with the margin of error on the change from 2018–19 to 2025–26.
 - `build.py` — `python3 build.py` regenerates `index.html` from `src/`.
 
 ## Data and method
