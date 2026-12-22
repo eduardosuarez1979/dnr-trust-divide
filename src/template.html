@@ -126,7 +126,7 @@ select#year{padding:4px 2px}
 .stick.stuck .lab{display:none}.stick.stuck .controls,.stick.stuck .row{margin:2px 0 6px;padding:2px 0 0;border:0}.stick.stuck .crow{margin:0 0 4px}
 #detail,aside.dside{top:calc(var(--sh,0px) + 10px);max-height:calc(100vh - var(--sh,0px) - 20px)}
 }
-.csec{margin-top:18px}.ch{font:700 18px "PT Serif",Georgia,serif;margin:0 0 2px;border-top:2px solid var(--ink);padding-top:6px}.prow{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:8px}.panel h4{font:600 13px "IBM Plex Sans";margin:0 0 2px}
+.csec{margin-top:18px}.ch{font:700 18px "PT Serif",Georgia,serif;margin:0 0 2px;border-top:2px solid var(--ink);padding-top:6px}.prow{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:8px}.panel h4{font:600 13px "IBM Plex Sans";margin:0 0 2px}.panel .chg{font:400 11.5px "IBM Plex Sans",Arial,sans-serif;color:var(--mut);margin:0 0 4px;min-height:15px}.chg .big{font-weight:700;color:var(--ink)}.chg b{margin-left:8px;white-space:nowrap}.legend span.chgkey{display:block;flex:1 1 100%;white-space:normal}
 .panel .gov{font-size:11.5px;color:var(--mut);margin:2px 0 0;line-height:1.4}
 .pt{cursor:pointer}
 #chartcard .controls{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0 4px;margin:8px 0 12px}
@@ -601,8 +601,18 @@ function pbCtry(){d3.select('#ctl-pbc').selectAll('button').data([...COUNTRIES,'
 pbControls();pbCtry();
 mkTable('#tbl-pb','#tbox-pb',()=>{const L=LENS[pbs.lens],cs=COUNTRIES.filter(c=>pbs.c==='All'||pbs.c===c),list=cs.flatMap(c=>ROWS.filter(r=>r.c===c&&r.t==='PUB'&&Y.filter(yy=>r.y[yy]&&r.y[yy].T).length>=3));
  return{...trendRows(list,L,pbs.c==='All'),caption:`Public broadcasters, ${pbs.c==='All'?'all markets':pbs.c}: percentage who trust each broadcaster, by ${L.name.toLowerCase()}, with the gap in percentage points. Blank = not asked or too few respondents.`,file:`dnr-trust-public-broadcasters-${pbs.c.toLowerCase()}-${pbs.lens}.csv`}});
+/* change since the first year: all respondents, plus one group that fell much more steeply */
+function changeNote(r,L){
+ const span=k=>{const ys=Y.filter(y=>r.y[y]&&r.y[y][k]);if(ys.length<2)return null;const f=ys[0],l=ys[ys.length-1],a=r.y[f][k],b=r.y[l][k],d=pct(b[0])-pct(a[0]);
+  return{f,l,d,real:Math.abs(b[0]-a[0])>Math.hypot(moe(a[0],a[3]),moe(b[0],b[3]))}};
+ const yrs=s=>s.f===String(Y[0])&&s.l===String(Y[Y.length-1])?'since '+s.f:s.f+'–'+String(s.l).slice(2),num=d=>(d>0?'+':d<0?'−':'')+Math.abs(d)+' pts';
+ const T=span('T');if(!T)return'';
+ let h=`<span class="${Math.abs(T.d)>=10&&T.real?'big':''}">All ${num(T.d)} ${yrs(T)}</span>`;
+ const g=[[L.a,L.ca,L.al],[L.b,L.cb,L.bl]].map(([k,col,nm])=>({s:span(k),col,nm})).filter(z=>z.s&&z.s.real&&z.s.d<=-10&&z.s.f===T.f&&z.s.l===T.l&&z.s.d<=T.d-3).sort((p,q)=>p.s.d-q.s.d)[0];
+ if(g)h+=` <b style="color:${g.col}">${g.nm} ${num(g.s.d)}</b>`;
+ return h}
 function trendPanel(row,r,c,L){
-   const p=row.append('div').attr('class','panel');p.append('h4').text(r.b);
+   const p=row.append('div').attr('class','panel');p.append('h4').text(r.b);p.append('p').attr('class','chg').html(changeNote(r,L));
    const W=Math.max(220,p.node().clientWidth||260),H=210,m={l:32,r:6,t:20,b:20};
    const s=p.append('svg').attr('width',W).attr('height',H).attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label',`${r.b}: trust by ${L.name}, 2019 to 2026`);
    const x=d3.scalePoint(Y,[m.l+8,W-m.r-8]),y=d3.scaleLinear([0,1],[H-m.b,m.t]),step=x(Y[1])-x(Y[0]);
@@ -627,7 +637,7 @@ function trendPanel(row,r,c,L){
       tip.html(h).style('display','block');const w=tip.node().offsetWidth,hh=tip.node().offsetHeight;let px=e.clientX+16,py=e.clientY+14;if(px+w>innerWidth-8)px=e.clientX-w-16;if(py+hh>innerHeight-8)py=Math.max(8,innerHeight-hh-8);tip.style('left',Math.max(8,px)+'px').style('top',py+'px')})
      .on('mouseleave',()=>{guide.attr('opacity',0);hideTip()})});
 }
-function lineLegend(L){const ln=(c,w,d,l)=>`<span><svg width="22" height="8"><line x1="1" x2="21" y1="4" y2="4" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/></svg>${l}</span>`;return ln(L.ca,2.6,'',L.al)+ln(L.cb,2.6,'',L.bl)+(L.m?ln(L.cm,1.6,'2 3',L.ml):'')+ln('#9aa1ad',1.6,'5 3','All respondents')+'<span><svg width="26" height="12"><rect width="26" height="12" fill="#e9ebf1"/></svg>Shading alternates with each change of government at survey time</span>'}
+function lineLegend(L){const ln=(c,w,d,l)=>`<span><svg width="22" height="8"><line x1="1" x2="21" y1="4" y2="4" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''}/></svg>${l}</span>`;return ln(L.ca,2.6,'',L.al)+ln(L.cb,2.6,'',L.bl)+(L.m?ln(L.cm,1.6,'2 3',L.ml):'')+ln('#9aa1ad',1.6,'5 3','All respondents')+'<span><svg width="26" height="12"><rect width="26" height="12" fill="#e9ebf1"/></svg>Shading alternates with each change of government at survey time</span><span class="chgkey">Beside each name: change for all respondents (bold if 10 points or more and beyond the margin of error). A coloured figure marks a group that fell by 10 points or more, at least 3 more than all respondents.</span>'}
 function renderPB(){
  TABLES.forEach(f=>f());
  d3.select('#pb-h').html((pbs.c==='All'?'':flag(pbs.c,24)+pbs.c+': ')+'Trust in public broadcasters · <span class="by">by '+TL[pbs.lens]+'</span>');
