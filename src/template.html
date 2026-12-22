@@ -272,7 +272,7 @@ const LENS={
   def:['Users: respondents who say they used the brand to get news in the last week, offline or online (for example BBC TV, BBC radio or BBC News online all count as using the BBC).','Non-users: people who have heard of the brand but did not use it for news in the last week.','Shown where the survey also asked whether people used the brand.','Users trusting a brand more does not show that use causes trust: people tend to use what they already trust, and the reverse can also be true.']}
 };
 const lensYears=()=>LENS[state.lens].years||Y;
-const state={group:true,c:'UK',y:Y[Y.length-1],lens:'politics',types:new Set(Object.keys(TYPES)),sort:'gap',sel:null,timer:null};
+const state={group:true,c:'US',y:Y[Y.length-1],lens:'politics',types:new Set(Object.keys(TYPES)),sort:'gap',sel:null,timer:null};
 const pct=v=>Math.round(v*100);
 const wide=()=>matchMedia('(min-width:1000px)').matches;
 let _fid=0;
