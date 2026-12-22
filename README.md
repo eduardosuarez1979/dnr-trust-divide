@@ -1,12 +1,12 @@
-# Who trusts each top news brand in ten European countries
+# Who trusts each top news brand in 15 countries
 
-An interactive on trust in news brands in Finland, France, Germany, Italy, the Netherlands, Poland, Portugal, Spain, Sweden and the UK, 2018–2026, and how much trust divides people by political leaning, education, age and use of the brand. Built with D3 from Reuters Institute Digital News Report survey data.
+An interactive on trust in news brands in Australia, Austria, Denmark, Finland, France, Germany, Italy, the Netherlands, Norway, Poland, Portugal, Spain, Sweden, the UK and the US, 2018–2026, and how much trust divides people by political leaning, education, age and use of the brand. Built with D3 from Reuters Institute Digital News Report survey data.
 
 **Live page:** see the repository's GitHub Pages URL (Settings → Pages).
 
 ## Deep links
 
-`?country=spain&view=education` — countries: `uk`, `spain`, `france`, `germany`, `italy`, `netherlands`, `poland`, `portugal`, `sweden`, `finland`; views: `politics`, `education`, `age`, `use`. Optional, for the main chart: `year=2022`, `sort=gap|change|trust`, `brand=BBC News` (opens that brand's trends). Example: `?country=uk&view=age&year=2022&sort=change&brand=BBC%20News`. The address bar updates as you change the page, and "Copy link to this view" copies it. Add `#pb`, `#print` or `#digital` to jump to a section.
+`?country=spain&view=education` — countries: `uk`, `spain`, `france`, `germany`, `italy`, `netherlands`, `poland`, `portugal`, `sweden`, `finland`, `us`, `australia`, `norway`, `denmark`, `austria`; views: `politics`, `education`, `age`, `use`. Optional, for the main chart: `year=2022`, `sort=gap|change|trust`, `brand=BBC News` (opens that brand's trends). Example: `?country=uk&view=age&year=2022&sort=change&brand=BBC%20News`. The address bar updates as you change the page, and "Copy link to this view" copies it. Add `#pb`, `#print` or `#digital` to jump to a section.
 
 ## Data and tables
 
@@ -20,7 +20,7 @@ An interactive on trust in news brands in Finland, France, Germany, Italy, the N
 
 ## Data and method
 
-Source: Reuters Institute Digital News Report 2018–2026. Trust is the share answering 6–10 on a 0–10 scale among people who have heard of the brand. Group results come from the survey's respondent-level files, which are not included here; only aggregated results are. Political leaning, education and their groups follow the Digital News Report interactive. Totals were checked against the published country tables (for the Netherlands, Poland, Portugal, Sweden and Finland, for 2026 only). Government periods are compiled from public records and not independently verified.
+Source: Reuters Institute Digital News Report 2018–2026. Trust is the share answering 6–10 on a 0–10 scale among people who have heard of the brand. Group results come from the survey's respondent-level files, which are not included here; only aggregated results are. Political leaning, education and their groups follow the Digital News Report interactive. Totals were checked against the published country tables (for the Netherlands, Poland, Portugal, Sweden, Finland, the US, Australia, Norway, Denmark and Austria, for 2018 and 2026 only). Government periods are compiled from public records and not independently verified.
 
 ## Licence
 
