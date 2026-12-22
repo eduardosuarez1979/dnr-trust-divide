@@ -609,7 +609,7 @@ function changeNote(r,L){
  const T=span('T');if(!T)return'';
  let h=`<span class="${Math.abs(T.d)>=10&&T.real?'big':''}">All ${num(T.d)} ${yrs(T)}</span>`;
  const g=[[L.a,L.ca,L.al],[L.b,L.cb,L.bl]].map(([k,col,nm])=>({s:span(k),col,nm})).filter(z=>z.s&&z.s.real&&z.s.d<=-10&&z.s.f===T.f&&z.s.l===T.l&&z.s.d<=T.d-3).sort((p,q)=>p.s.d-q.s.d)[0];
- if(g)h+=` <b style="color:${g.col}">${g.nm} ${num(g.s.d)}</b>`;
+ if(g)h+=` <b style="color:${g.col}">${g.nm==='Left'||g.nm==='Right'?g.nm+'-leaning':g.nm} ${num(g.s.d)}</b>`;
  return h}
 function trendPanel(row,r,c,L){
    const p=row.append('div').attr('class','panel');p.append('h4').text(r.b);p.append('p').attr('class','chg').html(changeNote(r,L));
