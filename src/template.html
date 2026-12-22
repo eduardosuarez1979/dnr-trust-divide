@@ -666,7 +666,7 @@ function renderPB(){
  const L=LENS[pbs.lens],grid=d3.select('#pbgrid');grid.html('');
  d3.select('#pblegend').html(lineLegend(L));
  COUNTRIES.filter(c=>pbs.c==='All'||pbs.c===c).forEach(c=>{
-  const brands=ROWS.filter(r=>r.c===c&&r.t==='PUB'&&Y.filter(yy=>r.y[yy]&&r.y[yy].T).length>=3);if(!brands.length)return;
+  const brands=ROWS.filter(r=>r.c===c&&r.t==='PUB'&&Y.filter(yy=>r.y[yy]&&r.y[yy].T).length>=3);if(!brands.length){if(pbs.c!=='All')grid.append('p').attr('class','sub').text(`No public broadcaster is included for ${c}.`);return}
   const sec=grid.append('div').attr('class','csec');sec.append('h3').attr('class','ch').html(flag(c,18)+c);
   sec.append('p').attr('class','gov').html('<b>Government at survey time:</b> '+GOV[c].map(g=>`${g.f===g.t?g.f:g.f+'–'+g.t} ${g.n}`).join('; ')+'.');
   const row=sec.append('div').attr('class','prow');
