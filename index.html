@@ -7,18 +7,18 @@
 <meta name="license" content="https://creativecommons.org/licenses/by/4.0/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Reuters Institute Digital News Report">
-<meta property="og:title" content="Who trusts each top news brand in 25 countries">
+<meta property="og:title" content="Who trusts every top news brand in 25 countries">
 <meta property="og:description" content="Explore how views have evolved through the Digital News Report survey data, and how much people are divided by use, age, education and politics.">
 <meta property="og:url" content="https://eduardosuarez1979.github.io/dnr-trust-divide/">
 <meta property="og:image" content="https://eduardosuarez1979.github.io/dnr-trust-divide/social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Who trusts each top news brand in 25 countries: trust in news brands 2018-2026 by politics, age, education and use">
+<meta property="og:image:alt" content="Who trusts every top news brand in 25 countries: trust in news brands 2018-2026 by politics, age, education and use">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Who trusts each top news brand in 25 countries">
+<meta name="twitter:title" content="Who trusts every top news brand in 25 countries">
 <meta name="twitter:description" content="Explore how views have evolved through the Digital News Report survey data, and how much people are divided by use, age, education and politics.">
 <meta name="twitter:image" content="https://eduardosuarez1979.github.io/dnr-trust-divide/social.jpg">
-<title>Who trusts each top news brand in 25 countries</title>
+<title>Who trusts every top news brand in 25 countries</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=PT+Serif:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -182,7 +182,7 @@ h2 .by{color:var(--accent)}
 </head>
 <body>
 <header><div class="in">
-<h1>Who trusts each top <br>news brand <br>in 25 countries</h1>
+<h1>Who trusts every <br>top news brand <br>in 25 countries</h1>
 <p>Explore how views have evolved through the Digital News Report survey data, and how much people are divided by use, age, education and politics.</p>
 </div></header>
 <main>
@@ -490,7 +490,7 @@ function renderInfo(){
  <li>Belgium and Switzerland are each shown as two separate samples by survey language (Dutch and French; German and French), asked about different brands; neither is a national figure. French-speaking results include additional respondents where the survey has them, with their own weighting. The Italian-speaking part of Switzerland is not covered.</li>
  <li>Foreign outlets are left out even where widely used, including the BBC and Sky News in Ireland and French and German channels in Belgium and Switzerland. In Switzerland, commercial television and radio were asked about only as general categories, so no commercial broadcasters are shown.</li>
  <li>Public radio (in Belgium and the Czech Republic) is shown with public broadcasters. NWS, a brand of the Flemish public broadcaster VRT, is shown as digital-born. In 2018, Czech public television was asked about as CT24, its news channel.</li>
- <li>Users follow the Digital News Report’s definition of a publisher’s reach. In Belgium, users of VRT Nieuws and RTBF News therefore include listeners to their public radio stations, which also appear separately. In the Czech Republic, users of Mladá fronta DNES include users of its website, iDnes.cz, which also appears separately.</li>
+ <li>Users are people who used a brand’s outlets in the past week. The outlets counted can differ from those behind the Digital News Report’s published reach figures. In Belgium, following the report’s tables, users of VRT Nieuws and RTBF News therefore include listeners to their public radio stations, which also appear separately. In the Czech Republic, users of Mladá fronta DNES include users of its website, iDnes.cz, which also appears separately.</li>
  <li>US: NBC/MSNBC News ends in 2025. In 2026 the survey asked about MS NOW and NBC News separately, so the figures are not comparable.</li>
  </ul>
  <h3>Sample sizes shown on screen (${state.c}, ${state.y}; unweighted people per brand)</h3>
@@ -604,7 +604,7 @@ const VSLUG={politics:'politics',edu:'education',age:'age',users:'use'},SSLUG={g
  if(br){const rr=ROWS.find(r=>r.c===state.c&&r.b.toLowerCase()===br);if(rr)state.sel=rr.b}
  const ys=lensYears();if(!ys.includes(state.y))state.y=ys[ys.length-1]})();
 function deepURL(){const u=new URL(location.href);u.search='';u.searchParams.set('country',state.c.toLowerCase());u.searchParams.set('view',VSLUG[state.lens]);if(String(state.y)!==String(Y[Y.length-1]))u.searchParams.set('year',state.y);if(state.sort!=='gap')u.searchParams.set('sort',SSLUG[state.sort]);if(state.sel)u.searchParams.set('brand',state.sel);return u}
-function syncURL(){try{history.replaceState(null,'',deepURL().search+location.hash)}catch(e){}document.title=`${state.c} · ${LENS[state.lens].name} – Who trusts each top news brand`}
+function syncURL(){try{history.replaceState(null,'',deepURL().search+location.hash)}catch(e){}document.title=`${state.c} · ${LENS[state.lens].name} – Who trusts every top news brand`}
 update(true);
 
 /* ---------- public broadcasters ---------- */

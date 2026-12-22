@@ -1,4 +1,4 @@
-# Who trusts each top news brand in 25 countries
+# Who trusts every top news brand in 25 countries
 
 An interactive on trust in news brands in Argentina, Australia, Austria, Belgium (Dutch- and French-speaking samples), Brazil, Canada (English- and French-speaking samples shown separately), the Czech Republic, Denmark, Finland, France, Germany, Ireland, Italy, Japan, Mexico, the Netherlands, Norway, Poland, Portugal, South Korea, Spain, Sweden, Switzerland (German- and French-speaking samples), the UK and the US, 2018–2026, and how much trust divides people by political leaning, education, age and use of the brand. Built with D3 from Reuters Institute Digital News Report survey data.
 
