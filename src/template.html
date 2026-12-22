@@ -858,7 +858,7 @@ document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')hideTip()
  d3.select('#ix-dl').on('click',()=>dl(toCSV([['Country','Year','Index (points)','Trust on the left %','Trust on the right %','Brands','Change 2018-19 to 2025-26','Margin of error','Clear change'],...IDX.flatMap(d=>d.s.map(p=>[d.c,p.y,p.g,p.l,p.r,p.n,(d.b-d.a).toFixed(1),d.m,d.clear?'yes':'no']))]),'dnr-news-brand-trust-divide-index.csv'));
  const tip=d3.select('body').append('div').attr('id','ix-tip'),show=(e,h)=>{tip.style('display','block').html(h);const w=tip.node().offsetWidth;tip.style('left',Math.min(e.pageX+12,scrollX+document.documentElement.clientWidth-w-8)+'px').style('top',(e.pageY+12)+'px')},hide=()=>tip.style('display','none');
 let ixOpen=false;
-function summary(){const box=d3.select('#ix-sum');box.html('');const W=box.node().clientWidth,L=W<500?134:156,h=30,HH=32;
+function summary(){const box=d3.select('#ix-sum');box.html('');const W=box.node().clientWidth,L=W<500?134:156,h=30,HH=42;
  const groups=[['Markets where division has widened',IDX.filter(d=>d.clear&&d.b>d.a)],['Stable markets',IDX.filter(d=>!d.clear),'No change beyond the margin of sampling error'],['Markets where division has shrunk',IDX.filter(d=>d.clear&&d.b<d.a)]];
  groups.forEach(g=>g[1].sort((a,b)=>(b.b-b.a)-(a.b-a.a)));const shown=(g,i)=>i===1&&!ixOpen?[]:g[1];
  const H=d3.sum(groups,(g,i)=>HH+(g[2]?14:0)+shown(g,i).length*h)+22,x=d3.scaleLinear([0,58],[L,W-44]),s=box.append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label','Change in average left-right trust gap by country, grouped by widened, stable and shrunk');
