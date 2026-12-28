@@ -578,7 +578,7 @@ function renderDetail(hov){
  labs.forEach(l=>s.append('text').attr('x',l.x).attr('y',l.y+4).style('font-size','11.5px').style('font-weight',600).style('fill',l.c).text(l.txt));
 }
 
-addEventListener('resize',()=>{update(false);renderPB();HEATS.forEach(f=>f())});
+let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;update(false);renderPB();HEATS.forEach(f=>f())});
 mkTable('#tbl-main','#tbox-main',()=>{const L=LENS[state.lens],rs=currentRows();const head=['Brand','Outlet type',`${L.al}, % trust`,`${L.bl}, % trust`,...(L.m?[`${L.ml}, % trust`]:[]),'All respondents, % trust',`Gap, points (${L.bl} minus ${L.al})`,`n ${L.al}`,`n ${L.bl}`];
  return{head,rows:rs.map(d=>[d.r.b,TYPES[d.r.t],pct(d.a[0])+'%',pct(d.b[0])+'%',...(L.m?[d.m?pct(d.m[0])+'%':'']:[]),pct(d.t[0])+'%',sg(d.gap*100),d.a[3],d.b[3]]),
   caption:`${state.c}, ${state.y}: percentage who trust each brand (6–10 on the 0–10 scale, among people who have heard of it), by ${L.name.toLowerCase()}. n = unweighted respondents.`,file:`dnr-trust-${state.c.toLowerCase()}-${state.y}-${state.lens}.csv`}});
@@ -873,7 +873,7 @@ function summary(){const box=d3.select('#ix-sum');box.html('');const W=box.node(
    head.insert('rect','text').attr('width',W).attr('y',top+6).attr('height',38).attr('rx',3).attr('fill','#f4f5f8');
    head.append('text').attr('x',W-8).attr('y',top+29).attr('text-anchor','end').style('font-weight',600).style('fill','var(--accent)').text(ixOpen?'– Hide':'+ Show')}
   if(note){head.append('text').attr('y',top+38).text(note);top+=14} top+=HH;
-  D.forEach((d,i)=>{const y=top+i*h+8,up=d.b>d.a,c=!d.clear?'#9a9ca3':up?'#b85c00':'#00796b',dir=up?1:-1,x0=x(d.a),x1=x(d.b),hd=Math.min(8,Math.max(5,Math.abs(x1-x0))),g=s.append('g').on('mousemove',e=>show(e,`${d.c}: ${d.a} → ${d.b} points<br>Change: ${(d.b-d.a).toFixed(1)} ± ${d.m}`)).on('mouseleave',hide);
+  D.forEach((d,i)=>{const tipRow=e=>show(e,`${d.c}: ${d.a} → ${d.b} points<br>Change: ${(d.b-d.a).toFixed(1)} ± ${d.m}`);const y=top+i*h+8,up=d.b>d.a,c=!d.clear?'#9a9ca3':up?'#b85c00':'#00796b',dir=up?1:-1,x0=x(d.a),x1=x(d.b),hd=Math.min(8,Math.max(5,Math.abs(x1-x0))),g=s.append('g').on('pointermove',e=>{if(e.pointerType==='mouse')tipRow(e)}).on('click',tipRow).on('pointerleave',e=>{if(e.pointerType==='mouse')hide()});
    g.append('rect').attr('width',W).attr('y',y-10).attr('height',h).attr('fill','transparent');
    g.append('line').attr('x1',0).attr('x2',W).attr('y1',y+h/2).attr('y2',y+h/2).attr('stroke','#e4e4e8');
    if(!i)g.append('line').attr('x1',0).attr('x2',W).attr('y1',y-h/2).attr('y2',y-h/2).attr('stroke','#e4e4e8');
@@ -899,10 +899,11 @@ function grid(){const o=d3.select('#ix-ord button.on').attr('data-v'),D=IDX.slic
   s.append('path').datum(d.s).attr('fill','none').attr('stroke',col).attr('stroke-width',2).attr('d',d3.line().x(p=>x(p.y)).y(p=>y(p.g)));
   const last=d.s[d.s.length-1];s.append('circle').attr('cx',x(last.y)).attr('cy',y(last.g)).attr('r',3.5).attr('fill',col);s.append('text').attr('x',x(last.y)+6).attr('y',y(last.g)+4).text(Math.round(last.g));
   [2018,2022,2026].forEach(v=>s.append('text').attr('x',x(v)).attr('y',H-4).attr('text-anchor','middle').text("'"+String(v).slice(2)));
-  const mark=s.append('circle').attr('r',4).attr('fill','#222429').style('display','none');
-  s.append('rect').attr('width',W).attr('height',H).attr('fill','transparent').on('mousemove pointerdown',e=>{const yr=x.invert(d3.pointer(e)[0]),p=d3.least(d.s,q=>Math.abs(q.y-yr)),gv=G.find(g=>p.y>=g.f&&p.y<=g.t);
-    mark.style('display',null).attr('cx',x(p.y)).attr('cy',y(p.g));show(e,`<b>${d.c}, ${p.y}</b><br>Average gap: ${p.g} points<br>Average trust on the left: ${p.l}%<br>On the right: ${p.r}%<br>${p.n} brands${gv?'<br>Government: '+gv.n:''}`)}).on('mouseleave',()=>{mark.style('display','none');hide()});
+  const mark=s.append('circle').attr('class','ixmark').attr('r',4).attr('fill','#222429').style('display','none');
+  s.append('rect').attr('width',W).attr('height',H).attr('fill','transparent').on('pointermove click',e=>{if(e.type==='pointermove'&&e.pointerType!=='mouse')return;const yr=x.invert(d3.pointer(e)[0]),p=d3.least(d.s,q=>Math.abs(q.y-yr)),gv=G.find(g=>p.y>=g.f&&p.y<=g.t);
+    mark.style('display',null).attr('cx',x(p.y)).attr('cy',y(p.g));show(e,`<b>${d.c}, ${p.y}</b><br>Average gap: ${p.g} points<br>Average trust on the left: ${p.l}%<br>On the right: ${p.r}%<br>${p.n} brands${gv?'<br>Government: '+gv.n:''}`)}).on('pointerleave',e=>{if(e.pointerType==='mouse'){mark.style('display','none');hide()}});
   c.append('small').text(`${d.n} brands · change ±${d.m}`)})}
+ const clear=()=>{hide();d3.selectAll('#ix-grid circle.ixmark').style('display','none')};addEventListener('scroll',clear,{passive:true});
  d3.selectAll('#ix-ord button').on('click',function(){const b=this;d3.selectAll('#ix-ord button').classed('on',function(){return this===b}).attr('aria-pressed',function(){return this===b});grid()});
  let w=0;new ResizeObserver(()=>{const n=document.querySelector('#ix-sum').clientWidth;if(n&&n!==w){w=n;summary();grid()}}).observe(document.querySelector('#ix-sum'));
  d3.select('#ix-teaser').text(`Since 2018–19 the divide has widened in ${IDX.filter(d=>d.clear&&d.b>d.a).length} markets and shrunk in ${IDX.filter(d=>d.clear&&d.b<d.a).length}.`);
